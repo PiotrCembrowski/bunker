@@ -1,7 +1,9 @@
 import { createDebug, DEBUG_ENABLED } from '../../engine/debug';
 import { TOOLS, type ToolId } from '../../game/config';
 import { newSeed } from '../../game/rng';
-import { dispatch, getGame } from '../../store/gameStore';
+import { dispatch, getGame, useGame } from '../../store/gameStore';
+import { clockControl } from '../../store/clock';
+import { CLOCK } from '../../game/config';
 import type { DigWorld } from '../../world/dig/DigWorld';
 
 /**
@@ -37,6 +39,21 @@ export function installDevTools(world: DigWorld): () => void {
     f.add(cheats, 'starter').name('starter bunker (5 rooms)');
     f.add(cheats, 'newRun').name('new run (new seed)');
     f.add(cheats, 'seed').name('seed').disable();
+    // Time cheats poke the state directly: dev only.
+    const patch = (p: Partial<ReturnType<typeof getGame>>) => useGame.setState({ state: { ...getGame(), ...p } });
+    const time = {
+      speed: clockControl.speed,
+      eventNow: () => patch({ eventAt: getGame().dayProgress + 0.001, event: null }),
+      nextDay: () => dispatch({ type: 'tick', dt: (1 - getGame().dayProgress) * CLOCK.secondsPerDay + 0.01 }),
+      lastMinutes: () => patch({ day: CLOCK.days - 3, dayProgress: 0.5, clockOffset: 0 }),
+      midnight: () => patch({ day: CLOCK.days, dayProgress: 0.99, clockOffset: 0, eventAt: null }),
+    };
+    const tf = debug.gui.addFolder('Time');
+    tf.add(time, 'speed', [1, 4, 20, 60]).name('clock speed ×').onChange((v: number) => (clockControl.speed = Number(v)));
+    tf.add(time, 'eventNow').name('radio event now');
+    tf.add(time, 'nextDay').name('skip to next day');
+    tf.add(time, 'lastMinutes').name('jump to 2 minutes left');
+    tf.add(time, 'midnight').name('jump to seconds before midnight');
     const cam = debug.gui.addFolder('Dig camera');
     cam.add(world.cam, 'targetZoom', 0.8, 1.4, 0.01).name('zoom').onChange((z: number) => world.cam.zoomBy(z / world.cam.zoom));
     cam.close();

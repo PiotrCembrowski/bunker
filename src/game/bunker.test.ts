@@ -60,15 +60,15 @@ describe('survival rating', () => {
     let s = run(rich(), { type: 'build', room: 'airlock' }, { type: 'build', room: 'bunks' }, { type: 'build', room: 'air' }).state;
     expect(survival(s)).toBe(6 + 4 + 12);
     s = run(s, { type: 'build', room: 'generator' }).state;
-    expect(survival({ ...s, oil: 0 })).toBe(22 + 3);
-    expect(survival({ ...s, oil: 1 })).toBe(22 + 6);
-    expect(survivalBreakdown({ ...s, oil: 1, maxDepth: 25 }).deep).toBe(5);
+    expect(survival({ ...s, fuel: false })).toBe(22 + 3);
+    expect(survival({ ...s, fuel: true })).toBe(22 + 6);
+    expect(survivalBreakdown({ ...s, fuel: true, maxDepth: 25 }).deep).toBe(5);
   });
 
   it('caps at 100% when everything is high-tech', () => {
     const s = rich();
     const rooms = Object.fromEntries(ROOMS.map((r) => [r.id, 3])) as GameState['rooms'];
-    expect(survival({ ...s, rooms, oil: 5, maxDepth: 60 })).toBe(100);
+    expect(survival({ ...s, rooms, fuel: true, maxDepth: 60 })).toBe(100);
     expect(builtCount({ rooms })).toBe(12);
   });
 

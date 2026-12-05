@@ -7,12 +7,18 @@ import { FIND_CONTENT, LAYER_HINT, LAYER_NAME } from '../content/finds';
 import { TOOL_CONTENT } from '../content/tools';
 import { ROOM_CONTENT, TIER_NAME } from '../content/rooms';
 import { effectBus } from './effects';
+import { useGame } from './gameStore';
+
+const getGameRooms = () => useGame.getState().state.rooms;
 import { playSound, soundForEffect } from '../audio/sfx';
+import { prefersReducedMotion } from './prefs';
 
 export type Tab = 'dig' | 'bunker' | 'pawn' | 'tools';
 
 export interface Toast {
   id: number;
+  /** Small label above the title (defaults to the find's rarity). */
+  kicker?: string;
   title: string;
   sub?: string;
   rarity?: Rarity;
@@ -36,7 +42,25 @@ export interface TreasureModal {
   gold: number;
 }
 
-export type Modal = TreasureModal;
+/** Today's radio event (the game state holds the details). */
+export interface EventModal {
+  id: number;
+  kind: 'event';
+}
+
+/** Build a derrick on an oil pocket. */
+export interface DerrickModal {
+  id: number;
+  kind: 'derrick';
+  x: number;
+  y: number;
+}
+
+export type Modal = TreasureModal | EventModal | DerrickModal;
+type NewModal = Omit<TreasureModal, 'id'> | Omit<EventModal, 'id'> | Omit<DerrickModal, 'id'>;
+
+export type Screen = 'title' | 'game' | 'end';
+export type Menu = 'pause' | 'howto' | 'settings' | null;
 
 export interface UiStore {
   tab: Tab;
@@ -48,13 +72,21 @@ export interface UiStore {
   setStatus(s: Status): void;
   /** Queued modals; the first one is showing. Game time pauses while any is open (M5). */
   modals: Modal[];
-  openModal(m: Omit<Modal, 'id'>): void;
+  openModal(m: NewModal): void;
   closeModal(id: number): void;
   /** The room whose sheet is open (build or upgrade). */
   room: RoomId | null;
   openRoom(id: RoomId): void;
   closeRoom(): void;
+  screen: Screen;
+  setScreen(s: Screen): void;
+  menu: Menu;
+  setMenu(m: Menu): void;
 }
+
+const params = new URLSearchParams(location.search);
+/** `?seed=` or `?play` skips the title screen (shareable seeds, tests). */
+const START_SCREEN: Screen = params.has('seed') || params.has('play') ? 'game' : 'title';
 
 let toastId = 0;
 let modalId = 0;
@@ -78,14 +110,23 @@ export const useUi = create<UiStore>()((set) => ({
   status: START_STATUS,
   setStatus: (status) => set({ status }),
   modals: [],
-  openModal: (m) => set((s) => ({ modals: [...s.modals, { ...m, id: ++modalId }] })),
+  openModal: (m) => set((s) => ({ modals: [...s.modals, { ...m, id: ++modalId } as Modal] })),
   closeModal: (id) => set((s) => ({ modals: s.modals.filter((m) => m.id !== id) })),
   room: null,
   openRoom: (room) => set({ room }),
   closeRoom: () => set({ room: null }),
+  screen: START_SCREEN,
+  setScreen: (screen) => set({ screen, menu: null, room: null, modals: [], tab: 'dig' }),
+  menu: null,
+  setMenu: (menu) => set({ menu }),
 }));
 
-const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** Anything covering the dig site stops the clock ("time pauses during modals"). */
+export function clockPaused(u: UiStore = useUi.getState()): boolean {
+  return u.screen !== 'game' || u.tab !== 'dig' || u.room !== null || u.modals.length > 0 || u.menu !== null;
+}
+
+const reducedMotion = prefersReducedMotion;
 /** The find pops out of the soil first; then the popup opens. */
 const POPUP_DELAY = { normal: 700, reduced: 200 };
 
@@ -132,6 +173,19 @@ export function statusForEffect(e: Effect): Status | null {
       return { title: `${TOOL_CONTENT[e.tool].name} in hand`, sub: TOOL_CONTENT[e.tool].blurb, dot: 'hint' };
     case 'built':
       return { title: builtTitle(e.room, e.tier), sub: `Survival rating +${builtGain(e.room, e.tier)}%.`, dot: 'hint' };
+    case 'refuelled':
+      return { title: 'Generator running', sub: 'It burned a barrel. Lights on, full survival points today.', dot: 'hint' };
+    case 'derrickBuilt':
+      return { title: 'Derrick built', sub: 'It pumps a barrel of oil every morning.', dot: 'epic' };
+    case 'newDay': {
+      const bits = [
+        e.pumped ? `Derricks pumped ${e.pumped} oil.` : '',
+        e.burned ? 'The generator burned a barrel.' : getGameRooms().generator ? 'The generator is out of fuel.' : '',
+      ];
+      return { title: `Day ${e.day}`, sub: bits.filter(Boolean).join(' ') || 'A new morning. The clock ticks on.', dot: 'hint' };
+    }
+    case 'midnight':
+      return { title: 'The sirens are sounding', sub: 'Everybody into the bunker.', dot: 'warn' };
     case 'newDepth': {
       const entered = LAYER_RULES.find((l) => l.from === e.depth - 1);
       if (!entered || entered.id === 'topsoil') return null;
@@ -150,6 +204,9 @@ export function installUiEffects(): () => void {
     const ui = useUi.getState();
     const s = statusForEffect(e);
     if (s) ui.setStatus(s);
+    if (e.type === 'event') ui.openModal({ kind: 'event' });
+    if (e.type === 'midnight') setTimeout(() => useUi.getState().setScreen('end'), reducedMotion() ? 1200 : 3500);
+    if (e.type === 'newDay') ui.pushToast({ kicker: 'New day', title: `Day ${e.day}`, sub: e.fuel || !getGameRooms().generator ? undefined : 'No fuel' });
     if (e.type === 'find' && POPUP_RARITIES.includes(e.rarity)) {
       const m = { kind: 'treasure', find: e.find, rarity: e.rarity, gold: e.gold } as const;
       setTimeout(() => useUi.getState().openModal(m), reducedMotion() ? POPUP_DELAY.reduced : POPUP_DELAY.normal);
@@ -160,3 +217,5 @@ export function installUiEffects(): () => void {
     }
   });
 }
+
+if (import.meta.env.DEV) (window as unknown as { __ui?: typeof useUi }).__ui = useUi;

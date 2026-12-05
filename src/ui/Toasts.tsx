@@ -20,7 +20,7 @@ export function Toasts() {
           <span className="flex min-w-0 flex-col">
             <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-muted">
               {t.rarity && <RarityDot rarity={t.rarity} size={10} />}
-              {t.rarity ? RARITY_LABEL[t.rarity] : 'Note'} find
+              {t.kicker ?? `${t.rarity ? RARITY_LABEL[t.rarity] : 'Note'} find`}
             </span>
             <span className="truncate text-[16px] font-extrabold">{t.title}</span>
           </span>

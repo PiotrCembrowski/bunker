@@ -9,7 +9,7 @@ export { mat, uniqueMat, isGlowMaterial, materialCacheSize, type MatOpts } from 
 export { geometryCacheSize } from './geometry';
 export { at, box, cone, cyl, grp, ico, mesh, rbox, rock, sph, tor } from './primitives';
 export { homeowner, mo, cat, type HomeownerParts } from './characters';
-export { house, shed, fence, tree, bush, dirtPile, hole, wheelbarrow, ghostDerrick } from './yard';
+export { house, shed, fence, tree, bush, dirtPile, hole, wheelbarrow, ghostDerrick, pumpJack, type PumpJackParts } from './yard';
 export { ClockProp, clock3d } from './clock';
 export {
   LAYERS,

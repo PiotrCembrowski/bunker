@@ -1,4 +1,6 @@
-import { build } from './bunker';
+import { build, refuel } from './bunker';
+import { resolveEvent } from './events';
+import { buildDerrick, tick } from './time';
 import { dig } from './dig';
 import { buyOil, buyPump, buyTool, equipTool, sellAll, sellFind, sellGold, sellOil } from './economy';
 import { newGame } from './state';
@@ -19,7 +21,7 @@ export function step(state: GameState, action: Action): StepResult {
     case 'sellAll':
       return sellAll(state);
     case 'buyOil':
-      return buyOil(state, action.amount);
+      return refuel(buyOil(state, action.amount));
     case 'buyTool':
       return buyTool(state, action.tool);
     case 'buyPump':
@@ -27,7 +29,13 @@ export function step(state: GameState, action: Action): StepResult {
     case 'equip':
       return equipTool(state, action.tool);
     case 'build':
-      return build(state, action.room);
+      return refuel(build(state, action.room));
+    case 'tick':
+      return tick(state, action.dt);
+    case 'buildDerrick':
+      return buildDerrick(state, action.x, action.y);
+    case 'resolveEvent':
+      return resolveEvent(state, action.choice);
     case 'newGame':
       return { state: newGame(action.seed), effects: [] };
     case 'devGrant': {
@@ -37,7 +45,7 @@ export function step(state: GameState, action: Action): StepResult {
         if (!tools.owned.includes(action.tool)) tools.owned = [...tools.owned, action.tool];
       }
       if (action.pump !== undefined) tools.pump = action.pump;
-      return {
+      return refuel({
         state: {
           ...state,
           cash: state.cash + (action.cash ?? 0),
@@ -47,7 +55,7 @@ export function step(state: GameState, action: Action): StepResult {
           tools,
         },
         effects: [],
-      };
+      });
     }
   }
 }

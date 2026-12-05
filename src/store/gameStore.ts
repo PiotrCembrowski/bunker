@@ -31,3 +31,8 @@ export const dispatch = (a: Action) => useGame.getState().dispatch(a);
 export const getGame = () => useGame.getState().state;
 
 if (import.meta.env.DEV) (window as unknown as { __game?: typeof useGame }).__game = useGame;
+
+/** Throw away the current run and start a fresh one. */
+export function startNewRun(seed: number = newSeed()): void {
+  useGame.getState().dispatch({ type: 'newGame', seed });
+}

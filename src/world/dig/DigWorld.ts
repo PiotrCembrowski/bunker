@@ -1,19 +1,23 @@
 import * as THREE from 'three';
 import { Engine } from '../../engine/Engine';
-import { createScene } from '../../engine/render';
+import { RENDER, createScene } from '../../engine/render';
 import { LightRig } from '../../engine/lighting';
 import { CameraRig } from '../../engine/CameraRig';
 import { CAMERA } from '../../engine/cameras';
 import { attachGestures } from '../../engine/input';
 import { disposeObject } from '../../engine/dispose';
 import { GRID, FINDS } from '../../game/config';
-import { inBounds, layerAt, tileView } from '../../game/grid';
+import { inBounds, layerAt, tileIndex, tileView } from '../../game/grid';
+import { minutesLeft } from '../../game/state';
+import { nightBlend } from '../../game/time';
 import type { Effect, GameState } from '../../game/types';
 import { FIND_CONTENT } from '../../content/finds';
 import { useGame, dispatch } from '../../store/gameStore';
 import { effectBus } from '../../store/effects';
+import { onMotionChange, prefersReducedMotion } from '../../store/prefs';
 import { DESKTOP_YARD, yardLayout, type YardHandles, type YardLayoutOpts } from '../kit/yardLayout';
 import { homeowner, type HomeownerParts } from '../kit/characters';
+import { pumpJack, type PumpJackParts } from '../kit/yard';
 import { layerById } from '../kit/soil';
 import { SoilView, MAX_WINDOW_ROWS } from './SoilView';
 import { Particles } from './Particles';
@@ -90,6 +94,12 @@ export class DigWorld {
   private readonly cleanups: (() => void)[] = [];
   private lastInfo: DigViewInfo | null = null;
   private readonly focus3 = new THREE.Vector3();
+  /** Current day→night blend (eases toward the clock's). */
+  private night = 0;
+  private readonly derricks = new THREE.Group();
+  private derrickKey = '';
+  /** Called when an oil pocket is tapped (offer a derrick). */
+  onOilTap: ((x: number, y: number) => void) | null = null;
 
   constructor(host: HTMLElement, o: { layout: DigLayout }) {
     this.layout = o.layout;
@@ -102,14 +112,14 @@ export class DigWorld {
     this.scene = createScene(this.engine.renderer);
     this.scene.name = 'dig';
 
-    const mq = matchMedia('(prefers-reduced-motion: reduce)');
-    this.reducedMotion = mq.matches;
-    const onMq = () => (this.reducedMotion = mq.matches);
-    mq.addEventListener('change', onMq);
-    this.cleanups.push(() => mq.removeEventListener('change', onMq));
+    this.reducedMotion = prefersReducedMotion();
+    this.cleanups.push(onMotionChange(() => (this.reducedMotion = prefersReducedMotion())));
 
-    this.lights = new LightRig({ shadowSize: 10 });
+    // The siren hangs over the yard, by the hole.
+    this.lights = new LightRig({ shadowSize: 10, sirenPos: [colX(GRID.shaftCol) - 1.5, SOIL_TOP + 2.2, 1.5] });
     this.scene.add(this.lights.group);
+    this.derricks.name = 'derricks';
+    this.scene.add(this.derricks);
     this.scene.add(this.soil.group, this.particles.mesh, this.pops.group);
 
     this.marker = homeowner();
@@ -147,6 +157,7 @@ export class DigWorld {
         if (s.state.tiles !== this.game.tiles) this.soil.markDirty();
         this.game = s.state;
         this.updateYardProps();
+        this.syncDerricks();
       }),
       effectBus.on((e) => this.onEffect(e)),
       attachGestures(canvas, {
@@ -162,6 +173,7 @@ export class DigWorld {
     // Start with the yard at the top of the view.
     this.cam.jumpTo(VIEW_TOP, 0);
     this.updateYardProps();
+    this.syncDerricks();
     this.engine.start();
   }
 
@@ -224,7 +236,28 @@ export class DigWorld {
 
   /** Dig a cell (from a tap, the keyboard or the accessible tile list). */
   digAt(x: number, y: number): void {
+    if (this.game.tiles[tileIndex(x, y)]?.state === 'oil' && this.onOilTap) {
+      this.onOilTap(x, y);
+      return;
+    }
     dispatch({ type: 'dig', x, y });
+  }
+
+  /** One nodding pump jack per derrick, standing in its oil pocket. */
+  private syncDerricks() {
+    const key = this.game.derricks.map((d) => `${d.x},${d.y}`).join(';');
+    if (key === this.derrickKey) return;
+    this.derrickKey = key;
+    for (const c of [...this.derricks.children]) disposeObject(c);
+    for (const d of this.game.derricks) {
+      const j = pumpJack();
+      j.scale.setScalar(0.62);
+      j.position.set(colX(d.x), rowY(d.y) - 0.47, -0.25);
+      j.traverse((o) => {
+        if (o instanceof THREE.Mesh) o.castShadow = true;
+      });
+      this.derricks.add(j);
+    }
   }
 
   private setHover(p: { x: number; y: number } | null) {
@@ -287,6 +320,21 @@ export class DigWorld {
         this.particles.burst(colX(e.x), rowY(e.y), 0.1, '#7FD1C4', 16, 1);
         this.soil.markDirty();
         break;
+      case 'caveIn':
+        for (const c of e.tiles) {
+          const L = layerById(layerAt(c.y).id);
+          this.particles.burst(colX(c.x), rowY(c.y), 0.1, L.base, this.reducedMotion ? 6 : 24, 1.1);
+        }
+        if (!this.reducedMotion) this.cam.shake(0.16);
+        if (e.tiles[0]) this.cam.lookAtY(rowY(e.tiles[0].y), 0.5);
+        break;
+      case 'flooded':
+        for (const c of e.tiles) this.particles.burst(colX(c.x), rowY(c.y), 0.1, '#7FD1C4', this.reducedMotion ? 4 : 16, 0.9);
+        if (e.tiles[0]) this.cam.lookAtY(rowY(e.tiles[0].y), 0.5);
+        break;
+      case 'derrickBuilt':
+        this.particles.burst(colX(e.x), rowY(e.y), 0.1, '#E8B530', 18, 1);
+        break;
       default:
         break;
     }
@@ -329,6 +377,24 @@ export class DigWorld {
     this.animateCharacters(dt, t);
     this.placeOutline(this.hover, this.hoverCell, true);
     this.placeOutline(this.cursorMesh, this.cursorCell, false);
+    // Dusk creeps in over the last minutes; midnight is night with sirens.
+    const target = this.game.phase === 'ended' ? 1 : nightBlend(minutesLeft(this.game));
+    if (Math.abs(target - this.night) > 0.001) {
+      this.night += (target - this.night) * Math.min(1, dt * (this.game.phase === 'ended' ? 2.5 : 0.8));
+      this.lights.blend(this.night);
+      // The presets alone read too bright on the busy dig view: dim the
+      // environment and the main lights a little more as night falls.
+      this.scene.environmentIntensity = RENDER.worldEnv * (1 - 0.75 * this.night);
+      const k = 1 - 0.5 * this.night;
+      this.lights.hemi.intensity *= k;
+      this.lights.key.intensity *= k;
+    }
+    for (const j of this.derricks.children) {
+      const p = j.userData.parts as PumpJackParts;
+      const a = this.reducedMotion ? 0 : t * 2.2;
+      p.beam.rotation.z = Math.sin(a) * 0.22;
+      p.crank.rotation.z = -a;
+    }
     this.lights.update(t, this.reducedMotion);
     this.engine.renderer.render(this.scene, this.cam.camera);
   }

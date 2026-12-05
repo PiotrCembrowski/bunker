@@ -1,7 +1,7 @@
-import { BUNKER, ECONOMY, ROOMS, VERDICTS, type RoomId, type RoomRule, type RoomTier, type TierRule } from './config';
+import { BEDS, BUNKER, ECONOMY, OIL, ROOMS, VERDICTS, type RoomId, type RoomRule, type RoomTier, type TierRule } from './config';
 import type { DenyReason, GameState, StepResult } from './types';
 
-type BunkerView = Pick<GameState, 'rooms' | 'maxDepth' | 'cash' | 'gold' | 'oil' | 'survivalBonus'>;
+type BunkerView = Pick<GameState, 'rooms' | 'maxDepth' | 'cash' | 'gold' | 'fuel' | 'survivalBonus'>;
 
 export const roomRule = (id: RoomId): RoomRule => ROOMS.find((r) => r.id === id)!;
 
@@ -52,14 +52,21 @@ export function build(state: GameState, id: RoomId): StepResult {
   };
 }
 
+/** Whether the generator burned its barrel today. */
+export const generatorFuelled = (s: Pick<GameState, 'fuel'>) => s.fuel;
+
 /**
- * Whether the generator has fuel. Until the day loop burns 1 oil a day
- * (milestone 5), any oil in the shed keeps it running.
+ * Feed an unfuelled generator from the oil stock (after building it, buying
+ * or pumping oil). Each new day burns a fresh barrel in `newDay`.
  */
-export const generatorFuelled = (s: Pick<GameState, 'oil'>) => s.oil > 0;
+export function refuel(r: StepResult): StepResult {
+  const s = r.state;
+  if (!s.rooms.generator || s.fuel || s.oil < OIL.generatorBurn) return r;
+  return { state: { ...s, oil: s.oil - OIL.generatorBurn, fuel: true }, effects: [...r.effects, { type: 'refuelled' }] };
+}
 
 /** Survival points a room gives right now (generator at half without fuel). */
-export function roomSurvival(s: Pick<GameState, 'rooms' | 'oil'>, id: RoomId): number {
+export function roomSurvival(s: Pick<GameState, 'rooms' | 'fuel'>, id: RoomId): number {
   const tier = roomTier(s, id);
   if (!tier) return 0;
   const pts = tierRule(id, tier).survival;
@@ -74,7 +81,7 @@ export interface SurvivalBreakdown {
   total: number;
 }
 
-export function survivalBreakdown(s: Pick<GameState, 'rooms' | 'oil' | 'maxDepth' | 'survivalBonus'>): SurvivalBreakdown {
+export function survivalBreakdown(s: Pick<GameState, 'rooms' | 'fuel' | 'maxDepth' | 'survivalBonus'>): SurvivalBreakdown {
   const rooms = ROOMS.reduce((sum, r) => sum + roomSurvival(s, r.id), 0);
   const deep = s.maxDepth >= BUNKER.deepBonusDepth ? BUNKER.deepBonus : 0;
   const events = s.survivalBonus;
@@ -83,7 +90,7 @@ export function survivalBreakdown(s: Pick<GameState, 'rooms' | 'oil' | 'maxDepth
 }
 
 /** The survival rating, 0–100 (%). */
-export const survival = (s: Pick<GameState, 'rooms' | 'oil' | 'maxDepth' | 'survivalBonus'>) => survivalBreakdown(s).total;
+export const survival = (s: Pick<GameState, 'rooms' | 'fuel' | 'maxDepth' | 'survivalBonus'>) => survivalBreakdown(s).total;
 
 export type VerdictId = (typeof VERDICTS)[number]['id'];
 
@@ -118,3 +125,7 @@ export function suggestNext(s: BunkerView): Suggestion | null {
   if (affordable.length) return affordable.sort((a, b) => b.gain / Math.max(1, price(b)) - a.gain / Math.max(1, price(a)))[0]!;
   return options.sort((a, b) => price(a) - price(b))[0]!;
 }
+
+/** Beds in the bunk room; you take one yourself, guests take the rest. */
+export const beds = (s: Pick<GameState, 'rooms'>) => BEDS[roomTier(s, 'bunks')];
+export const freeBeds = (s: Pick<GameState, 'rooms' | 'guests'>) => Math.max(0, beds(s) - 1 - s.guests);

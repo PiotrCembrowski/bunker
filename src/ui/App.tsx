@@ -16,6 +16,12 @@ import { RoomSheet } from '../screens/bunker/RoomSheet';
 import { PawnShop } from '../screens/shop/PawnShop';
 import { ToolShed } from '../screens/shop/ToolShed';
 import { TreasurePopup } from '../screens/TreasurePopup';
+import { EventCard } from '../screens/EventCard';
+import { DerrickDialog } from '../screens/DerrickDialog';
+import { MenuDialog } from '../screens/Menus';
+import { TitleScreen } from '../screens/TitleScreen';
+import { EndScreen } from '../screens/EndScreen';
+import { startClock } from '../store/clock';
 
 /** Icon sizes match Icon3D's rounding (2× px, up to a multiple of 32). */
 function preloadIcons() {
@@ -29,14 +35,32 @@ function preloadIcons() {
 }
 
 export function App() {
+  const screen = useUi((u) => u.screen);
+  useEffect(() => installUiEffects(), []);
+  useEffect(startClock, []);
+  useEffect(preloadIcons, []);
+  if (screen === 'title') return <TitleScreen />;
+  if (screen === 'end') return <EndScreen />;
+  return <Game />;
+}
+
+function Modals() {
+  return (
+    <>
+      <TreasurePopup />
+      <EventCard />
+      <DerrickDialog />
+      <MenuDialog inGame />
+    </>
+  );
+}
+
+function Game() {
   const desktop = useDesktop();
   const tab = useUi((u) => u.tab);
   const roomOpen = useUi((u) => u.room !== null);
   const setTab = useUi((u) => u.setTab);
   const back = () => setTab('dig');
-
-  useEffect(() => installUiEffects(), []);
-  useEffect(preloadIcons, []);
 
   const shop =
     tab === 'pawn' ? <PawnShop desktop={desktop} onClose={back} /> : tab === 'tools' ? <ToolShed desktop={desktop} onClose={back} /> : tab === 'bunker' && !desktop ? <BunkerScreen /> : null;
@@ -59,7 +83,7 @@ export function App() {
         </main>
         {shop}
         <RoomSheet desktop />
-        <TreasurePopup />
+        <Modals />
       </div>
     );
   }
@@ -75,7 +99,7 @@ export function App() {
         <RoomSheet desktop={false} />
       </main>
       <TabBar />
-      <TreasurePopup />
+      <Modals />
     </div>
   );
 }

@@ -148,3 +148,37 @@ export function ghostDerrick(): THREE.Group {
 export function grassTuft(): THREE.Mesh {
   return cone(0.05, 0.16, C.grassD, {}, 5);
 }
+
+export interface PumpJackParts {
+  /** The walking beam: rotate about z to nod. */
+  beam: THREE.Group;
+  crank: THREE.Group;
+}
+
+/** A little nodding pump jack for an oil pocket with a derrick on it. */
+export function pumpJack(): THREE.Group {
+  const g = new THREE.Group();
+  g.name = 'pumpJack';
+  g.add(at(rbox(1.3, 0.1, 0.5, 0.03, C.ink, { r: 0.6 }), 0, 0.05, 0));
+  // Samson post: an A-frame holding the beam's pivot.
+  for (const z of [-0.14, 0.14]) {
+    g.add(at(box(0.06, 0.78, 0.06, C.red, { r: 0.45 }), -0.16, 0.48, z, 0, 0, -0.18));
+    g.add(at(box(0.06, 0.78, 0.06, C.red, { r: 0.45 }), 0.16, 0.48, z, 0, 0, 0.18));
+  }
+  const beam = new THREE.Group();
+  beam.position.set(0, 0.86, 0);
+  beam.add(at(rbox(1.25, 0.09, 0.09, 0.02, C.mustard, { r: 0.4 }), 0.05, 0, 0));
+  // Horse head on the well end.
+  beam.add(at(rbox(0.16, 0.34, 0.12, 0.04, C.mustard, { r: 0.4 }), -0.6, -0.08, 0));
+  beam.add(at(cyl(0.008, 0.008, 0.62, C.ink), -0.66, -0.44, 0));
+  g.add(beam);
+  const crank = new THREE.Group();
+  crank.position.set(0.5, 0.34, 0);
+  crank.add(at(rbox(0.34, 0.12, 0.08, 0.03, C.steelD, { m: 0.5 }), 0.08, 0, 0.12));
+  g.add(at(rbox(0.22, 0.22, 0.2, 0.04, C.steel, { m: 0.5 }), 0.5, 0.2, -0.05));
+  g.add(crank);
+  g.add(at(cyl(0.05, 0.05, 0.12, C.steel, { m: 0.6 }), -0.66, 0.16, 0));
+  const parts: PumpJackParts = { beam, crank };
+  g.userData.parts = parts;
+  return g;
+}

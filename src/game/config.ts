@@ -218,3 +218,42 @@ export const VERDICTS = [
   { min: 30, id: 'gettingBy' },
   { min: 0, id: 'optimistic' },
 ] as const;
+
+/* ---------------------------------------------------- Time, oil, events */
+
+export const OIL = {
+  /** Building a derrick on an oil pocket. */
+  derrickPrice: 8000,
+  /** Barrels each derrick pumps per in-game day. */
+  perDay: 1,
+  /** The generator burns this many barrels a day. */
+  generatorBurn: 1,
+} as const;
+
+/** Beds by bunk-room tier (index = tier); you take one yourself. */
+export const BEDS = [0, 2, 4, 4] as const;
+
+export type EventId = 'radio' | 'neighbour' | 'caveIn' | 'flood' | 'goldSpike';
+
+export const EVENTS = {
+  /** No events on the first day. */
+  firstDay: 2,
+  /** Chance of an event on any later day (about one a day). */
+  chance: 0.85,
+  /** Fires somewhere in this share of the day. */
+  window: [0.25, 0.6] as const,
+  weights: { radio: 3, neighbour: 2, caveIn: 2, flood: 2, goldSpike: 2 } as Record<EventId, number>,
+  /** News moves the clock a minute: closer (bad news) or back (good news). */
+  radio: {
+    clock: 1,
+    badNews: 0.55,
+    /** The news never pushes the clock further than this from schedule (minutes). */
+    offsetRange: [-2, 3] as const,
+    peachesCost: 200,
+    peachesBonus: 3,
+  },
+  neighbour: { bonus: 5, gift: 400 },
+  caveIn: { tiles: [2, 4] as const, shoreCost: 300 },
+  flood: { tiles: [2, 3] as const, bailCost: 150 },
+  goldSpike: { rise: 0.2 },
+} as const;

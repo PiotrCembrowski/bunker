@@ -23,7 +23,13 @@ export function newGame(seed: number): GameState {
     lastFind: null,
     rooms: {},
     survivalBonus: 0,
-    stats: { tilesDug: 0, findsFound: 0, treasuresFound: 0, goldFound: 0, cashEarned: 0 },
+    fuel: false,
+    derricks: [],
+    guests: 0,
+    eventAt: null,
+    event: null,
+    lastEvent: null,
+    stats: { tilesDug: 0, findsFound: 0, treasuresFound: 0, goldFound: 0, cashEarned: 0, eventsSeen: 0, oilPumped: 0 },
     phase: 'playing',
   };
 }
