@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Last Shelter — treasure found</title>
+
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,700..900,0..100&family=Rubik:wght@400;500;600;700;800&display=swap">
+
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #2B2420; font-family: 'Rubik', system-ui, sans-serif; color: #2B2420">
+  <dc-import name="Dig" hint-size="390px,844px"></dc-import>
+  <div style="position: absolute; inset: 0; background: rgba(20,16,14,0.74); display: flex; align-items: center; justify-content: center; padding: 24px">
+    <div role="dialog" aria-label="Treasure found" style="width: 342px; box-sizing: border-box; position: relative; border-radius: 26px; background: #F6EBCF; border: 3px solid #2B2420; box-shadow: 0 7px 0 #2B2420; padding: 0 20px 22px; display: flex; flex-direction: column; align-items: center; gap: 14px">
+      <a href="Dig.dc.html" aria-label="Close" style="position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 999px; display: flex; align-items: center; justify-content: center; color: #2B2420; text-decoration: none">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </a>
+      <p style="margin: -18px 0 0; padding: 8px 18px; border-radius: 999px; background: #8CFF3F; border: 3px solid #2B2420; font-size: 13px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase">Legendary find</p>
+
+      <svg width="240" height="176" viewBox="0 0 240 176" role="img" aria-label="An old iron-banded treasure chest bursting with gold coins, glowing green.">
+        <g fill="#8CFF3F" opacity="0.45">
+          <polygon points="120,96 110,-10 130,-10"></polygon>
+          <polygon points="120,96 110,-10 130,-10" transform="rotate(30 120 96)"></polygon>
+          <polygon points="120,96 110,-10 130,-10" transform="rotate(60 120 96)"></polygon>
+          <polygon points="120,96 110,-10 130,-10" transform="rotate(90 120 96)"></polygon>
+          <polygon points="120,96 110,-10 130,-10" transform="rotate(-30 120 96)"></polygon>
+          <polygon points="120,96 110,-10 130,-10" transform="rotate(-60 120 96)"></polygon>
+          <polygon points="120,96 110,-10 130,-10" transform="rotate(-90 120 96)"></polygon>
+        </g>
+        <circle cx="120" cy="100" r="56" fill="#CFF7A8"></circle>
+        <g stroke="#2B2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+          <ellipse cx="120" cy="158" rx="78" ry="10" fill="rgba(43,36,32,0.2)" stroke="none"></ellipse>
+          <path d="M62 92c0-34 116-34 116 0z" fill="#8A4C2C"></path>
+          <path d="M84 70c0-14 72-14 72 0" fill="none" stroke="#5C3D26"></path>
+          <path d="M70 96l-8-26 120 0-8 26z" fill="#E8B530"></path>
+          <circle cx="86" cy="80" r="9" fill="#F3D27A"></circle>
+          <circle cx="108" cy="74" r="9" fill="#F3D27A"></circle>
+          <circle cx="132" cy="76" r="9" fill="#F3D27A"></circle>
+          <circle cx="154" cy="82" r="9" fill="#F3D27A"></circle>
+          <path d="M114 62l6-12 6 12-6 6z" fill="#8CFF3F"></path>
+          <rect x="60" y="94" width="120" height="58" rx="6" fill="#8A4C2C"></rect>
+          <path d="M60 112h120M60 136h120" stroke="#5C3D26" stroke-width="3"></path>
+          <rect x="80" y="94" width="12" height="58" fill="#6B675E"></rect>
+          <rect x="148" y="94" width="12" height="58" fill="#6B675E"></rect>
+          <rect x="108" y="104" width="24" height="26" rx="5" fill="#E8B530"></rect>
+          <circle cx="120" cy="114" r="3.5" fill="#2B2420" stroke="none"></circle>
+          <path d="M120 116v8" stroke-width="3"></path>
+          <circle cx="54" cy="150" r="7" fill="#F3D27A"></circle>
+          <circle cx="190" cy="148" r="7" fill="#F3D27A"></circle>
+          <circle cx="198" cy="160" r="6" fill="#F3D27A"></circle>
+        </g>
+        <path d="M30 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM206 34l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z" fill="#F6EBCF" stroke="#2B2420" stroke-width="2" stroke-linejoin="round"></path>
+      </svg>
+
+      <div style="text-align: center; display: flex; flex-direction: column; gap: 6px">
+        <h1 style="margin: 0; font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100; font-weight: 900; font-size: 32px; line-height: 1.02">Buried treasure chest</h1>
+        <p style="margin: 0; font-size: 15px; line-height: 1.4; color: #6B5A48">Somebody hid this in the rock layer a very long time ago. Finders keepers.</p>
+      </div>
+
+      <div style="width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px" aria-label="Rarity tiers">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px 0; border-radius: 10px; border: 2px solid rgba(43,36,32,0.25); opacity: 0.6">
+          <span style="width: 14px; height: 14px; border-radius: 4px; background: #A79C88; border: 2px solid #2B2420; transform: rotate(45deg)"></span>
+          <span style="font-size: 11px; font-weight: 700">Common</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px 0; border-radius: 10px; border: 2px solid rgba(43,36,32,0.25); opacity: 0.6">
+          <span style="width: 14px; height: 14px; border-radius: 4px; background: #2E9C93; border: 2px solid #2B2420; transform: rotate(45deg)"></span>
+          <span style="font-size: 11px; font-weight: 700">Rare</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px 0; border-radius: 10px; border: 2px solid rgba(43,36,32,0.25); opacity: 0.6">
+          <span style="width: 14px; height: 14px; border-radius: 4px; background: #E8B530; border: 2px solid #2B2420; transform: rotate(45deg)"></span>
+          <span style="font-size: 11px; font-weight: 700">Epic</span>
+        </div>
+        <div aria-current="true" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px 0; border-radius: 10px; background: #2B2420; border: 2px solid #2B2420; color: #8CFF3F">
+          <span style="width: 14px; height: 14px; border-radius: 4px; background: #8CFF3F; border: 2px solid #F6EBCF; transform: rotate(45deg)"></span>
+          <span style="font-size: 11px; font-weight: 800">Legendary</span>
+        </div>
+      </div>
+
+      <div style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; box-sizing: border-box; border-radius: 14px; background: #FFF8E6; border: 2px dashed #2B2420">
+        <span style="font-size: 13px; font-weight: 600; color: #6B5A48">Pawn shop offer</span>
+        <span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100; font-weight: 900; font-size: 26px">$2,500</span>
+      </div>
+
+      <div style="width: 100%; display: flex; flex-direction: column; gap: 10px">
+        <a href="PawnShop.dc.html" style="display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 16px; background: #E8B530; border: 3px solid #2B2420; box-shadow: 0 4px 0 #2B2420; color: #2B2420; font-weight: 800; font-size: 17px; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none">Sell for $2,500</a>
+        <a href="Dig.dc.html" style="display: flex; align-items: center; justify-content: center; height: 50px; border-radius: 16px; background: transparent; border: 3px solid #2B2420; color: #2B2420; font-weight: 700; font-size: 16px; text-decoration: none">Keep it · back to digging</a>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+
+
+</body></html>

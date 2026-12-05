@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Bottom tab bar</title>
+
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,700..900,0..100&family=Rubik:wght@400;500;600;700;800&display=swap">
+
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav aria-label="Main" style="width: 390px; height: 84px; box-sizing: border-box; padding: 8px 10px 12px; background: #F6EBCF; border-top: 3px solid #2B2420; font-family: 'Rubik', system-ui, sans-serif; color: #2B2420; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+  <a href="Dig.dc.html" aria-current="{{ dig.current }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: 14px; text-decoration: none; color: #2B2420; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; background: {{ dig.bg }}; border: {{ dig.border }}">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3l5 5M18.5 5.5L9 15"></path><path d="M9 15l-2.5-2.5-3.5 3.5a3.5 3.5 0 0 0 5 5l3.5-3.5z"></path></svg>
+    Dig
+  </a>
+  <a href="Bunker.dc.html" aria-current="{{ bunker.current }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: 14px; text-decoration: none; color: #2B2420; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; background: {{ bunker.bg }}; border: {{ bunker.border }}">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><rect x="5" y="11" width="14" height="10" rx="2"></rect><circle cx="12" cy="16" r="2.5"></circle><path d="M12 13.5v-1M12 19.5v-1M9.5 16h-1M15.5 16h-1"></path></svg>
+    Bunker
+  </a>
+  <a href="PawnShop.dc.html" aria-current="{{ pawn.current }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: 14px; text-decoration: none; color: #2B2420; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; background: {{ pawn.bg }}; border: {{ pawn.border }}">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"></path><circle cx="7.5" cy="8.5" r="1.5"></circle></svg>
+    Pawn
+  </a>
+  <a href="Tools.dc.html" aria-current="{{ tools.current }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: 14px; text-decoration: none; color: #2B2420; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; background: {{ tools.bg }}; border: {{ tools.border }}">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8c4-4 12-4 16 0"></path><path d="M12 5v16"></path><path d="M10 21h4"></path></svg>
+    Tools
+  </a>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;active&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dig&quot;,&quot;bunker&quot;,&quot;pawn&quot;,&quot;tools&quot;],&quot;default&quot;:&quot;dig&quot;},&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:84}}">
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'dig';
+    const tab = (key) => active === key
+      ? { bg: '#E8B530', border: '3px solid #2B2420', current: 'page' }
+      : { bg: 'transparent', border: '3px solid transparent', current: undefined };
+    return { dig: tab('dig'), bunker: tab('bunker'), pawn: tab('pawn'), tools: tab('tools') };
+  }
+}
+</script>
+
+
+</body></html>

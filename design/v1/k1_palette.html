@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Last Shelter — colour palette and type scale</title>
+
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,700..900,0..100&family=Rubik:wght@400;500;600;700;800&display=swap">
+
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1200px; height: 1040px; box-sizing: border-box; padding: 44px 48px; background-color: #F6EBCF; background-image: radial-gradient(rgba(43,36,32,0.07) 1px, transparent 1.3px); background-size: 6px 6px; font-family: 'Rubik', system-ui, sans-serif; color: #2B2420; display: flex; flex-direction: column; gap: 26px">
+  <div style="display: flex; justify-content: space-between; align-items: flex-end">
+    <div>
+      <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #6B5A48">Last Shelter · style guide</p>
+      <h1 style="margin: 6px 0 0; font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100; font-weight: 900; font-size: 52px; line-height: 1; text-shadow: 3px 3px 0 #E8B530">Colour &amp; type</h1>
+    </div>
+    <p style="margin: 0; max-width: 420px; font-size: 14px; line-height: 1.45; color: #4E4136">Civil-defence poster colours, worn by time: warm mustard, faded red and teal on cream paper, with radioactive green saved for anything rare or glowing.</p>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <h2 style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase">Core</h2>
+    <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px">
+      <sc-for list="{{ core }}" as="c" hint-placeholder-count="8">
+        <div style="border-radius: 14px; overflow: hidden; border: 3px solid #2B2420; background: #FFF8E6; box-shadow: 0 4px 0 #2B2420">
+          <div style="height: 84px; background: {{ c.hex }}; border-bottom: 3px solid #2B2420"></div>
+          <div style="padding: 8px 10px; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 14px; font-weight: 800">{{ c.name }}</span>
+            <span style="font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; color: #4E4136">{{ c.hex }}</span>
+            <span style="font-size: 11px; font-weight: 500; color: #6B5A48; line-height: 1.3">{{ c.use }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 5fr 4fr; gap: 28px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase">Soil layers</h2>
+      <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px">
+        <sc-for list="{{ soil }}" as="c" hint-placeholder-count="5">
+          <div style="border-radius: 12px; overflow: hidden; border: 3px solid #2B2420; background: #FFF8E6">
+            <div style="height: 64px; background-color: {{ c.hex }}; background-image: radial-gradient({{ c.dot }} 1.2px, transparent 1.6px); background-size: 9px 9px; border-bottom: 3px solid #2B2420"></div>
+            <div style="padding: 7px 9px; display: flex; flex-direction: column; gap: 1px">
+              <span style="font-size: 13px; font-weight: 800">{{ c.name }}</span>
+              <span style="font-size: 11px; font-weight: 600; color: #4E4136">{{ c.hex }} · {{ c.depth }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase">Rarity</h2>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+        <sc-for list="{{ rarity }}" as="c" hint-placeholder-count="4">
+          <div style="border-radius: 12px; overflow: hidden; border: 3px solid #2B2420; background: #FFF8E6">
+            <div style="height: 64px; background: {{ c.bg }}; border-bottom: 3px solid #2B2420; display: flex; align-items: center; justify-content: center">
+              <span style="width: 26px; height: 26px; border-radius: 6px; transform: rotate(45deg); background: {{ c.hex }}; border: 3px solid {{ c.ring }}"></span>
+            </div>
+            <div style="padding: 7px 9px; display: flex; flex-direction: column; gap: 1px">
+              <span style="font-size: 13px; font-weight: 800">{{ c.name }}</span>
+              <span style="font-size: 11px; font-weight: 600; color: #4E4136">{{ c.hex }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div style="flex: 1; min-height: 0; display: grid; grid-template-columns: 7fr 4fr; gap: 28px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase">Type scale</h2>
+      <div style="border-radius: 16px; border: 3px solid #2B2420; background: #FFF8E6; padding: 6px 18px">
+        <div style="display: flex; align-items: baseline; gap: 18px; padding: 10px 0; border-bottom: 2px dashed rgba(43,36,32,0.25)">
+          <span style="width: 150px; flex: none; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6B5A48">Display XL · 70/62<br>Fraunces 900 · Soft 100</span>
+          <span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100; font-weight: 900; font-size: 64px; line-height: 0.95">Last Shelter</span>
+        </div>
+        <div style="display: flex; align-items: baseline; gap: 18px; padding: 10px 0; border-bottom: 2px dashed rgba(43,36,32,0.25)">
+          <span style="width: 150px; flex: none; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6B5A48">Display L · 40/40</span>
+          <span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100; font-weight: 900; font-size: 40px; line-height: 1">The sirens are sounding.</span>
+        </div>
+        <div style="display: flex; align-items: baseline; gap: 18px; padding: 10px 0; border-bottom: 2px dashed rgba(43,36,32,0.25)">
+          <span style="width: 150px; flex: none; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6B5A48">Display M · 28/30</span>
+          <span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100; font-weight: 900; font-size: 28px; line-height: 1.07">Buried treasure chest</span>
+        </div>
+        <div style="display: flex; align-items: baseline; gap: 18px; padding: 10px 0; border-bottom: 2px dashed rgba(43,36,32,0.25)">
+          <span style="width: 150px; flex: none; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6B5A48">Button · 17/22<br>Rubik 800 · caps</span>
+          <span style="font-size: 17px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase">Sell for $2,500</span>
+        </div>
+        <div style="display: flex; align-items: baseline; gap: 18px; padding: 10px 0; border-bottom: 2px dashed rgba(43,36,32,0.25)">
+          <span style="width: 150px; flex: none; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6B5A48">Body · 15/21<br>Rubik 500</span>
+          <span style="font-size: 15px; font-weight: 500; line-height: 1.4">Somebody hid this in the rock layer a very long time ago. Finders keepers.</span>
+        </div>
+        <div style="display: flex; align-items: baseline; gap: 18px; padding: 10px 0; border-bottom: 2px dashed rgba(43,36,32,0.25)">
+          <span style="width: 150px; flex: none; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6B5A48">Label · 11/14<br>Rubik 700 · caps +8%</span>
+          <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase">Survival rating · to midnight</span>
+        </div>
+        <div style="display: flex; align-items: baseline; gap: 18px; padding: 10px 0">
+          <span style="width: 150px; flex: none; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6B5A48">Numbers · 15–30<br>Rubik 700 · tabular</span>
+          <span style="font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums">$1,240 · 3 gold · 18 m · 34%</span>
+        </div>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase">Rules of thumb</h2>
+      <div style="flex: 1; border-radius: 16px; border: 3px solid #2B2420; background: #1B2422; color: #F6EBCF; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px">
+        <p style="margin: 0; font-size: 14px; line-height: 1.45"><strong style="color: #8CFF3F">Green glows, only in the dark.</strong> Radioactive green sits on Night or Ink for rare finds, live signals and legendary loot. Never as text on cream.</p>
+        <p style="margin: 0; font-size: 14px; line-height: 1.45"><strong style="color: #F3D27A">Ink on paper for reading.</strong> Body copy is Ink on Cream (about 12:1). Cream text goes on Faded red or Deep teal only, never on Teal or Mustard.</p>
+        <p style="margin: 0; font-size: 14px; line-height: 1.45"><strong style="color: #F3D27A">Chunky and outlined.</strong> 3 px ink outlines, 12–18 px radii and a solid 4–6 px drop shadow give the printed-poster look.</p>
+        <p style="margin: 0; font-size: 14px; line-height: 1.45"><strong style="color: #F3D27A">Worn print.</strong> A 6 px halftone dot at 7–10% ink over flat colour. Soil tiles get their own speckle colour per layer.</p>
+        <p style="margin: 0; font-size: 14px; line-height: 1.45"><strong style="color: #F3D27A">Targets.</strong> Every tap target is at least 44 px; primary buttons are 56–62 px tall for one-thumb play.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1200,&quot;height&quot;:1040}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      core: [
+        { name: 'Mustard', hex: '#E8B530', use: 'Primary buttons, HUD highlights' },
+        { name: 'Faded red', hex: '#B4432F', use: 'Danger, clock, key actions' },
+        { name: 'Teal', hex: '#2E9C93', use: 'Rare tier, progress, sheds' },
+        { name: 'Deep teal', hex: '#1A6B65', use: 'Secondary buttons, headers' },
+        { name: 'Turquoise', hex: '#7FD1C4', use: 'Glass, water, windows' },
+        { name: 'Cream paper', hex: '#F6EBCF', use: 'Panels, cards, light text' },
+        { name: 'Ink', hex: '#2B2420', use: 'Outlines, text, shadows' },
+        { name: 'Radioactive', hex: '#8CFF3F', use: 'Glow, legendary, live' }
+      ],
+      soil: [
+        { name: 'Topsoil', hex: '#7A5233', depth: '0–3 m', dot: 'rgba(201,162,107,0.6)' },
+        { name: 'Clay', hex: '#B5653A', depth: '3–10 m', dot: 'rgba(242,201,160,0.5)' },
+        { name: 'Rock', hex: '#8C877C', depth: '10–25 m', dot: 'rgba(43,36,32,0.3)' },
+        { name: 'Deep rock', hex: '#4B4A55', depth: '25–50 m', dot: 'rgba(232,181,48,0.7)' },
+        { name: 'Bedrock', hex: '#2A2630', depth: '50 m+', dot: 'rgba(127,209,196,0.3)' }
+      ],
+      rarity: [
+        { name: 'Common', hex: '#A79C88', bg: '#F6EBCF', ring: '#2B2420' },
+        { name: 'Rare', hex: '#2E9C93', bg: '#F6EBCF', ring: '#2B2420' },
+        { name: 'Epic', hex: '#E8B530', bg: '#F6EBCF', ring: '#2B2420' },
+        { name: 'Legendary', hex: '#8CFF3F', bg: '#1B2422', ring: '#F6EBCF' }
+      ]
+    };
+  }
+}
+</script>
+
+
+</body></html>

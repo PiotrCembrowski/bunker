@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Last Shelter — bunker build view</title>
+
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,700..900,0..100&family=Rubik:wght@400;500;600;700;800&display=swap">
+
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #2B2420; font-family: 'Rubik', system-ui, sans-serif; color: #2B2420; display: flex; flex-direction: column">
+  <dc-import name="Hud" cash="{{ cashText }}" gold="3" oil="0" minutes="3" rating="{{ rating }}" hint-size="390px,112px"></dc-import>
+
+  <svg width="390" height="40" viewBox="0 0 390 40" aria-hidden="true" style="display: block; background: #F3D27A">
+    <g stroke="#2B2420" stroke-width="2.5" stroke-linejoin="round">
+      <polygon points="0,40 390,40 390,14 26,14" fill="#7FB069"></polygon>
+      <polygon points="40,40 76,40 86,30 50,30" fill="#1F6E6A"></polygon>
+      <ellipse cx="63" cy="30" rx="19" ry="6" fill="#2E9C93"></ellipse>
+      <circle cx="63" cy="29" r="3" fill="#E8B530"></circle>
+      <path d="M300 34l6-6M200 36l5-5M140 30l5-5" stroke="#5E8F4D" stroke-linecap="round"></path>
+    </g>
+  </svg>
+
+  <div style="flex: 1; min-height: 0; position: relative; padding: 10px 14px 12px; display: flex; flex-direction: column; gap: 10px; background-color: #B5653A; background-image: radial-gradient(rgba(242,201,160,0.30) 1.2px, transparent 1.6px), linear-gradient(#B5653A 0 46%, #8C877C 46% 100%); background-size: 9px 9px, 100% 100%">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <h1 style="margin: 0; font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100; font-weight: 900; font-size: 26px; line-height: 1; color: #F6EBCF; text-shadow: 2px 2px 0 #2B2420">Your bunker</h1>
+      <span style="padding: 6px 10px; border-radius: 999px; background: #2B2420; color: #F6EBCF; font-size: 12px; font-weight: 700">{{ roomsText }}</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 112px; gap: 8px">
+      <a href="Room.dc.html" aria-label="Entrance hatch and airlock, tier 2 solid" style="display: flex; flex-direction: column; box-sizing: border-box; height: 100%; border-radius: 12px; border: 3px solid #2B2420; overflow: hidden; text-decoration: none; color: #2B2420; background: #F6EBCF; box-shadow: 0 4px 0 #1A1512">
+        <svg viewBox="0 0 110 66" width="100%" height="66" aria-hidden="true" style="display: block">
+          <rect width="110" height="66" fill="#DCD3C0"></rect><polygon points="0,0 14,9 14,55 0,66" fill="#BDB3A0"></polygon><polygon points="110,0 96,9 96,55 110,66" fill="#BDB3A0"></polygon><polygon points="0,0 110,0 96,9 14,9" fill="#A79C88"></polygon><polygon points="0,66 110,66 96,55 14,55" fill="#8C877C"></polygon>
+          <g stroke="#2B2420" stroke-width="2" stroke-linejoin="round"><circle cx="55" cy="32" r="17" fill="#2E9C93"></circle><circle cx="55" cy="32" r="7" fill="none" stroke-width="2.5"></circle><path d="M55 22v20M45 32h20" stroke-width="2.5"></path><path d="M24 12v42M30 12v42M24 22h6M24 32h6M24 42h6" stroke="#6B5A48"></path></g>
+        </svg>
+        <div style="flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 7px; border-top: 2px solid #2B2420"><span style="font-size: 12px; font-weight: 800">Airlock</span><span style="display: flex; gap: 2px"><span style="width: 7px; height: 7px; background: #2E9C93; border: 1.5px solid #2B2420"></span><span style="width: 7px; height: 7px; background: #2E9C93; border: 1.5px solid #2B2420"></span><span style="width: 7px; height: 7px; background: transparent; border: 1.5px solid #2B2420"></span></span></div>
+      </a>
+      <a href="Room.dc.html" aria-label="Bunk room, tier 1 makeshift" style="display: flex; flex-direction: column; box-sizing: border-box; height: 100%; border-radius: 12px; border: 3px solid #2B2420; overflow: hidden; text-decoration: none; color: #2B2420; background: #F6EBCF; box-shadow: 0 4px 0 #1A1512">
+        <svg viewBox="0 0 110 66" width="100%" height="66" aria-hidden="true" style="display: block">
+          <rect width="110" height="66" fill="#D9B886"></rect><polygon points="0,0 14,9 14,55 0,66" fill="#B08A57"></polygon><polygon points="110,0 96,9 96,55 110,66" fill="#B08A57"></polygon><polygon points="0,0 110,0 96,9 14,9" fill="#9A7748"></polygon><polygon points="0,66 110,66 96,55 14,55" fill="#8A6A43"></polygon>
+          <path d="M14 20h82M14 34h82" stroke="#C49F6A" stroke-width="1.5"></path>
+          <g stroke="#2B2420" stroke-width="2" stroke-linejoin="round"><path d="M28 14v42M82 14v42"></path><rect x="28" y="22" width="54" height="8" fill="#B4432F"></rect><rect x="28" y="44" width="54" height="8" fill="#2E9C93"></rect><rect x="30" y="17" width="12" height="5" rx="2" fill="#F6EBCF"></rect><rect x="30" y="39" width="12" height="5" rx="2" fill="#F6EBCF"></rect></g>
+        </svg>
+        <div style="flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 7px; border-top: 2px solid #2B2420"><span style="font-size: 12px; font-weight: 800">Bunks</span><span style="display: flex; gap: 2px"><span style="width: 7px; height: 7px; background: #2E9C93; border: 1.5px solid #2B2420"></span><span style="width: 7px; height: 7px; border: 1.5px solid #2B2420"></span><span style="width: 7px; height: 7px; border: 1.5px solid #2B2420"></span></span></div>
+      </a>
+      <a href="Room.dc.html" aria-label="Food storage and hydroponic garden, tier 3 high-tech" style="display: flex; flex-direction: column; box-sizing: border-box; height: 100%; border-radius: 12px; border: 3px solid #2B2420; overflow: hidden; text-decoration: none; color: #2B2420; background: #F6EBCF; box-shadow: 0 4px 0 #1A1512">
+        <svg viewBox="0 0 110 66" width="100%" height="66" aria-hidden="true" style="display: block">
+          <rect width="110" height="66" fill="#C9F1EA"></rect><polygon points="0,0 14,9 14,55 0,66" fill="#8FD3C8"></polygon><polygon points="110,0 96,9 96,55 110,66" fill="#8FD3C8"></polygon><polygon points="0,0 110,0 96,9 14,9" fill="#5FB3B8"></polygon><polygon points="0,66 110,66 96,55 14,55" fill="#2E9C93"></polygon>
+          <rect x="18" y="11" width="74" height="3" rx="1.5" fill="#8CFF3F"></rect>
+          <g stroke="#2B2420" stroke-width="2" stroke-linejoin="round"><path d="M20 34h34M20 50h34"></path><rect x="22" y="24" width="8" height="10" fill="#E8B530"></rect><rect x="33" y="24" width="8" height="10" fill="#B4432F"></rect><rect x="44" y="27" width="8" height="7" fill="#F6EBCF"></rect><rect x="22" y="40" width="8" height="10" fill="#B4432F"></rect><rect x="33" y="40" width="8" height="10" fill="#E8B530"></rect><rect x="62" y="40" width="28" height="12" rx="2" fill="#7A5233"></rect><path d="M68 40c-4-8 0-14 2-16 2 4 2 10-2 16zM78 40c0-8 6-12 8-12 0 4-2 10-8 12zM74 40c-2-10 2-16 4-18" fill="#5FB35A"></path></g>
+        </svg>
+        <div style="flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 7px; border-top: 2px solid #2B2420"><span style="font-size: 12px; font-weight: 800">Food &amp; garden</span><span style="display: flex; gap: 2px"><span style="width: 7px; height: 7px; background: #2E9C93; border: 1.5px solid #2B2420"></span><span style="width: 7px; height: 7px; background: #2E9C93; border: 1.5px solid #2B2420"></span><span style="width: 7px; height: 7px; background: #2E9C93; border: 1.5px solid #2B2420"></span></span></div>
+      </a>
+
+      <a href="Room.dc.html" aria-label="Water filtration, tier 1 makeshift" style="display: flex; flex-direction: column; box-sizing: border-box; height: 100%; border-radius: 12px; border: 3px solid #2B2420; overflow: hidden; text-decoration: none; color: #2B2420; background: #F6EBCF; box-shadow: 0 4px 0 #1A1512">
+        <svg viewBox="0 0 110 66" width="100%" height="66" aria-hidden="true" style="display: block">
+          <rect width="110" height="66" fill="#D9B886"></rect><polygon points="0,0 14,9 14,55 0,66" fill="#B08A57"></polygon><polygon points="110,0 96,9 96,55 110,66" fill="#B08A57"></polygon><polygon points="0,0 110,0 96,9 14,9" fill="#9A7748"></polygon><polygon points="0,66 110,66 96,55 14,55" fill="#8A6A43"></polygon>
+          <g stroke="#2B2420" stroke-width="2" stroke-linejoin="round"><rect x="26" y="18" width="26" height="36" rx="8" fill="#7FD1C4"></rect><path d="M26 30h26" stroke-width="1.5"></path><path d="M52 26h14v20h12" fill="none" stroke="#6B675E" stroke-width="4"></path><path d="M52 26h14v20h12" fill="none"></path><rect x="76" y="38" width="12" height="16" rx="2" fill="#F6EBCF"></rect><path d="M39 36c3 4 3 7 0 7s-3-3 0-7z" fill="#F6EBCF" stroke-width="1.5"></path></g>
+        </svg>
+        <div style="flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 7px; border-top: 2px solid #2B2420"><span style="font-size: 12px; font-weight: 800">Water</span><span style="display: flex; gap: 2px"><span style="width: 7px; height: 7px; background: #2E9C93; border: 1.5px solid #2B2420"></span><span style="width: 7px; height: 7px; border: 1.5px solid #2B2420"></span><span style="width: 7px; height: 7px; border: 1.5px solid #2B2420"></span></span></div>
+      </a>
+      <a href="Room.dc.html" aria-label="Generator room, tier 1 makeshift, no fuel" style="display: flex; flex-direction: column; box-sizing: border-box; height: 100%; border-radius: 12px; border: 3px solid #2B2420; overflow: hidden; text-decoration: none; color: #2B2420; background: #F6EBCF; box-shadow: 0 4px 0 #1A1512; position: relative">
+        <svg viewBox="0 0 110 66" width="100%" height="66" aria-hidden="true" style="display: block">
+          <rect width="110" height="66" fill="#D9B886"></rect><polygon points="0,0 14,9 14,55 0,66" fill="#B08A57"></polygon><polygon points="110,0 96,9 96,55 110,66" fill="#B08A57"></polygon><polygon points="0,0 110,0 96,9 14,9" fill="#9A7748"></polygon><polygon points="0,66 110,66 96,55 14,55" fill="#8A6A43"></polygon>
+          <g stroke="#2B2420" stroke-width="2" stroke-linejoin="round"><rect x="22" y="26" width="44" height="28" rx="4" fill="#E8B530"></rect><path d="M46 30l-8 12h8l-4 9 10-13h-8l4-8z" fill="#F6EBCF" stroke-width="1.5"></path><path d="M60 26V14h8" fill="none" stroke="#6B675E" stroke-width="4"></path><rect x="74" y="34" width="14" height="20" rx="3" fill="#2B2420"></rect><path d="M74 40h14M74 48h14" stroke="#2E9C93"></path></g>
+        </svg>
+        <div style="flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 7px; border-top: 2px solid #2B2420"><span style="font-size: 12px; font-weight: 800">Generator</span><span style="display: flex; gap: 2px"><span style="width: 7px; height: 7px; background: #2E9C93; border: 1.5px solid #2B2420"></span><span style="width: 7px; height: 7px; border: 1.5px solid #2B2420"></span><span style="width: 7px; height: 7px; border: 1.5px solid #2B2420"></span></span></div>
+        <span style="position: absolute; top: 6px; right: 6px; padding: 2px 6px; border-radius: 999px; background: #B4432F; color: #F6EBCF; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; border: 2px solid #2B2420">No fuel</span>
+      </a>
+
+      <sc-if value="{{ air.built }}" hint-placeholder-val="{{ false }}">
+        <a href="Room.dc.html" aria-label="Air filtration, tier 1 makeshift" style="display: flex; flex-direction: column; box-sizing: border-box; height: 100%; border-radius: 12px; border: 3px solid #2B2420; overflow: hidden; text-decoration: none; color: #2B2420; background: #F6EBCF; box-shadow: 0 4px 0 #1A1512">
+          <svg viewBox="0 0 110 66" width="100%" height="66" aria-hidden="true" style="display: block">
+            <rect width="110" height="66" fill="#D9B886"></rect><polygon points="0,0 14,9 14,55 0,66" fill="#B08A57"></polygon><polygon points="110,0 96,9 96,55 110,66" fill="#B08A57"></polygon><polygon points="0,0 110,0 96,9 14,9" fill="#9A7748"></polygon><polygon points="0,66 110,66 96,55 14,55" fill="#8A6A43"></polygon>
+            <g stroke="#2B2420" stroke-width="2" stroke-linejoin="round"><circle cx="45" cy="34" r="16" fill="#F6EBCF"></circle><path d="M45 34c0-10 8-10 8-6s-8 6-8 6c10 0 10 8 6 8s-6-8-6-8c0 10-8 10-8 6s8-6 8-6c-10 0-10-8-6-8s6 8 6 8z" fill="#2E9C93"></path><rect x="68" y="20" width="20" height="34" rx="3" fill="#A79C88"></rect><path d="M72 26h12M72 32h12M72 38h12M72 44h12"></path></g>
+          </svg>
+          <div style="flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 7px; border-top: 2px solid #2B2420"><span style="font-size: 12px; font-weight: 800">Air filter</span><span style="display: flex; gap: 2px"><span style="width: 7px; height: 7px; background: #2E9C93; border: 1.5px solid #2B2420"></span><span style="width: 7px; height: 7px; border: 1.5px solid #2B2420"></span><span style="width: 7px; height: 7px; border: 1.5px solid #2B2420"></span></span></div>
+        </a>
+      </sc-if>
+      <sc-if value="{{ air.empty }}" hint-placeholder-val="{{ true }}">
+        <button type="button" sc-camel-on-click="{{ air.build }}" aria-label="{{ air.aria }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; width: 100%; height: 100%; border-radius: 12px; border: 3px dashed #F6EBCF; background: rgba(43,36,32,0.35); color: #F6EBCF; font-family: 'Rubik', sans-serif; cursor: pointer">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+          <span style="font-size: 12px; font-weight: 800">Air filtration</span>
+          <span style="font-size: 12px; font-weight: 700; color: {{ air.priceColor }}">{{ air.price }}</span>
+        </button>
+      </sc-if>
+
+      <sc-if value="{{ med.built }}" hint-placeholder-val="{{ false }}">
+        <a href="Room.dc.html" aria-label="Medical bay, tier 1 makeshift" style="display: flex; flex-direction: column; box-sizing: border-box; height: 100%; border-radius: 12px; border: 3px solid #2B2420; overflow: hidden; text-decoration: none; color: #2B2420; background: #F6EBCF; box-shadow: 0 4px 0 #1A1512">
+          <svg viewBox="0 0 110 66" width="100%" height="66" aria-hidden="true" style="display: block">
+            <rect width="110" height="66" fill="#D9B886"></rect><polygon points="0,0 14,9 14,55 0,66" fill="#B08A57"></polygon><polygon points="110,0 96,9 96,55 110,66" fill="#B08A57"></polygon><polygon points="0,0 110,0 96,9 14,9" fill="#9A7748"></polygon><polygon points="0,66 110,66 96,55 14,55" fill="#8A6A43"></polygon>
+            <g stroke="#2B2420" stroke-width="2" stroke-linejoin="round"><rect x="22" y="38" width="44" height="10" rx="3" fill="#F6EBCF"></rect><path d="M26 48v6M62 48v6"></path><rect x="70" y="18" width="20" height="24" rx="3" fill="#F6EBCF"></rect><path d="M80 23v14M73 30h14" stroke="#B4432F" stroke-width="3.5"></path></g>
+          </svg>
+          <div style="flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 7px; border-top: 2px solid #2B2420"><span style="font-size: 12px; font-weight: 800">Medical</span><span style="display: flex; gap: 2px"><span style="width: 7px; height: 7px; background: #2E9C93; border: 1.5px solid #2B2420"></span><span style="width: 7px; height: 7px; border: 1.5px solid #2B2420"></span><span style="width: 7px; height: 7px; border: 1.5px solid #2B2420"></span></span></div>
+        </a>
+      </sc-if>
+      <sc-if value="{{ med.empty }}" hint-placeholder-val="{{ true }}">
+        <button type="button" sc-camel-on-click="{{ med.build }}" aria-label="{{ med.aria }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; width: 100%; height: 100%; border-radius: 12px; border: 3px dashed #F6EBCF; background: rgba(43,36,32,0.35); color: #F6EBCF; font-family: 'Rubik', sans-serif; cursor: pointer">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+          <span style="font-size: 12px; font-weight: 800">Medical bay</span>
+          <span style="font-size: 12px; font-weight: 700; color: {{ med.priceColor }}">{{ med.price }}</span>
+        </button>
+      </sc-if>
+
+      <sc-if value="{{ work.built }}" hint-placeholder-val="{{ false }}">
+        <a href="Room.dc.html" aria-label="Workshop, tier 1 makeshift" style="display: flex; flex-direction: column; box-sizing: border-box; height: 100%; border-radius: 12px; border: 3px solid #2B2420; overflow: hidden; text-decoration: none; color: #2B2420; background: #F6EBCF; box-shadow: 0 4px 0 #1A1512">
+          <svg viewBox="0 0 110 66" width="100%" height="66" aria-hidden="true" style="display: block">
+            <rect width="110" height="66" fill="#D9B886"></rect><polygon points="0,0 14,9 14,55 0,66" fill="#B08A57"></polygon><polygon points="110,0 96,9 96,55 110,66" fill="#B08A57"></polygon><polygon points="0,0 110,0 96,9 14,9" fill="#9A7748"></polygon><polygon points="0,66 110,66 96,55 14,55" fill="#8A6A43"></polygon>
+            <g stroke="#2B2420" stroke-width="2" stroke-linejoin="round"><rect x="20" y="40" width="70" height="8" fill="#8A4C2C"></rect><path d="M24 48v6M86 48v6"></path><rect x="24" y="16" width="62" height="18" fill="#C49F6A"></rect><path d="M34 20v10M44 20l4 10M60 20v10M70 22h10"></path><rect x="56" y="32" width="14" height="8" rx="2" fill="#B4432F"></rect></g>
+          </svg>
+          <div style="flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 7px; border-top: 2px solid #2B2420"><span style="font-size: 12px; font-weight: 800">Workshop</span><span style="display: flex; gap: 2px"><span style="width: 7px; height: 7px; background: #2E9C93; border: 1.5px solid #2B2420"></span><span style="width: 7px; height: 7px; border: 1.5px solid #2B2420"></span><span style="width: 7px; height: 7px; border: 1.5px solid #2B2420"></span></span></div>
+        </a>
+      </sc-if>
+      <sc-if value="{{ work.empty }}" hint-placeholder-val="{{ true }}">
+        <button type="button" sc-camel-on-click="{{ work.build }}" aria-label="{{ work.aria }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; width: 100%; height: 100%; border-radius: 12px; border: 3px dashed #F6EBCF; background: rgba(43,36,32,0.35); color: #F6EBCF; font-family: 'Rubik', sans-serif; cursor: pointer">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+          <span style="font-size: 12px; font-weight: 800">Workshop</span>
+          <span style="font-size: 12px; font-weight: 700; color: {{ work.priceColor }}">{{ work.price }}</span>
+        </button>
+      </sc-if>
+
+      <button type="button" disabled="" aria-label="Comms and radio room, locked until 25 metres deep" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; width: 100%; height: 100%; border-radius: 12px; border: 3px dashed rgba(246,235,207,0.6); background: rgba(43,36,32,0.5); color: #F6EBCF; font-family: 'Rubik', sans-serif">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+        <span style="font-size: 12px; font-weight: 800">Comms room</span>
+        <span style="font-size: 11px; font-weight: 600">Reach 25 m</span>
+      </button>
+
+      <button type="button" disabled="" aria-label="Arcade room, luxury, costs 10 gold" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; width: 100%; height: 100%; border-radius: 12px; border: 3px dashed #E8B530; background: rgba(43,36,32,0.55); color: #F6EBCF; font-family: 'Rubik', sans-serif">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E8B530" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M7 21V5l2-2h6l2 2v16z"></path><rect x="9" y="6" width="6" height="5" fill="#8CFF3F" stroke="#2B2420"></rect><circle cx="10" cy="15" r="1.3" fill="#E8B530"></circle><circle cx="14" cy="15" r="1.3" fill="#B4432F"></circle></svg>
+        <span style="font-size: 12px; font-weight: 800">Arcade</span>
+        <span style="font-size: 11px; font-weight: 700; color: #F3D27A">10 gold</span>
+      </button>
+      <button type="button" disabled="" aria-label="Mini cinema, luxury, costs 25 gold" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; width: 100%; height: 100%; border-radius: 12px; border: 3px dashed #E8B530; background: rgba(43,36,32,0.55); color: #F6EBCF; font-family: 'Rubik', sans-serif">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E8B530" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="11" rx="1.5"></rect><path d="M6 21l2-3h8l2 3M10 8l4 2.5-4 2.5z"></path></svg>
+        <span style="font-size: 12px; font-weight: 800">Mini cinema</span>
+        <span style="font-size: 11px; font-weight: 700; color: #F3D27A">25 gold</span>
+      </button>
+      <button type="button" disabled="" aria-label="Gold-plated toilet, luxury, costs 50 gold" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; width: 100%; height: 100%; border-radius: 12px; border: 3px dashed #E8B530; background: rgba(43,36,32,0.55); color: #F6EBCF; font-family: 'Rubik', sans-serif">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E8B530" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h6v7H6zM4 10h16c0 4-3 6-6 6l1 5H9l1-5c-3 0-6-2-6-6z"></path></svg>
+        <span style="font-size: 12px; font-weight: 800">Gold toilet</span>
+        <span style="font-size: 11px; font-weight: 700; color: #F3D27A">50 gold</span>
+      </button>
+    </div>
+
+    <div role="status" style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #F6EBCF; border: 3px solid #2B2420">
+      <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E8B530" stroke="#2B2420" stroke-width="2"></circle><path d="M12 7v6M12 16.5v.5" stroke="#2B2420" stroke-width="2.6" stroke-linecap="round"></path></svg>
+      <div style="display: flex; flex-direction: column; gap: 1px; min-width: 0">
+        <span style="font-size: 14px; font-weight: 800">{{ tipTitle }}</span>
+        <span style="font-size: 12px; font-weight: 500; color: #6B5A48">{{ tipSub }}</span>
+      </div>
+    </div>
+  </div>
+
+  <dc-import name="TabBar" active="bunker" hint-size="390px,84px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844}}">
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const built = s.built || {};
+    const cash = s.cash ?? 4980;
+    const money = (n) => '$' + n.toLocaleString('en-US');
+    const plan = { air: { name: 'Air filtration', cost: 1800, gain: 12 }, med: { name: 'Medical bay', cost: 2400, gain: 10 }, work: { name: 'Workshop', cost: 1500, gain: 6 } };
+    let rating = 34;
+    Object.keys(plan).forEach((k) => { if (built[k]) rating += plan[k].gain; });
+    const slot = (k) => {
+      const p = plan[k];
+      const afford = cash >= p.cost;
+      return {
+        built: !!built[k],
+        empty: !built[k],
+        price: money(p.cost),
+        priceColor: afford ? '#F3D27A' : '#FFE3DC',
+        aria: 'Build ' + p.name + ' for ' + money(p.cost) + (afford ? '' : ', not enough cash'),
+        build: () => {
+          if (built[k] || !afford) {
+            if (!afford) this.setState({ tip: { title: 'Not enough cash', sub: p.name + ' costs ' + money(p.cost) + '. Sell some finds first.' } });
+            return;
+          }
+          this.setState({ built: Object.assign({}, built, { [k]: 1 }), cash: cash - p.cost, tip: { title: p.name + ' built', sub: 'Survival rating +' + p.gain + '%. Tap the room to upgrade it.' } });
+        }
+      };
+    };
+    const count = 5 + Object.keys(built).length;
+    const tip = s.tip || { title: 'Next: air filtration (+12%)', sub: 'Tap an empty slot to build. Tap a room to upgrade.' };
+    return {
+      cashText: money(cash),
+      rating: rating,
+      roomsText: count + ' of 12 rooms',
+      air: slot('air'), med: slot('med'), work: slot('work'),
+      tipTitle: tip.title,
+      tipSub: tip.sub
+    };
+  }
+}
+</script>
+
+
+</body></html>

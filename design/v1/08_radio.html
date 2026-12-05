@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Last Shelter — emergency radio broadcast</title>
+
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,700..900,0..100&family=Rubik:wght@400;500;600;700;800&display=swap">
+
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #2B2420; font-family: 'Rubik', system-ui, sans-serif; color: #F6EBCF">
+  <dc-import name="Dig" hint-size="390px,844px"></dc-import>
+  <div style="position: absolute; inset: 0; background: rgba(20,16,14,0.78); display: flex; align-items: center; justify-content: center; padding: 20px">
+    <div role="alertdialog" aria-label="Emergency radio broadcast" style="width: 350px; box-sizing: border-box; border-radius: 26px; background: #1B2422; border: 3px solid #F6EBCF; box-shadow: 0 7px 0 #0E1312; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <span style="display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: #B4432F; border: 2px solid #F6EBCF; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase"><span style="width: 9px; height: 9px; border-radius: 999px; background: #F6EBCF"></span>On air</span>
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #C9F1EA">Day 12 · 21:40</span>
+      </div>
+
+      <svg width="310" height="116" viewBox="0 0 310 116" role="img" aria-label="A wooden 1950s-style valve radio with a glowing green tuning dial" style="display: block; align-self: center">
+        <g stroke="#0E1312" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M40 30c0-16 230-16 230 0v66H40z" fill="#8A4C2C"></path>
+          <path d="M60 30c0-8 190-8 190 0" fill="none" stroke="#C9704A" stroke-width="2.5"></path>
+          <rect x="58" y="36" width="112" height="54" rx="12" fill="#F6EBCF"></rect>
+          <path d="M70 46h88M70 56h88M70 66h88M70 76h88" stroke="#C9A26B" stroke-width="3"></path>
+          <rect x="182" y="38" width="72" height="24" rx="6" fill="#0E1312"></rect>
+          <circle cx="198" cy="78" r="10" fill="#E8B530"></circle>
+          <circle cx="238" cy="78" r="10" fill="#E8B530"></circle>
+          <path d="M198 72v6M238 72l4 5" stroke-width="2.5"></path>
+          <rect x="54" y="96" width="14" height="10" fill="#5C3D26"></rect>
+          <rect x="242" y="96" width="14" height="10" fill="#5C3D26"></rect>
+        </g>
+        <rect x="186" y="42" width="64" height="16" rx="4" fill="#8CFF3F"></rect>
+        <path d="M192 54v-6M200 54v-3M208 54v-6M216 54v-3M224 54v-6M232 54v-3M240 54v-6" stroke="#1B2422" stroke-width="1.5"></path>
+        <path d="M219 44v14" stroke="#B4432F" stroke-width="2.5"></path>
+        <path d="M24 46c-6 8-6 22 0 30M12 38c-10 14-10 32 0 46M286 46c6 8 6 22 0 30M298 38c10 14 10 32 0 46" fill="none" stroke="#8CFF3F" stroke-width="3" stroke-linecap="round"></path>
+      </svg>
+
+      <div>
+        <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #8CFF3F">Civil Defence Radio · 640 AM</p>
+        <h1 style="margin: 6px 0 0; font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100; font-weight: 900; font-size: 28px; line-height: 1.05; color: #F6EBCF">The clock has moved forward</h1>
+      </div>
+      <p style="margin: 0; padding: 12px 14px; border-radius: 14px; background: #F6EBCF; color: #2B2420; font-size: 15px; font-weight: 500; line-height: 1.45">“Residents are advised to remain calm, stock up on tinned peaches and, under no circumstances, dig under the gas line.”</p>
+
+      <div style="display: flex; gap: 8px; flex-wrap: wrap">
+        <span style="padding: 6px 10px; border-radius: 10px; background: #B4432F; border: 2px solid #F6EBCF; font-size: 13px; font-weight: 700">Clock −1 minute</span>
+        <span style="padding: 6px 10px; border-radius: 10px; background: #24312E; border: 2px solid #5FB3B8; font-size: 13px; font-weight: 700; color: #C9F1EA">Peaches on sale today</span>
+      </div>
+
+      <sc-if value="{{ open }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <button type="button" sc-camel-on-click="{{ stock }}" style="min-height: 58px; padding: 8px 16px; border-radius: 16px; border: 3px solid #0E1312; background: #E8B530; box-shadow: 0 4px 0 #0E1312; color: #2B2420; font-family: 'Rubik', sans-serif; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer">
+            <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 800">Stock up on peaches</span><span style="font-size: 12px; font-weight: 600">+3% survival rating</span></span>
+            <span style="font-size: 16px; font-weight: 800">−$200</span>
+          </button>
+          <button type="button" sc-camel-on-click="{{ ignore }}" style="min-height: 52px; padding: 8px 16px; border-radius: 16px; border: 3px solid #F6EBCF; background: transparent; color: #F6EBCF; font-family: 'Rubik', sans-serif; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer">
+            <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 800">Turn it off, keep digging</span><span style="font-size: 12px; font-weight: 600; color: #C9F1EA">No change. Probably fine.</span></span>
+          </button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="display: flex; flex-direction: column; gap: 10px">
+          <p style="margin: 0; padding: 12px 14px; border-radius: 14px; border: 2px dashed #8CFF3F; font-size: 15px; font-weight: 600; line-height: 1.4">{{ outcome }}</p>
+          <a href="Dig.dc.html" style="height: 54px; border-radius: 16px; border: 3px solid #0E1312; background: #E8B530; box-shadow: 0 4px 0 #0E1312; color: #2B2420; font-size: 16px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; display: flex; align-items: center; justify-content: center">Back to the dig</a>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844}}">
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    return {
+      open: !s.choice,
+      done: !!s.choice,
+      outcome: s.choice === 'stock'
+        ? '48 tins of peaches stacked in the food store. Survival rating up 3%. Your dentist would not approve.'
+        : 'You turn the dial to the dance-music station. The shovel keeps moving. The clock does too.',
+      stock: () => this.setState({ choice: 'stock' }),
+      ignore: () => this.setState({ choice: 'ignore' })
+    };
+  }
+}
+</script>
+
+
+</body></html>
