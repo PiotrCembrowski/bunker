@@ -35,6 +35,8 @@ export class Engine {
   private readonly resizeCbs = new Set<ResizeCallback>();
   private raf = 0;
   private running = false;
+  /** Kept stopped by the app (e.g. covered by a full-screen sheet), even when the tab is visible. */
+  private suspended = false;
   private last = 0;
   private time = 0;
   private width = 1;
@@ -91,6 +93,13 @@ export class Engine {
     cancelAnimationFrame(this.raf);
   }
 
+  /** Stop the loop until resumed; the canvas keeps its last frame. */
+  setSuspended(suspended: boolean): void {
+    this.suspended = suspended;
+    if (suspended) this.stop();
+    else if (!document.hidden) this.start();
+  }
+
   dispose(): void {
     this.stop();
     this.ro.disconnect();
@@ -102,7 +111,7 @@ export class Engine {
 
   private readonly onVisibility = () => {
     if (document.hidden) this.stop();
-    else this.start();
+    else if (!this.suspended) this.start();
   };
 
   private resize() {

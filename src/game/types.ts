@@ -31,6 +31,9 @@ export interface Market {
   /** Change since yesterday, as a share (0.05 = +5%). */
   goldChange: number;
   oilChange: number;
+  /** Multiplier on find values at the pawn shop. */
+  finds: number;
+  findsChange: number;
 }
 
 export interface Stats {
@@ -82,12 +85,26 @@ export type Effect =
   | { type: 'find'; x: number; y: number; find: FindId; rarity: Rarity; value: number; gold: number }
   | { type: 'blocked'; x: number; y: number; reason: BlockedReason }
   | { type: 'drained'; x: number; y: number }
-  | { type: 'newDepth'; depth: number; layer: LayerId };
+  | { type: 'newDepth'; depth: number; layer: LayerId }
+  | { type: 'sold'; cash: number; finds: number; gold: number; oil: number }
+  | { type: 'bought'; item: 'tool' | 'pump' | 'oil'; tool?: ToolId; cost: number; goldCost: number }
+  | { type: 'equipped'; tool: ToolId }
+  | { type: 'denied'; reason: DenyReason };
+
+export type DenyReason = 'cash' | 'gold' | 'order' | 'owned' | 'notOwned' | 'nothing';
 
 export type Action =
   | { type: 'dig'; x: number; y: number }
   | { type: 'newGame'; seed: number }
-  | { type: 'devGrant'; cash?: number; gold?: number; tool?: ToolId; pump?: boolean };
+  | { type: 'sell'; find: FindId; count?: number }
+  | { type: 'sellGold'; amount?: number }
+  | { type: 'sellOil'; amount?: number }
+  | { type: 'sellAll' }
+  | { type: 'buyOil'; amount?: number }
+  | { type: 'buyTool'; tool: ToolId }
+  | { type: 'buyPump' }
+  | { type: 'equip'; tool: ToolId }
+  | { type: 'devGrant'; cash?: number; gold?: number; tool?: ToolId; pump?: boolean; oil?: number };
 
 export interface StepResult {
   state: GameState;

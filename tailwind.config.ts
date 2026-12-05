@@ -24,6 +24,10 @@ export default {
           '0%': { opacity: '0', transform: 'translateY(-12px) scale(0.96)' },
           '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
         },
+        spinSlow: {
+          '0%': { transform: 'rotate(0deg)' },
+          '100%': { transform: 'rotate(360deg)' },
+        },
         pop: {
           '0%': { transform: 'scale(0.9)' },
           '60%': { transform: 'scale(1.06)' },
@@ -33,6 +37,7 @@ export default {
       animation: {
         'toast-in': 'toastIn 220ms cubic-bezier(.2,.9,.3,1.2) both',
         pop: 'pop 260ms ease-out',
+        'spin-slow': 'spinSlow 40s linear infinite',
       },
     },
   },

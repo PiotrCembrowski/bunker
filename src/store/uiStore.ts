@@ -1,8 +1,9 @@
 import { create } from 'zustand';
-import { FINDS, LAYER_RULES, PUMP, type FindId, type LayerId, type Rarity } from '../game/config';
+import { FINDS, LAYER_RULES, POPUP_RARITIES, PUMP, type FindId, type LayerId, type Rarity } from '../game/config';
 import { layerAt } from '../game/grid';
 import type { Effect } from '../game/types';
 import { FIND_CONTENT, LAYER_HINT, LAYER_NAME } from '../content/finds';
+import { TOOL_CONTENT } from '../content/tools';
 import { effectBus } from './effects';
 import { playSound, soundForEffect } from '../audio/sfx';
 
@@ -23,6 +24,18 @@ export interface Status {
   dot: Rarity | 'hint' | 'warn';
 }
 
+/** A big find shown in the Treasure popup. */
+export interface TreasureModal {
+  id: number;
+  kind: 'treasure';
+  find: FindId;
+  rarity: Rarity;
+  /** Gold amount for nuggets and veins. */
+  gold: number;
+}
+
+export type Modal = TreasureModal;
+
 export interface UiStore {
   tab: Tab;
   setTab(tab: Tab): void;
@@ -31,9 +44,14 @@ export interface UiStore {
   dismissToast(id: number): void;
   status: Status;
   setStatus(s: Status): void;
+  /** Queued modals; the first one is showing. Game time pauses while any is open (M5). */
+  modals: Modal[];
+  openModal(m: Omit<Modal, 'id'>): void;
+  closeModal(id: number): void;
 }
 
 let toastId = 0;
+let modalId = 0;
 
 export const START_STATUS: Status = {
   title: 'Tap a tile next to the shaft',
@@ -53,7 +71,14 @@ export const useUi = create<UiStore>()((set) => ({
   dismissToast: (id) => set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })),
   status: START_STATUS,
   setStatus: (status) => set({ status }),
+  modals: [],
+  openModal: (m) => set((s) => ({ modals: [...s.modals, { ...m, id: ++modalId }] })),
+  closeModal: (id) => set((s) => ({ modals: s.modals.filter((m) => m.id !== id) })),
 }));
+
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** The find pops out of the soil first; then the popup opens. */
+const POPUP_DELAY = { normal: 700, reduced: 200 };
 
 const money = (n: number) => `$${n.toLocaleString('en-US')}`;
 
@@ -86,6 +111,12 @@ export function statusForEffect(e: Effect): Status | null {
     }
     case 'drained':
       return { title: 'Pumped dry', sub: 'The water is gone. Back to digging.', dot: 'hint' };
+    case 'bought':
+      if (e.item === 'tool' && e.tool) return { title: `${TOOL_CONTENT[e.tool].name} in hand`, sub: TOOL_CONTENT[e.tool].blurb, dot: 'hint' };
+      if (e.item === 'pump') return { title: 'Water pump bought', sub: 'Tap a flooded tile to pump it dry.', dot: 'hint' };
+      return null;
+    case 'equipped':
+      return { title: `${TOOL_CONTENT[e.tool].name} in hand`, sub: TOOL_CONTENT[e.tool].blurb, dot: 'hint' };
     case 'newDepth': {
       const entered = LAYER_RULES.find((l) => l.from === e.depth - 1);
       if (!entered || entered.id === 'topsoil') return null;
@@ -104,7 +135,10 @@ export function installUiEffects(): () => void {
     const ui = useUi.getState();
     const s = statusForEffect(e);
     if (s) ui.setStatus(s);
-    if (e.type === 'find') {
+    if (e.type === 'find' && POPUP_RARITIES.includes(e.rarity)) {
+      const m = { kind: 'treasure', find: e.find, rarity: e.rarity, gold: e.gold } as const;
+      setTimeout(() => useUi.getState().openModal(m), reducedMotion() ? POPUP_DELAY.reduced : POPUP_DELAY.normal);
+    } else if (e.type === 'find') {
       const c = FIND_CONTENT[e.find];
       const sub = e.gold ? `+${e.gold} gold` : FINDS[e.find].oil ? 'Needs a derrick' : money(e.value);
       ui.pushToast({ title: c.name, sub, rarity: e.rarity, find: e.find });

@@ -2,6 +2,8 @@ import { useEffect } from 'react';
 import { useUi } from '../store/uiStore';
 import { installUiEffects } from '../store/uiStore';
 import { iconCache } from '../engine/iconCache';
+import { FIND_CONTENT } from '../content/finds';
+import { TOOL_CONTENT } from '../content/tools';
 import { useDesktop } from './hooks';
 import { HudDesktop, HudMobile } from './Hud';
 import { TabBar } from './TabBar';
@@ -10,15 +12,30 @@ import { DigViewport } from '../screens/dig/DigViewport';
 import { StatusRow } from '../screens/dig/StatusRow';
 import { ComingSoon } from '../screens/ComingSoon';
 import { BunkerPreview } from '../screens/BunkerPreview';
+import { PawnShop } from '../screens/shop/PawnShop';
+import { ToolShed } from '../screens/shop/ToolShed';
+import { TreasurePopup } from '../screens/TreasurePopup';
+
+/** Icon sizes match Icon3D's rounding (2× px, up to a multiple of 32). */
+function preloadIcons() {
+  iconCache.preload(['item:cash', 'item:ingot', 'item:barrel', 'clock:15', 'item:shovel', 'item:coins', 'item:pickaxe', 'room:airlock:1']);
+  // Shop rows (52 px), market strip (30 px) and tool cards (84 px).
+  iconCache.preload([...new Set(Object.values(FIND_CONTENT).map((c) => `item:${c.model}`)), 'item:ingot', 'item:barrel'], 128);
+  iconCache.preload(['item:ingot', 'item:barrel'], 64);
+  iconCache.preload([...Object.values(TOOL_CONTENT).map((c) => `item:${c.model}`), 'item:pump'], 192);
+}
 
 export function App() {
   const desktop = useDesktop();
   const tab = useUi((u) => u.tab);
+  const setTab = useUi((u) => u.setTab);
+  const back = () => setTab('dig');
 
   useEffect(() => installUiEffects(), []);
-  useEffect(() => {
-    iconCache.preload(['item:cash', 'item:ingot', 'item:barrel', 'clock:15', 'item:shovel', 'item:coins', 'item:pickaxe', 'room:airlock:1']);
-  }, []);
+  useEffect(preloadIcons, []);
+
+  const shop =
+    tab === 'pawn' ? <PawnShop desktop={desktop} onClose={back} /> : tab === 'tools' ? <ToolShed desktop={desktop} onClose={back} /> : tab === 'bunker' ? <ComingSoon /> : null;
 
   if (desktop) {
     return (
@@ -30,13 +47,14 @@ export function App() {
             className="relative flex w-[700px] shrink-0 flex-col overflow-hidden rounded-[22px]"
             style={{ boxShadow: '0 0 0 2px rgba(255,255,255,0.12), 0 14px 30px rgba(0,0,0,0.5)' }}
           >
-            <DigViewport layout="desktop" className="min-h-0 flex-1" />
+            <DigViewport layout="desktop" active={tab === 'dig'} className="min-h-0 flex-1" />
             <StatusRow />
             <Toasts />
           </section>
           <BunkerPreview />
         </main>
-        {tab !== 'dig' && <ComingSoon tab={tab} />}
+        {shop}
+        <TreasurePopup />
       </div>
     );
   }
@@ -45,12 +63,13 @@ export function App() {
     <div className="mx-auto flex h-full max-w-[600px] flex-col">
       <HudMobile />
       <main className="relative flex min-h-0 flex-1 flex-col">
-        <DigViewport layout="mobile" className="min-h-0 flex-1" />
+        <DigViewport layout="mobile" active={tab === 'dig'} className="min-h-0 flex-1" />
         <StatusRow compact />
         <Toasts />
-        {tab !== 'dig' && <ComingSoon tab={tab} />}
+        {shop}
       </main>
       <TabBar />
+      <TreasurePopup />
     </div>
   );
 }

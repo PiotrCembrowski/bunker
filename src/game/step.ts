@@ -1,4 +1,5 @@
 import { dig } from './dig';
+import { buyOil, buyPump, buyTool, equipTool, sellAll, sellFind, sellGold, sellOil } from './economy';
 import { newGame } from './state';
 import type { Action, GameState, StepResult } from './types';
 
@@ -8,6 +9,22 @@ export function step(state: GameState, action: Action): StepResult {
     case 'dig':
       if (state.phase !== 'playing') return { state, effects: [] };
       return dig(state, action.x, action.y);
+    case 'sell':
+      return sellFind(state, action.find, action.count);
+    case 'sellGold':
+      return sellGold(state, action.amount);
+    case 'sellOil':
+      return sellOil(state, action.amount);
+    case 'sellAll':
+      return sellAll(state);
+    case 'buyOil':
+      return buyOil(state, action.amount);
+    case 'buyTool':
+      return buyTool(state, action.tool);
+    case 'buyPump':
+      return buyPump(state);
+    case 'equip':
+      return equipTool(state, action.tool);
     case 'newGame':
       return { state: newGame(action.seed), effects: [] };
     case 'devGrant': {
@@ -22,6 +39,7 @@ export function step(state: GameState, action: Action): StepResult {
           ...state,
           cash: state.cash + (action.cash ?? 0),
           gold: state.gold + (action.gold ?? 0),
+          oil: state.oil + (action.oil ?? 0),
           tools,
         },
         effects: [],

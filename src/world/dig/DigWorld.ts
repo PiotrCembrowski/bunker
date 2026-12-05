@@ -382,6 +382,11 @@ export class DigWorld {
     return layerAt(Math.max(0, Math.floor(SOIL_TOP - this.cam.focus.y)));
   }
 
+  /** Pause rendering while something covers the dig site. */
+  setActive(active: boolean): void {
+    this.engine.setSuspended(!active);
+  }
+
   dispose(): void {
     for (const c of this.cleanups) c();
     this.soil.dispose();

@@ -15,7 +15,7 @@ const INSETS: Record<DigLayout, { left: number; right: number }> = {
  * Hosts the dig world's canvas plus its DOM overlays. The world lives as long
  * as this component; arrow keys move a tile cursor and Space / Enter digs.
  */
-export function DigViewport({ layout, className = '' }: { layout: DigLayout; className?: string }) {
+export function DigViewport({ layout, active = true, className = '' }: { layout: DigLayout; active?: boolean; className?: string }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [world, setWorld] = useState<DigWorld | null>(null);
   const insets = INSETS[layout];
@@ -40,6 +40,8 @@ export function DigViewport({ layout, className = '' }: { layout: DigLayout; cla
     world?.setLayout(layout);
     world?.setInsets(INSETS[layout]);
   }, [world, layout]);
+
+  useEffect(() => world?.setActive(active), [world, active]);
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (!world || e.target !== e.currentTarget) return;

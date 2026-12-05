@@ -14,7 +14,7 @@ export function newGame(seed: number): GameState {
     cash: ECONOMY.startCash,
     gold: 0,
     oil: 0,
-    market: { gold: ECONOMY.goldPrice, oil: ECONOMY.oilPrice, goldChange: 0, oilChange: 0 },
+    market: { gold: ECONOMY.goldPrice, oil: ECONOMY.oilPrice, goldChange: 0, oilChange: 0, finds: ECONOMY.findsStart, findsChange: 0 },
     tiles: generateTiles(seed),
     digger: null,
     maxDepth: 0,

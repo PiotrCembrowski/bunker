@@ -122,8 +122,16 @@ export const ECONOMY = {
   startCash: 250,
   goldPrice: 410,
   oilPrice: 95,
-  /** Daily random drift, ± this share. */
+  /** Daily random drift of gold and oil, ± this share. */
   drift: 0.1,
+  /** Mo's daily mood: finds sell for base value × this, drifting ± findsDrift. */
+  findsStart: 1,
+  findsDrift: 0.06,
+  findsMin: 0.85,
+  findsMax: 1.2,
+  /** Gold and oil never drift outside these bounds (share of the start price). */
+  priceMin: 0.6,
+  priceMax: 1.8,
 } as const;
 
 export const CLOCK = {

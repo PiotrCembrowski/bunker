@@ -22,3 +22,5 @@ export function useIcon(key: string, size = 128): string | undefined {
     () => iconCache.get(key, size),
   );
 }
+
+export const useReducedMotion = () => useMediaQuery('(prefers-reduced-motion: reduce)');

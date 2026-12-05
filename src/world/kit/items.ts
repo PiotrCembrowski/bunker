@@ -24,8 +24,10 @@ export type TreasureModel =
   | 'vein'
   | 'oil';
 export type CurrencyModel = 'cash' | 'ingot' | 'barrel';
+/** Shop items that are neither finds nor tools. */
+export type UtilityModel = 'pump';
 export type ToolModel = 'shovel' | 'pickaxe' | 'jackhammer' | 'excavator' | 'rig';
-export type ItemModel = TreasureModel | CurrencyModel | ToolModel;
+export type ItemModel = TreasureModel | CurrencyModel | ToolModel | UtilityModel;
 
 const gold = () => mat(C.goldBright, { m: 0.75, r: 0.3 });
 
@@ -273,6 +275,21 @@ const BUILDERS: Record<ItemModel, () => THREE.Group> = {
     g.add(at(sph(0.12, mat(C.green, { e: C.green, ei: 1 })), 0, 0.6, 0.45, 0, 0, 0, [1, 1.3, 0.3]));
     return g;
   },
+  pump: () => {
+    // Little red water pump: skid, tank, motor, coiled hose.
+    const g = new THREE.Group();
+    g.add(at(rbox(1.1, 0.12, 0.7, 0.04, C.ink, { r: 0.6 }), 0, 0.06, 0));
+    g.add(at(cyl(0.3, 0.3, 0.7, C.red, { r: 0.35, m: 0.2 }, 28), -0.15, 0.45, 0, 0, 0, Math.PI / 2));
+    for (const x of [-0.42, 0.12]) g.add(at(tor(0.305, 0.03, C.steelD, { m: 0.5 }), x, 0.45, 0, 0, Math.PI / 2));
+    g.add(at(rbox(0.32, 0.36, 0.42, 0.05, C.steel, { m: 0.6, r: 0.35 }), 0.36, 0.33, 0));
+    g.add(at(cyl(0.05, 0.05, 0.22, C.steelD, { m: 0.6 }), -0.15, 0.82, 0));
+    g.add(at(cyl(0.11, 0.11, 0.05, C.ink), -0.15, 0.94, 0));
+    g.add(at(tor(0.22, 0.05, C.teal, { r: 0.6 }), 0.36, 0.56, 0.0, Math.PI / 2));
+    g.add(at(tor(0.16, 0.05, C.teal, { r: 0.6 }), 0.36, 0.62, 0.0, Math.PI / 2));
+    g.add(at(cyl(0.06, 0.06, 0.25, C.teal, { r: 0.6 }), -0.58, 0.32, 0, 0, 0, 0.9));
+    g.rotation.y = -0.35;
+    return g;
+  },
   shovel: () => {
     const g = new THREE.Group();
     g.add(at(cyl(0.05, 0.05, 1.4, C.wood), 0, 0.9, 0));
@@ -357,7 +374,8 @@ export const TREASURE_MODELS: readonly TreasureModel[] = [
 ];
 export const CURRENCY_MODELS: readonly CurrencyModel[] = ['cash', 'ingot', 'barrel'];
 export const TOOL_MODELS: readonly ToolModel[] = ['shovel', 'pickaxe', 'jackhammer', 'excavator', 'rig'];
-export const ITEM_MODELS: readonly ItemModel[] = [...TREASURE_MODELS, ...CURRENCY_MODELS, ...TOOL_MODELS];
+export const UTILITY_MODELS: readonly UtilityModel[] = ['pump'];
+export const ITEM_MODELS: readonly ItemModel[] = [...TREASURE_MODELS, ...CURRENCY_MODELS, ...TOOL_MODELS, ...UTILITY_MODELS];
 
 /**
  * Build an item model. Each build reseeds the RNG so randomly scattered
