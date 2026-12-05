@@ -1,0 +1,113 @@
+import { create } from 'zustand';
+import { FINDS, LAYER_RULES, PUMP, type FindId, type LayerId, type Rarity } from '../game/config';
+import { layerAt } from '../game/grid';
+import type { Effect } from '../game/types';
+import { FIND_CONTENT, LAYER_HINT, LAYER_NAME } from '../content/finds';
+import { effectBus } from './effects';
+import { playSound, soundForEffect } from '../audio/sfx';
+
+export type Tab = 'dig' | 'bunker' | 'pawn' | 'tools';
+
+export interface Toast {
+  id: number;
+  title: string;
+  sub?: string;
+  rarity?: Rarity;
+  find?: FindId;
+}
+
+export interface Status {
+  title: string;
+  sub: string;
+  /** Rarity dot colour key, or a neutral dot. */
+  dot: Rarity | 'hint' | 'warn';
+}
+
+export interface UiStore {
+  tab: Tab;
+  setTab(tab: Tab): void;
+  toasts: Toast[];
+  pushToast(t: Omit<Toast, 'id'>): void;
+  dismissToast(id: number): void;
+  status: Status;
+  setStatus(s: Status): void;
+}
+
+let toastId = 0;
+
+export const START_STATUS: Status = {
+  title: 'Tap a tile next to the shaft',
+  sub: LAYER_HINT.topsoil,
+  dot: 'hint',
+};
+
+export const useUi = create<UiStore>()((set) => ({
+  tab: 'dig',
+  setTab: (tab) => set({ tab }),
+  toasts: [],
+  pushToast: (t) => {
+    const id = ++toastId;
+    set((s) => ({ toasts: [...s.toasts.slice(-2), { ...t, id }] }));
+    setTimeout(() => useUi.getState().dismissToast(id), 3200);
+  },
+  dismissToast: (id) => set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })),
+  status: START_STATUS,
+  setStatus: (status) => set({ status }),
+}));
+
+const money = (n: number) => `$${n.toLocaleString('en-US')}`;
+
+/** Status-card text for a game effect (null keeps the current one). */
+export function statusForEffect(e: Effect): Status | null {
+  switch (e.type) {
+    case 'find': {
+      const c = FIND_CONTENT[e.find];
+      const r = FINDS[e.find];
+      if (r.oil) return { title: 'Oil pocket!', sub: 'A derrick could pump this. Rigs and derricks come later.', dot: e.rarity };
+      if (e.gold) return { title: `${c.name}: +${e.gold} gold`, sub: c.joke, dot: e.rarity };
+      return { title: `Found: ${c.name}`, sub: `${c.joke} Mo pays ${money(e.value)}.`, dot: e.rarity };
+    }
+    case 'blocked':
+      switch (e.reason) {
+        case 'needsRig':
+          return { title: 'Bedrock is too hard', sub: 'Only the drilling rig gets through bedrock.', dot: 'warn' };
+        case 'needsPump':
+          return { title: 'This tile is flooded', sub: `A water pump (${money(PUMP.price)} at the Tool shed) drains it.`, dot: 'warn' };
+        case 'notAdjacent':
+          return { title: 'Too far from the shaft', sub: 'Dig next to a tile you have already dug, or along the top row.', dot: 'warn' };
+        default:
+          return null;
+      }
+    case 'tileBroken': {
+      if (!e.primary) return null;
+      if (e.result === 'flooded') return { title: 'Groundwater!', sub: 'The tile flooded. You need a pump to drain it.', dot: 'warn' };
+      const layer = layerAt(e.y).id;
+      return { title: `Dug ${e.y + 1} m into the ${LAYER_NAME[layer].toLowerCase()}`, sub: LAYER_HINT[layer], dot: 'hint' };
+    }
+    case 'drained':
+      return { title: 'Pumped dry', sub: 'The water is gone. Back to digging.', dot: 'hint' };
+    case 'newDepth': {
+      const entered = LAYER_RULES.find((l) => l.from === e.depth - 1);
+      if (!entered || entered.id === 'topsoil') return null;
+      return { title: `You reached the ${LAYER_NAME[entered.id as LayerId].toLowerCase()}`, sub: LAYER_HINT[entered.id], dot: 'hint' };
+    }
+    default:
+      return null;
+  }
+}
+
+/** Wire effects to the status card, toasts and sound hooks. Call once. */
+export function installUiEffects(): () => void {
+  return effectBus.on((e) => {
+    const sound = soundForEffect(e);
+    if (sound) playSound(sound);
+    const ui = useUi.getState();
+    const s = statusForEffect(e);
+    if (s) ui.setStatus(s);
+    if (e.type === 'find') {
+      const c = FIND_CONTENT[e.find];
+      const sub = e.gold ? `+${e.gold} gold` : FINDS[e.find].oil ? 'Needs a derrick' : money(e.value);
+      ui.pushToast({ title: c.name, sub, rarity: e.rarity, find: e.find });
+    }
+  });
+}

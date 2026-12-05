@@ -1,23 +1,56 @@
-/**
- * Placeholder shell until the dig site lands in milestone 2. For now it links to
- * the model gallery.
- */
-const VIEWS = ['yard', 'tiles', 'rooms', 'room', 'items', 'characters', 'hero', 'sirens'];
+import { useEffect } from 'react';
+import { useUi } from '../store/uiStore';
+import { installUiEffects } from '../store/uiStore';
+import { iconCache } from '../engine/iconCache';
+import { useDesktop } from './hooks';
+import { HudDesktop, HudMobile } from './Hud';
+import { TabBar } from './TabBar';
+import { Toasts } from './Toasts';
+import { DigViewport } from '../screens/dig/DigViewport';
+import { StatusRow } from '../screens/dig/StatusRow';
+import { ComingSoon } from '../screens/ComingSoon';
+import { BunkerPreview } from '../screens/BunkerPreview';
 
 export function App() {
-  return (
-    <main className="flex h-full items-center justify-center p-6">
-      <div className="max-w-md text-center">
-        <h1 className="font-display text-5xl font-black">Last Shelter</h1>
-        <p className="mt-3">Milestone 1: engine, render settings and the ported 3D models.</p>
-        <nav className="mt-6 flex flex-wrap justify-center gap-2" aria-label="Gallery views">
-          {VIEWS.map((v) => (
-            <a key={v} href={`?gallery=${v}`} className="rounded-full bg-white/70 px-4 py-2 font-semibold shadow">
-              {v}
-            </a>
-          ))}
-        </nav>
+  const desktop = useDesktop();
+  const tab = useUi((u) => u.tab);
+
+  useEffect(() => installUiEffects(), []);
+  useEffect(() => {
+    iconCache.preload(['item:cash', 'item:ingot', 'item:barrel', 'clock:15', 'item:shovel', 'item:coins', 'item:pickaxe', 'room:airlock:1']);
+  }, []);
+
+  if (desktop) {
+    return (
+      <div className="flex h-full flex-col">
+        <HudDesktop />
+        <main className="flex min-h-0 flex-1 gap-6 px-6 pb-6 pt-5">
+          <section
+            aria-label="Dig site"
+            className="relative flex w-[700px] shrink-0 flex-col overflow-hidden rounded-[22px]"
+            style={{ boxShadow: '0 0 0 2px rgba(255,255,255,0.12), 0 14px 30px rgba(0,0,0,0.5)' }}
+          >
+            <DigViewport layout="desktop" className="min-h-0 flex-1" />
+            <StatusRow />
+            <Toasts />
+          </section>
+          <BunkerPreview />
+        </main>
+        {tab !== 'dig' && <ComingSoon tab={tab} />}
       </div>
-    </main>
+    );
+  }
+
+  return (
+    <div className="mx-auto flex h-full max-w-[600px] flex-col">
+      <HudMobile />
+      <main className="relative flex min-h-0 flex-1 flex-col">
+        <DigViewport layout="mobile" className="min-h-0 flex-1" />
+        <StatusRow compact />
+        <Toasts />
+        {tab !== 'dig' && <ComingSoon tab={tab} />}
+      </main>
+      <TabBar />
+    </div>
   );
 }

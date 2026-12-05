@@ -25,6 +25,7 @@ export interface YardHandles {
   homeowner: THREE.Group;
   hole: THREE.Group;
   ground: THREE.Mesh;
+  dirt: THREE.Object3D;
 }
 
 /** Desktop layout from the reference `yard_d` job. */
@@ -69,7 +70,10 @@ export function yardLayout(W: number, holeX: number, o: YardLayoutOpts = {}): TH
   g.add(holeG);
   const ho = at(homeowner(), holeX - 1.05, 0, -0.75, 0, 0.45, 0, 0.62);
   g.add(ho);
-  const dp = dirtPile(1.1);
+  // Wrapped so callers can grow the pile without touching dirtPile's own scale.
+  const dp = new THREE.Group();
+  dp.name = 'dirt-pile';
+  dp.add(dirtPile(1.1));
   dp.position.set(holeX + 1.35, 0, -0.9);
   g.add(dp);
   g.add(at(house(), o.houseX ?? -2.7, 0, o.houseZ ?? -3.6, 0, 0.32, 0, o.houseS ?? 0.78));
@@ -90,7 +94,7 @@ export function yardLayout(W: number, holeX: number, o: YardLayoutOpts = {}): TH
   }
   if (o.derrickX !== undefined) g.add(at(ghostDerrick(), o.derrickX, 0, -2.4));
 
-  const handles: YardHandles = { homeowner: ho, hole: holeG, ground };
+  const handles: YardHandles = { homeowner: ho, hole: holeG, ground, dirt: dp };
   g.userData.handles = handles;
   return g;
 }
