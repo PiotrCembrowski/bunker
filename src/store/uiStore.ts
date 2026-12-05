@@ -1,9 +1,11 @@
 import { create } from 'zustand';
-import { FINDS, LAYER_RULES, POPUP_RARITIES, PUMP, type FindId, type LayerId, type Rarity } from '../game/config';
+import { FINDS, LAYER_RULES, POPUP_RARITIES, PUMP, type FindId, type LayerId, type Rarity, type RoomId } from '../game/config';
+import { tierRule } from '../game/bunker';
 import { layerAt } from '../game/grid';
 import type { Effect } from '../game/types';
 import { FIND_CONTENT, LAYER_HINT, LAYER_NAME } from '../content/finds';
 import { TOOL_CONTENT } from '../content/tools';
+import { ROOM_CONTENT, TIER_NAME } from '../content/rooms';
 import { effectBus } from './effects';
 import { playSound, soundForEffect } from '../audio/sfx';
 
@@ -48,6 +50,10 @@ export interface UiStore {
   modals: Modal[];
   openModal(m: Omit<Modal, 'id'>): void;
   closeModal(id: number): void;
+  /** The room whose sheet is open (build or upgrade). */
+  room: RoomId | null;
+  openRoom(id: RoomId): void;
+  closeRoom(): void;
 }
 
 let toastId = 0;
@@ -61,7 +67,7 @@ export const START_STATUS: Status = {
 
 export const useUi = create<UiStore>()((set) => ({
   tab: 'dig',
-  setTab: (tab) => set({ tab }),
+  setTab: (tab) => set({ tab, room: null }),
   toasts: [],
   pushToast: (t) => {
     const id = ++toastId;
@@ -74,6 +80,9 @@ export const useUi = create<UiStore>()((set) => ({
   modals: [],
   openModal: (m) => set((s) => ({ modals: [...s.modals, { ...m, id: ++modalId }] })),
   closeModal: (id) => set((s) => ({ modals: s.modals.filter((m) => m.id !== id) })),
+  room: null,
+  openRoom: (room) => set({ room }),
+  closeRoom: () => set({ room: null }),
 }));
 
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -81,6 +90,10 @@ const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').match
 const POPUP_DELAY = { normal: 700, reduced: 200 };
 
 const money = (n: number) => `$${n.toLocaleString('en-US')}`;
+
+export const builtGain = (room: RoomId, tier: 1 | 2 | 3) => tierRule(room, tier).survival - (tier > 1 ? tierRule(room, (tier - 1) as 1 | 2).survival : 0);
+export const builtTitle = (room: RoomId, tier: 1 | 2 | 3) =>
+  tier === 1 ? `${ROOM_CONTENT[room].name} built` : `${ROOM_CONTENT[room].short} upgraded to ${TIER_NAME[tier]}`;
 
 /** Status-card text for a game effect (null keeps the current one). */
 export function statusForEffect(e: Effect): Status | null {
@@ -117,6 +130,8 @@ export function statusForEffect(e: Effect): Status | null {
       return null;
     case 'equipped':
       return { title: `${TOOL_CONTENT[e.tool].name} in hand`, sub: TOOL_CONTENT[e.tool].blurb, dot: 'hint' };
+    case 'built':
+      return { title: builtTitle(e.room, e.tier), sub: `Survival rating +${builtGain(e.room, e.tier)}%.`, dot: 'hint' };
     case 'newDepth': {
       const entered = LAYER_RULES.find((l) => l.from === e.depth - 1);
       if (!entered || entered.id === 'topsoil') return null;

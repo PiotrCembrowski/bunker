@@ -1,5 +1,6 @@
 import { useGame } from '../store/gameStore';
 import { clockText, minutesLeft } from '../game/state';
+import { survival } from '../game/bunker';
 import { Icon3D } from './Icon3D';
 import { CurrencyChip, SurvivalBar } from './primitives';
 import { money } from './format';
@@ -15,8 +16,7 @@ function useHudValues() {
     cash: money(s.cash),
     gold: String(s.gold),
     oil: String(s.oil),
-    // The bunker (and its survival rating) arrives in milestone 4.
-    survival: 0,
+    survival: survival(s),
   };
 }
 

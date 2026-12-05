@@ -6,3 +6,4 @@ export * from './dig';
 export * from './state';
 export * from './step';
 export * from './economy';
+export * from './bunker';

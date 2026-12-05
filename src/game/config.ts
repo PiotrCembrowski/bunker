@@ -1,6 +1,6 @@
 /**
  * Every tunable number in the game. Pure data: no three.js, no React.
- * Later milestones add the bunker, rating and event sections.
+ * Later milestones add the event section.
  */
 
 export type LayerId = 'topsoil' | 'clay' | 'rock' | 'deepRock' | 'bedrock';
@@ -142,3 +142,79 @@ export const CLOCK = {
   /** Real seconds of active play per in-game day. */
   secondsPerDay: 90,
 } as const;
+
+/* ---------------------------------------------------------------- Bunker */
+
+export type RoomId =
+  | 'airlock'
+  | 'bunks'
+  | 'food'
+  | 'water'
+  | 'generator'
+  | 'air'
+  | 'medical'
+  | 'workshop'
+  | 'comms'
+  | 'arcade'
+  | 'cinema'
+  | 'toilet';
+
+/** Built tier: 1 Makeshift, 2 Solid, 3 High-tech. */
+export type RoomTier = 1 | 2 | 3;
+
+export interface TierRule {
+  cash: number;
+  gold: number;
+  /** Survival rating points (percent) this room gives at this tier. */
+  survival: number;
+}
+
+export interface RoomRule {
+  id: RoomId;
+  /** Tiers 1–3: the first entry is the build cost. */
+  tiers: readonly [TierRule, TierRule, TierRule];
+  /** Metres of depth reached before it can be built. */
+  needsDepth?: number;
+  /** Paid for in gold; shown with a gold bar. */
+  luxury?: boolean;
+}
+
+const t = (cash: number, gold: number, survival: number): TierRule => ({ cash, gold, survival });
+
+/**
+ * The 12 slots in grid order. Tier 2 ≈ 2× the build cost; tier 3 ≈ 5.7× the
+ * tier 2 cost plus gold (bunks: $600 → $1,200 → $6,800 + 4 gold).
+ * Tier-1 survival from the brief: bunks 4, air 12, medical 10, workshop 6.
+ */
+export const ROOMS: readonly RoomRule[] = [
+  { id: 'airlock', tiers: [t(400, 0, 6), t(800, 0, 10), t(4500, 2, 14)] },
+  { id: 'bunks', tiers: [t(600, 0, 4), t(1200, 0, 8), t(6800, 4, 14)] },
+  { id: 'food', tiers: [t(900, 0, 8), t(1800, 0, 12), t(10200, 5, 16)] },
+  { id: 'water', tiers: [t(1000, 0, 8), t(2000, 0, 12), t(11300, 5, 16)] },
+  { id: 'generator', tiers: [t(1500, 0, 6), t(3000, 0, 10), t(17000, 6, 14)] },
+  { id: 'air', tiers: [t(1800, 0, 12), t(3600, 0, 16), t(20400, 6, 20)] },
+  { id: 'medical', tiers: [t(2400, 0, 10), t(4800, 0, 14), t(27200, 8, 18)] },
+  { id: 'workshop', tiers: [t(1500, 0, 6), t(3000, 0, 9), t(17000, 5, 12)] },
+  { id: 'comms', tiers: [t(3000, 0, 5), t(6000, 0, 8), t(34000, 8, 12)], needsDepth: 25 },
+  { id: 'arcade', tiers: [t(0, 10, 2), t(1500, 5, 3), t(5000, 10, 5)], luxury: true },
+  { id: 'cinema', tiers: [t(0, 25, 3), t(3000, 10, 5), t(9000, 20, 7)], luxury: true },
+  { id: 'toilet', tiers: [t(0, 50, 4), t(5000, 20, 6), t(15000, 40, 8)], luxury: true },
+];
+
+export const BUNKER = {
+  /** Must be built before any other room. */
+  first: 'airlock' as RoomId,
+  /** Survival bonus for digging below this depth (metres). */
+  deepBonusDepth: 25,
+  deepBonus: 5,
+  /** A generator without fuel counts this share of its survival. */
+  unfuelledShare: 0.5,
+  maxRating: 100,
+} as const;
+
+export const VERDICTS = [
+  { min: 85, id: 'royalty' },
+  { min: 60, id: 'cosy' },
+  { min: 30, id: 'gettingBy' },
+  { min: 0, id: 'optimistic' },
+] as const;

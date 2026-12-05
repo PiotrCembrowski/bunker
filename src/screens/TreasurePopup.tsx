@@ -37,7 +37,7 @@ function Popup({ m }: { m: TreasureModal }) {
   };
 
   return (
-    <div ref={rootRef} data-slot-layer className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[rgba(8,12,11,0.8)] p-4">
+    <div ref={rootRef} data-slot-layer data-slot-dim="0.8" className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[rgba(8,12,11,0.8)] p-4">
       {/* Glow and slow-turning rays in the rarity colour (green for legendary). */}
       <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[150vmax] w-[150vmax] -translate-x-1/2 -translate-y-1/2">
         <div
@@ -51,7 +51,7 @@ function Popup({ m }: { m: TreasureModal }) {
       </div>
       <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: `radial-gradient(circle at 50% 45%, ${accent}55 0%, transparent 45%)` }} />
 
-      <section role="dialog" aria-modal="true" aria-labelledby="treasure-title" aria-describedby="treasure-joke" className="panel-cream relative w-full max-w-[370px] animate-pop rounded-[28px] px-5 pb-5 pt-6">
+      <section data-slot-opaque role="dialog" aria-modal="true" aria-labelledby="treasure-title" aria-describedby="treasure-joke" className="panel-cream relative w-full max-w-[370px] animate-pop rounded-[28px] px-5 pb-5 pt-6">
         <p
           className="absolute -top-4 left-1/2 m-0 -translate-x-1/2 whitespace-nowrap rounded-full border-2 border-ink px-4 py-1 text-[13px] font-extrabold uppercase tracking-[0.08em] text-ink"
           style={{ background: accent, boxShadow: '0 3px 0 #2B2420, inset 0 2px 0 rgba(255,255,255,0.5)' }}

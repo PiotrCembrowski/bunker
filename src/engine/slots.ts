@@ -13,6 +13,10 @@ import { disposeObject } from './dispose';
  * - Elements marked `[data-slot-layer]` (dialogs, full-screen sheets) hide every
  *   slot beneath them: only slots inside the topmost layer draw.
  * - The loop only runs while at least one slot is registered.
+ * - Redraw on demand: the canvas keeps its pixels between frames. A slot is
+ *   redrawn when its `update` returns true (it animated), and every visible
+ *   slot is redrawn when any of them moves, resizes or appears, so still rooms
+ *   cost nothing per frame.
  */
 
 export interface SlotFrame {
@@ -26,7 +30,8 @@ export interface SlotFrame {
 export interface SlotScene {
   scene: THREE.Scene;
   camera: THREE.PerspectiveCamera | THREE.OrthographicCamera;
-  update?(f: SlotFrame): void;
+  /** Advance animation; return true when the slot needs redrawing this frame. */
+  update?(f: SlotFrame): boolean | void;
   /** Extra cleanup; the scene graph is disposed automatically. */
   dispose?(): void;
 }
@@ -34,11 +39,17 @@ export interface SlotScene {
 export type SlotFactory = (renderer: THREE.WebGLRenderer) => SlotScene;
 
 interface Slot {
+  id: number;
   el: HTMLElement;
   s: SlotScene;
   w: number;
   h: number;
+  /** Needs a draw even if nothing moved (new or resized). */
+  dirty: boolean;
 }
+
+let nextId = 0;
+let lastLayout = '';
 
 const slots = new Set<Slot>();
 let renderer: THREE.WebGLRenderer | null = null;
@@ -64,7 +75,7 @@ function ensureRenderer(): THREE.WebGLRenderer {
     zIndex: '60',
   } satisfies Partial<CSSStyleDeclaration>);
   document.body.appendChild(canvas);
-  renderer = createRenderer({ canvas, alpha: true });
+  renderer = createRenderer({ canvas, alpha: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, RENDER.maxPixelRatio));
   renderer.autoClear = false;
   return renderer;
@@ -80,13 +91,7 @@ function fitCanvas(r: THREE.WebGLRenderer) {
   }
 }
 
-/** The topmost open slot layer, if any (last in document order wins). */
-function topLayer(): Element | null {
-  const all = document.querySelectorAll('[data-slot-layer]');
-  return all.length ? all[all.length - 1]! : null;
-}
-
-function clipRect(el: HTMLElement, r: DOMRect): { x0: number; y0: number; x1: number; y1: number } {
+function clipRect(el: HTMLElement, r: DOMRect): Rect {
   let x0 = Math.max(0, r.left);
   let y0 = Math.max(0, r.top);
   let x1 = Math.min(cw, r.right);
@@ -102,6 +107,60 @@ function clipRect(el: HTMLElement, r: DOMRect): { x0: number; y0: number; x1: nu
   return { x0, y0, x1, y1 };
 }
 
+interface Rect {
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+}
+
+interface Layer {
+  el: Element;
+  /** Backdrop opacity when slots beneath stay visible (dimmed); null hides them. */
+  dim: number | null;
+  /** Rects of its opaque panels, cleared so slots beneath don't draw over them. */
+  opaque: Rect[];
+}
+
+interface Visible {
+  slot: Slot;
+  rect: DOMRect;
+  clip: Rect;
+  /** 0 = page, n = inside the n-th open layer. */
+  depth: number;
+}
+
+const dimScene = new THREE.Scene();
+const dimCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const dimMat = new THREE.MeshBasicMaterial({ color: '#0E1413', transparent: true, opacity: 0.72, depthTest: false, depthWrite: false, toneMapped: false });
+dimScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), dimMat));
+
+const scissor = (r: THREE.WebGLRenderer, c: Rect) => r.setScissor(c.x0, ch - c.y1, c.x1 - c.x0, c.y1 - c.y0);
+
+function readLayers(): Layer[] {
+  return [...document.querySelectorAll<HTMLElement>('[data-slot-layer]')].map((el) => {
+    const d = el.dataset.slotDim;
+    return {
+      el,
+      dim: d === undefined ? null : Number(d) || 0,
+      opaque: [...el.querySelectorAll('[data-slot-opaque]')].map((o) => {
+        const b = o.getBoundingClientRect();
+        return { x0: b.left, y0: b.top, x1: b.right, y1: b.bottom };
+      }),
+    };
+  });
+}
+
+function draw(r: THREE.WebGLRenderer, v: Visible) {
+  const { slot, rect, clip } = v;
+  // Viewport is the whole element (so projection is right); scissor is the visible part.
+  r.setViewport(rect.left, ch - rect.bottom, rect.width, rect.height);
+  scissor(r, clip);
+  r.clear();
+  r.render(slot.s.scene, slot.s.camera);
+  slot.dirty = false;
+}
+
 function frame(now: number) {
   raf = slots.size ? requestAnimationFrame(frame) : 0;
   const r = renderer;
@@ -111,16 +170,29 @@ function frame(now: number) {
   time += dt;
   fitCanvas(r);
 
-  const layer = topLayer();
-  const visible: { slot: Slot; rect: DOMRect; clip: ReturnType<typeof clipRect> }[] = [];
+  const layers = readLayers();
+  const top = layers.length;
+  // Slots under a hiding layer are skipped entirely.
+  let floor = 0;
+  layers.forEach((l, i) => {
+    if (l.dim === null) floor = i + 1;
+  });
+
+  const visible: Visible[] = [];
   for (const slot of slots) {
     if (!slot.el.isConnected) continue;
-    if (layer && !layer.contains(slot.el)) continue;
+    let depth = 0;
+    for (let i = top - 1; i >= 0; i--)
+      if (layers[i]!.el.contains(slot.el)) {
+        depth = i + 1;
+        break;
+      }
+    if (depth < floor) continue;
     const rect = slot.el.getBoundingClientRect();
     if (rect.width < 2 || rect.height < 2) continue;
     const clip = clipRect(slot.el, rect);
     if (clip.x1 - clip.x0 < 1 || clip.y1 - clip.y0 < 1) continue;
-    visible.push({ slot, rect, clip });
+    visible.push({ slot, rect, clip, depth });
   }
 
   if (!visible.length) {
@@ -128,31 +200,73 @@ function frame(now: number) {
       r.setScissorTest(false);
       r.clear();
       drewLastFrame = false;
+      lastLayout = '';
     }
     return;
   }
 
-  r.setScissorTest(false);
-  r.clear();
-  r.setScissorTest(true);
-  for (const { slot, rect, clip } of visible) {
-    const w = rect.width;
-    const h = rect.height;
-    if (w !== slot.w || h !== slot.h) {
-      slot.w = w;
-      slot.h = h;
+  // Advance animations; resized slots and animating ones want a draw.
+  let anyCovered = false;
+  for (const v of visible) {
+    const { slot, rect } = v;
+    if (rect.width !== slot.w || rect.height !== slot.h) {
+      slot.w = rect.width;
+      slot.h = rect.height;
+      slot.dirty = true;
       const cam = slot.s.camera;
       if (cam instanceof THREE.PerspectiveCamera) {
-        cam.aspect = w / h;
+        cam.aspect = rect.width / rect.height;
         cam.updateProjectionMatrix();
       }
     }
-    slot.s.update?.({ dt, time, width: w, height: h });
-    // Viewport is the whole element (so projection is right); scissor is the visible part.
-    r.setViewport(rect.left, ch - rect.bottom, w, h);
-    r.setScissor(clip.x0, ch - clip.y1, clip.x1 - clip.x0, clip.y1 - clip.y0);
-    r.clear(false, true, false);
-    r.render(slot.s.scene, slot.s.camera);
+    // Covered slots are frozen: redrawing one alone would undo its dimming.
+    if (v.depth < top) {
+      anyCovered = true;
+      // New or resized: one update so it can set up its camera.
+      if (slot.dirty) slot.s.update?.({ dt: 0, time, width: rect.width, height: rect.height });
+      continue;
+    }
+    if (slot.s.update?.({ dt, time, width: rect.width, height: rect.height }) === true) slot.dirty = true;
+  }
+
+  const fmt = (c: Rect) => `${c.x0},${c.y0},${c.x1},${c.y1}`;
+  const layout =
+    `${cw}x${ch}|${layers.map((l) => `${l.dim}:${l.opaque.map(fmt).join(';')}`).join('/')}|` +
+    visible.map((v) => `${v.slot.id}@${v.depth}:${v.rect.left},${v.rect.top},${v.rect.width},${v.rect.height}/${fmt(v.clip)}`).join('|');
+  const full = layout !== lastLayout || (anyCovered && visible.some((v) => v.depth < top && v.slot.dirty));
+  lastLayout = layout;
+
+  r.setScissorTest(true);
+  if (full) {
+    r.setScissorTest(false);
+    r.clear();
+    r.setScissorTest(true);
+    visible.sort((a, b) => a.depth - b.depth);
+    // Entering layer i: dim what is drawn beneath it, then clear under its panels.
+    const enter = (i: number) => {
+      const layer = layers[i]!;
+      if (layer.dim) {
+        dimMat.opacity = layer.dim;
+        r.setViewport(0, 0, cw, ch);
+        for (const u of visible) {
+          if (u.depth > i) break;
+          scissor(r, u.clip);
+          r.render(dimScene, dimCam);
+        }
+      }
+      for (const o of layer.opaque) {
+        scissor(r, { x0: Math.max(0, o.x0), y0: Math.max(0, o.y0), x1: Math.min(cw, o.x1), y1: Math.min(ch, o.y1) });
+        r.clear();
+      }
+    };
+    let d = floor;
+    for (const v of visible) {
+      while (d < v.depth) enter(d++);
+      draw(r, v);
+    }
+    while (d < top) enter(d++);
+  } else {
+    for (const v of visible) if (v.depth === top && v.slot.dirty) draw(r, v);
   }
   r.setScissorTest(false);
   r.setViewport(0, 0, cw, ch);
@@ -163,7 +277,7 @@ export const slotRenderer = {
   /** Register a slot anchored to `el`. Returns its removal function. */
   add(el: HTMLElement, factory: SlotFactory): () => void {
     const r = ensureRenderer();
-    const slot: Slot = { el, s: factory(r), w: 0, h: 0 };
+    const slot: Slot = { id: ++nextId, el, s: factory(r), w: 0, h: 0, dirty: true };
     slots.add(slot);
     if (!raf) {
       last = performance.now();
@@ -179,6 +293,7 @@ export const slotRenderer = {
         renderer.clear();
         drewLastFrame = false;
       }
+      lastLayout = '';
     };
   },
   get count() {

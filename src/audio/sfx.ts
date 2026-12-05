@@ -26,6 +26,8 @@ export function soundForEffect(e: Effect): SoundId | null {
       return 'buy';
     case 'equipped':
       return 'equip';
+    case 'built':
+      return 'build';
     case 'denied':
       return 'blocked';
     default:

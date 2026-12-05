@@ -27,6 +27,7 @@ export function ShopFrame({ id, title, subtitle, header, footer, desktop, onClos
   const panel = (
     <section
       ref={desktop ? undefined : rootRef}
+      data-slot-opaque
       role={desktop ? 'dialog' : 'region'}
       aria-modal={desktop || undefined}
       aria-labelledby={`${id}-title`}
@@ -73,6 +74,7 @@ export function ShopFrame({ id, title, subtitle, header, footer, desktop, onClos
       <div
         ref={rootRef}
         data-slot-layer
+        data-slot-dim="0.72"
         className="fixed inset-0 z-40 flex items-center justify-center bg-[rgba(14,20,19,0.72)] p-6"
         onPointerDown={(e) => e.target === e.currentTarget && onClose()}
       >

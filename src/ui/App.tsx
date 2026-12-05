@@ -10,8 +10,9 @@ import { TabBar } from './TabBar';
 import { Toasts } from './Toasts';
 import { DigViewport } from '../screens/dig/DigViewport';
 import { StatusRow } from '../screens/dig/StatusRow';
-import { ComingSoon } from '../screens/ComingSoon';
-import { BunkerPreview } from '../screens/BunkerPreview';
+import { BunkerPanel } from '../screens/bunker/BunkerPanel';
+import { BunkerScreen } from '../screens/bunker/BunkerScreen';
+import { RoomSheet } from '../screens/bunker/RoomSheet';
 import { PawnShop } from '../screens/shop/PawnShop';
 import { ToolShed } from '../screens/shop/ToolShed';
 import { TreasurePopup } from '../screens/TreasurePopup';
@@ -23,11 +24,14 @@ function preloadIcons() {
   iconCache.preload([...new Set(Object.values(FIND_CONTENT).map((c) => `item:${c.model}`)), 'item:ingot', 'item:barrel'], 128);
   iconCache.preload(['item:ingot', 'item:barrel'], 64);
   iconCache.preload([...Object.values(TOOL_CONTENT).map((c) => `item:${c.model}`), 'item:pump'], 192);
+  iconCache.preload(['item:ingot'], 64);
+  iconCache.preload(['item:ingot', 'item:barrel'], 96);
 }
 
 export function App() {
   const desktop = useDesktop();
   const tab = useUi((u) => u.tab);
+  const roomOpen = useUi((u) => u.room !== null);
   const setTab = useUi((u) => u.setTab);
   const back = () => setTab('dig');
 
@@ -35,7 +39,7 @@ export function App() {
   useEffect(preloadIcons, []);
 
   const shop =
-    tab === 'pawn' ? <PawnShop desktop={desktop} onClose={back} /> : tab === 'tools' ? <ToolShed desktop={desktop} onClose={back} /> : tab === 'bunker' ? <ComingSoon /> : null;
+    tab === 'pawn' ? <PawnShop desktop={desktop} onClose={back} /> : tab === 'tools' ? <ToolShed desktop={desktop} onClose={back} /> : tab === 'bunker' && !desktop ? <BunkerScreen /> : null;
 
   if (desktop) {
     return (
@@ -47,13 +51,14 @@ export function App() {
             className="relative flex w-[700px] shrink-0 flex-col overflow-hidden rounded-[22px]"
             style={{ boxShadow: '0 0 0 2px rgba(255,255,255,0.12), 0 14px 30px rgba(0,0,0,0.5)' }}
           >
-            <DigViewport layout="desktop" active={tab === 'dig'} className="min-h-0 flex-1" />
+            <DigViewport layout="desktop" active={tab !== 'pawn' && tab !== 'tools' && !roomOpen} className="min-h-0 flex-1" />
             <StatusRow />
             <Toasts />
           </section>
-          <BunkerPreview />
+          <BunkerPanel />
         </main>
         {shop}
+        <RoomSheet desktop />
         <TreasurePopup />
       </div>
     );
@@ -67,6 +72,7 @@ export function App() {
         <StatusRow compact />
         <Toasts />
         {shop}
+        <RoomSheet desktop={false} />
       </main>
       <TabBar />
       <TreasurePopup />

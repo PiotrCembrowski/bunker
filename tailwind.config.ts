@@ -24,6 +24,10 @@ export default {
           '0%': { opacity: '0', transform: 'translateY(-12px) scale(0.96)' },
           '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
         },
+        sheetUp: {
+          '0%': { transform: 'translateY(40px)', opacity: '0.4' },
+          '100%': { transform: 'translateY(0)', opacity: '1' },
+        },
         spinSlow: {
           '0%': { transform: 'rotate(0deg)' },
           '100%': { transform: 'rotate(360deg)' },
@@ -38,6 +42,7 @@ export default {
         'toast-in': 'toastIn 220ms cubic-bezier(.2,.9,.3,1.2) both',
         pop: 'pop 260ms ease-out',
         'spin-slow': 'spinSlow 40s linear infinite',
+        'sheet-up': 'sheetUp 260ms cubic-bezier(.2,.9,.3,1) both',
       },
     },
   },

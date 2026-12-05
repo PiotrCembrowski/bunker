@@ -1,3 +1,4 @@
+import { build } from './bunker';
 import { dig } from './dig';
 import { buyOil, buyPump, buyTool, equipTool, sellAll, sellFind, sellGold, sellOil } from './economy';
 import { newGame } from './state';
@@ -25,6 +26,8 @@ export function step(state: GameState, action: Action): StepResult {
       return buyPump(state);
     case 'equip':
       return equipTool(state, action.tool);
+    case 'build':
+      return build(state, action.room);
     case 'newGame':
       return { state: newGame(action.seed), effects: [] };
     case 'devGrant': {
@@ -40,6 +43,7 @@ export function step(state: GameState, action: Action): StepResult {
           cash: state.cash + (action.cash ?? 0),
           gold: state.gold + (action.gold ?? 0),
           oil: state.oil + (action.oil ?? 0),
+          rooms: action.rooms ? { ...state.rooms, ...action.rooms } : state.rooms,
           tools,
         },
         effects: [],

@@ -40,7 +40,7 @@ export function moScene(o: { reducedMotion?: boolean }): SlotFactory {
         t += dt;
         if (o.reducedMotion) {
           body.rotation.y = -0.15;
-          return;
+          return false;
         }
         body.rotation.y = -0.15 + Math.sin(t * 0.7) * 0.18;
         body.scale.y = 1 + Math.sin(t * 2.1) * 0.012;
@@ -50,6 +50,7 @@ export function moScene(o: { reducedMotion?: boolean }): SlotFactory {
           body.position.y = p < 1 ? Math.sin(p * Math.PI) * 0.18 : 0;
           if (p >= 1) hopT = -1;
         }
+        return true;
       },
     };
   };

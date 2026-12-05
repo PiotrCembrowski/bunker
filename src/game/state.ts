@@ -21,6 +21,8 @@ export function newGame(seed: number): GameState {
     tools: { owned: ['shovel'], equipped: 'shovel', pump: false },
     bag: {},
     lastFind: null,
+    rooms: {},
+    survivalBonus: 0,
     stats: { tilesDug: 0, findsFound: 0, treasuresFound: 0, goldFound: 0, cashEarned: 0 },
     phase: 'playing',
   };

@@ -55,7 +55,7 @@ export function turntableScene(o: TurntableOpts): SlotFactory {
         if (o.reducedMotion) {
           spin.scale.setScalar(1);
           spin.rotation.y = -0.5;
-          return;
+          return false;
         }
         // Pop in: ease-out-back over 0.5 s.
         const p = Math.min(1, t / 0.5);
@@ -63,6 +63,7 @@ export function turntableScene(o: TurntableOpts): SlotFactory {
         spin.scale.setScalar(Math.max(0.01, s));
         spin.rotation.y += dt * 0.9;
         spin.position.y = 0.36 + Math.sin(t * 2) * 0.04;
+        return true;
       },
     };
   };
