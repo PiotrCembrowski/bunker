@@ -9,3 +9,4 @@ export * from './economy';
 export * from './bunker';
 export * from './events';
 export * from './time';
+export * from './save';

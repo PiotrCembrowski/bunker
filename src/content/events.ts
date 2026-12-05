@@ -139,6 +139,7 @@ export function eventCopy(e: ActiveEvent, o: { gold: number; goldValue: number; 
 /** Why a choice is greyed out. */
 export function choiceDenied(id: EventId, reason: DenyReason | undefined): string {
   if (reason === 'noBed') return 'No spare bed. Build or upgrade the bunk room.';
+  if (reason === 'noShelf') return 'No pantry shelf free. Build or upgrade Food & garden.';
   if (reason === 'nothing' && id === 'goldSpike') return 'No gold to sell.';
   if (reason === 'cash') return 'Not enough cash.';
   return 'Not possible right now.';

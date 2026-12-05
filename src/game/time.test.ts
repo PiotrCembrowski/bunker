@@ -4,6 +4,7 @@ import {
   EVENTS,
   GRID,
   OIL,
+  ROOMS,
   eventChoices,
   minutesLeft,
   newGame,
@@ -120,7 +121,9 @@ describe('oil and the generator', () => {
     // Buying oil refuels straight away.
     expect(s.fuel).toBe(true);
     expect(s.oil).toBe(1);
-    expect(survival(s)).toBe(half + 3);
+    const pts = (id: string) => ROOMS.find((r) => r.id === id)!.tiers[0].survival;
+    expect(half).toBe(Math.round(pts('airlock') + pts('generator') / 2));
+    expect(survival(s)).toBe(pts('airlock') + pts('generator'));
     s = run({ ...s, eventAt: null }, { type: 'tick', dt: DAY }).state;
     expect(s.oil).toBe(0);
     expect(s.fuel).toBe(true);
@@ -151,10 +154,16 @@ describe('events', () => {
     const s = withEvent(base(), 'radio');
     expect(Math.abs(s.event!.shift)).toBe(EVENTS.radio.clock);
     expect(s.clockOffset).toBe(s.event!.shift);
-    const r = run(s, { type: 'resolveEvent', choice: 0 }).state;
+    // Tins need pantry shelves: one per food-room tier.
+    expect(eventChoices(s)[0]).toEqual({ enabled: false, reason: 'noShelf' });
+    const stocked = { ...s, rooms: { ...s.rooms, airlock: 1 as const, food: 1 as const } };
+    const r = run(stocked, { type: 'resolveEvent', choice: 0 }).state;
     expect(r.cash).toBe(s.cash - 200);
     expect(r.survivalBonus).toBe(3);
-    expect(eventChoices({ ...s, cash: 10 })[0]).toEqual({ enabled: false, reason: 'cash' });
+    expect(r.pantry).toBe(1);
+    expect(eventChoices({ ...stocked, cash: 10 })[0]).toEqual({ enabled: false, reason: 'cash' });
+    expect(eventChoices({ ...r, event: s.event })[0]).toEqual({ enabled: false, reason: 'noShelf' });
+    expect(eventChoices({ ...r, event: s.event, rooms: { ...r.rooms, food: 2 } })[0].enabled).toBe(true);
   });
 
   it('neighbour: needs a free bed; gives +5% and a gift', () => {

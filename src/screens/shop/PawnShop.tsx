@@ -174,9 +174,9 @@ export function PawnShop({ desktop, onClose }: { desktop: boolean; onClose(): vo
                 <button
                   type="button"
                   className="btn btn-primary min-h-[42px] shrink-0 rounded-[14px] px-3 text-[14px]"
-                  aria-label={`Sell one ${c.name} for ${money(price)}`}
                   onClick={() => dispatch({ type: 'sell', find: id })}
                 >
+                  <span className="sr-only">Sell one {c.name} for </span>
                   <span className="tnum">{money(price)}</span>
                 </button>
               }
@@ -193,19 +193,21 @@ export function PawnShop({ desktop, onClose }: { desktop: boolean; onClose(): vo
                 <button
                   type="button"
                   className="btn btn-primary min-h-[42px] rounded-[14px] px-3 text-[13px]"
-                  aria-label={`Sell one gold for ${money(s.market.gold)}`}
                   onClick={() => dispatch({ type: 'sellGold', amount: 1 })}
                 >
-                  Sell 1
+                  Sell 1<span className="sr-only"> gold for {money(s.market.gold)}</span>
                 </button>
                 {s.gold > 1 && (
                   <button
                     type="button"
                     className="btn btn-primary min-h-[42px] rounded-[14px] px-3 text-[13px]"
-                    aria-label={`Sell all ${s.gold} gold for ${money(s.gold * s.market.gold)}`}
                     onClick={() => dispatch({ type: 'sellGold' })}
                   >
-                    All
+                    <span className="sr-only">Sell </span>All
+                    <span className="sr-only">
+                      {' '}
+                      {s.gold} gold for {money(s.gold * s.market.gold)}
+                    </span>
                   </button>
                 )}
               </div>
@@ -221,9 +223,9 @@ export function PawnShop({ desktop, onClose }: { desktop: boolean; onClose(): vo
               <button
                 type="button"
                 className="btn btn-primary min-h-[42px] shrink-0 rounded-[14px] px-3 text-[14px]"
-                aria-label={`Sell one oil barrel for ${money(s.market.oil)}`}
                 onClick={() => dispatch({ type: 'sellOil', amount: 1 })}
               >
+                <span className="sr-only">Sell one oil barrel for </span>
                 <span className="tnum">{money(s.market.oil)}</span>
               </button>
             }

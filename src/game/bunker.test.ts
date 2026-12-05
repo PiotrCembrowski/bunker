@@ -58,17 +58,23 @@ describe('building', () => {
 describe('survival rating', () => {
   it('sums rooms per tier, halves an unfuelled generator and adds the deep bonus', () => {
     let s = run(rich(), { type: 'build', room: 'airlock' }, { type: 'build', room: 'bunks' }, { type: 'build', room: 'air' }).state;
-    expect(survival(s)).toBe(6 + 4 + 12);
+    const pts = (id: string) => ROOMS.find((r) => r.id === id)!.tiers[0].survival;
+    const base = pts('airlock') + pts('bunks') + pts('air');
+    expect(survival(s)).toBe(base);
     s = run(s, { type: 'build', room: 'generator' }).state;
-    expect(survival({ ...s, fuel: false })).toBe(22 + 3);
-    expect(survival({ ...s, fuel: true })).toBe(22 + 6);
+    expect(survival({ ...s, fuel: false })).toBe(base + Math.round(pts('generator') / 2));
+    expect(survival({ ...s, fuel: true })).toBe(base + pts('generator'));
     expect(survivalBreakdown({ ...s, fuel: true, maxDepth: 25 }).deep).toBe(5);
   });
 
-  it('caps at 100% when everything is high-tech', () => {
+  it('caps at 100% with everything high-tech plus guests and peaches', () => {
     const s = rich();
     const rooms = Object.fromEntries(ROOMS.map((r) => [r.id, 3])) as GameState['rooms'];
-    expect(survival({ ...s, rooms, fuel: true, maxDepth: 60 })).toBe(100);
+    const all = survival({ ...s, rooms, fuel: true, maxDepth: 60 });
+    // High-tech rooms alone are royalty, but not quite 100%.
+    expect(all).toBeGreaterThanOrEqual(85);
+    expect(all).toBeLessThan(100);
+    expect(survival({ ...s, rooms, fuel: true, maxDepth: 60, survivalBonus: 24 })).toBe(100);
     expect(builtCount({ rooms })).toBe(12);
   });
 

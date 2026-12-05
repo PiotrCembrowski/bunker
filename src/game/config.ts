@@ -54,8 +54,16 @@ export const LAYER_RULES: readonly LayerRule[] = [
   { id: 'bedrock', from: 50, to: Infinity, hardness: 10, findChance: 0.12, waterChance: 0, rigOnly: true },
 ];
 
-/** Tile hit points = hardness × this (shovel: 2 taps in topsoil, 8 in rock). */
-export const HP_PER_HARDNESS = 4;
+/**
+ * Tile hit points: 4 × hardness² (topsoil 4, clay 16, rock 64, deep 144,
+ * bedrock 400). The brief's default was 4 × hardness, but then every run was
+ * dug out and at 100% within a week; squaring it makes each layer down a real
+ * step and each tool upgrade matter (see sim.test.ts for the balance table).
+ * Mutable only so a balance sweep can try values; the game never changes it.
+ */
+export const HP = { perHardness: 4, exponent: 2 };
+
+export const tileHp = (hardness: number) => Math.round(HP.perHardness * hardness ** HP.exponent);
 
 /** A damaged tile shows the 4-chunk "breaking" block at or below this share of its HP. */
 export const BREAKING_AT = 0.4;
@@ -184,21 +192,26 @@ const t = (cash: number, gold: number, survival: number): TierRule => ({ cash, g
 /**
  * The 12 slots in grid order. Tier 2 ≈ 2× the build cost; tier 3 ≈ 5.7× the
  * tier 2 cost plus gold (bunks: $600 → $1,200 → $6,800 + 4 gold).
- * Tier-1 survival from the brief: bunks 4, air 12, medical 10, workshop 6.
+ *
+ * Survival points (balance pass): the brief's example values (bunks 4/8/14,
+ * air 12 at tier 1) reached 100% with only ~$17k of rooms, so they are scaled
+ * to the verdicts: every room at tier 1 ≈ "Getting by", every room at tier 2
+ * ≈ "Cosy survivor", and "Bunker royalty" takes high-tech rooms. Air is still
+ * the best room, then medical; the order of the brief is kept.
  */
 export const ROOMS: readonly RoomRule[] = [
-  { id: 'airlock', tiers: [t(400, 0, 6), t(800, 0, 10), t(4500, 2, 14)] },
-  { id: 'bunks', tiers: [t(600, 0, 4), t(1200, 0, 8), t(6800, 4, 14)] },
-  { id: 'food', tiers: [t(900, 0, 8), t(1800, 0, 12), t(10200, 5, 16)] },
-  { id: 'water', tiers: [t(1000, 0, 8), t(2000, 0, 12), t(11300, 5, 16)] },
-  { id: 'generator', tiers: [t(1500, 0, 6), t(3000, 0, 10), t(17000, 6, 14)] },
-  { id: 'air', tiers: [t(1800, 0, 12), t(3600, 0, 16), t(20400, 6, 20)] },
-  { id: 'medical', tiers: [t(2400, 0, 10), t(4800, 0, 14), t(27200, 8, 18)] },
-  { id: 'workshop', tiers: [t(1500, 0, 6), t(3000, 0, 9), t(17000, 5, 12)] },
-  { id: 'comms', tiers: [t(3000, 0, 5), t(6000, 0, 8), t(34000, 8, 12)], needsDepth: 25 },
-  { id: 'arcade', tiers: [t(0, 10, 2), t(1500, 5, 3), t(5000, 10, 5)], luxury: true },
-  { id: 'cinema', tiers: [t(0, 25, 3), t(3000, 10, 5), t(9000, 20, 7)], luxury: true },
-  { id: 'toilet', tiers: [t(0, 50, 4), t(5000, 20, 6), t(15000, 40, 8)], luxury: true },
+  { id: 'airlock', tiers: [t(400, 0, 2), t(800, 0, 4), t(4500, 2, 7)] },
+  { id: 'bunks', tiers: [t(600, 0, 2), t(1200, 0, 4), t(6800, 4, 7)] },
+  { id: 'food', tiers: [t(900, 0, 4), t(1800, 0, 6), t(10200, 5, 9)] },
+  { id: 'water', tiers: [t(1000, 0, 4), t(2000, 0, 6), t(11300, 5, 9)] },
+  { id: 'generator', tiers: [t(1500, 0, 3), t(3000, 0, 5), t(17000, 6, 8)] },
+  { id: 'air', tiers: [t(1800, 0, 6), t(3600, 0, 8), t(20400, 6, 11)] },
+  { id: 'medical', tiers: [t(2400, 0, 5), t(4800, 0, 7), t(27200, 8, 10)] },
+  { id: 'workshop', tiers: [t(1500, 0, 3), t(3000, 0, 5), t(17000, 5, 7)] },
+  { id: 'comms', tiers: [t(3000, 0, 3), t(6000, 0, 5), t(34000, 8, 8)], needsDepth: 25 },
+  { id: 'arcade', tiers: [t(0, 10, 1), t(1500, 5, 2), t(5000, 10, 4)], luxury: true },
+  { id: 'cinema', tiers: [t(0, 25, 2), t(3000, 10, 3), t(9000, 20, 5)], luxury: true },
+  { id: 'toilet', tiers: [t(0, 50, 2), t(5000, 20, 4), t(15000, 40, 6)], luxury: true },
 ];
 
 export const BUNKER = {
@@ -232,6 +245,9 @@ export const OIL = {
 
 /** Beds by bunk-room tier (index = tier); you take one yourself. */
 export const BEDS = [0, 2, 4, 4] as const;
+
+/** Peach stock-ups the pantry holds, by food-room tier (index = tier). */
+export const PANTRY = [0, 1, 2, 3] as const;
 
 export type EventId = 'radio' | 'neighbour' | 'caveIn' | 'flood' | 'goldSpike';
 

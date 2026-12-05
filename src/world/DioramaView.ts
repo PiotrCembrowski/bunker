@@ -4,6 +4,7 @@ import { createScene } from '../engine/render';
 import { LightRig } from '../engine/lighting';
 import { orthoFit } from '../engine/cameras';
 import { disposeObject } from '../engine/dispose';
+import { mergeStatic } from '../engine/mergeStatic';
 import { ClockProp, at, cat, diorama, goldToilet, homeowner, type DioramaHandles } from './kit';
 
 export interface DioramaViewOpts {
@@ -34,6 +35,8 @@ export class DioramaView {
     this.reducedMotion = !!o.reducedMotion;
     this.engine = new Engine({ canvas });
     const r = this.engine.renderer;
+    // The diorama turns slowly: shadows refresh a few times a second, not every frame.
+    r.shadowMap.autoUpdate = false;
     this.scene = createScene(r);
     const night = o.mode === 'end';
     this.rig = new LightRig({ shadowSize: 6, sirenPos: [-1.6, 1.6, -1.2] });
@@ -52,6 +55,8 @@ export class DioramaView {
         : {},
     );
     this.handles = d.userData.handles as DioramaHandles;
+    // Nothing in the diorama moves on its own: one mesh per material.
+    mergeStatic(d);
     this.root.add(d);
     this.clock = new ClockProp(night ? 0 : (o.minutes ?? 3));
     at(this.clock.group, 2.2, 1.9, -0.9, 0, 0.66, 0, 0.6);
@@ -77,13 +82,20 @@ export class DioramaView {
     if (this.o.mode === 'title') this.clock.set(m);
   }
 
+  private shadowAt = -1;
+
   private frame(time: number) {
     const reduced = this.reducedMotion;
     this.rig.update(time, reduced);
     this.handles.bunkerLight.intensity = (this.o.mode === 'end' ? 6 : 3) * this.rig.bulbs;
     this.root.rotation.y = reduced ? 0 : this.o.mode === 'title' ? Math.sin(time * 0.25) * 0.22 : Math.sin(time * 0.15) * 0.08;
     if (!this.camera) return;
-    this.engine.renderer.render(this.scene, this.camera);
+    const r = this.engine.renderer;
+    if (time - this.shadowAt >= 1 / 15 || this.shadowAt < 0) {
+      r.shadowMap.needsUpdate = true;
+      this.shadowAt = time;
+    }
+    r.render(this.scene, this.camera);
   }
 
   dispose(): void {

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   FINDS,
   GRID,
-  HP_PER_HARDNESS,
+  tileHp,
   LAYER_RULES,
   canDig,
   clockText,
@@ -76,11 +76,11 @@ describe('grid', () => {
     expect(layerAt(69).id).toBe('bedrock');
   });
 
-  it('sets tile HP to hardness × 4', () => {
+  it('sets tile HP from hardness (4 × hardness²)', () => {
     const s = newGame(SEED);
     for (const l of LAYER_RULES) {
       const t = getTile(s, 0, l.from)!;
-      expect(t.maxHp).toBe(l.hardness * HP_PER_HARDNESS);
+      expect(t.maxHp).toBe(tileHp(l.hardness));
       expect(t.hp).toBe(t.maxHp);
     }
   });
@@ -165,7 +165,7 @@ describe('reachability', () => {
 });
 
 describe('digging', () => {
-  it('the shovel breaks topsoil in 2 taps and clay in 4', () => {
+  it('the shovel breaks topsoil in 2 taps and clay in 8', () => {
     let s = blankGame();
     let r = step(s, { type: 'dig', x: 4, y: 0 });
     expect(r.effects).toEqual([{ type: 'tileHit', x: 4, y: 0, layer: 'topsoil', view: 'cracked', primary: true }]);
@@ -175,25 +175,26 @@ describe('digging', () => {
 
     s = openShaft(blankGame(), 4, 3);
     const out = digOut(s, 4, 3);
-    expect(out.effects.filter((e) => e.type === 'tileHit')).toHaveLength(3);
+    expect(out.effects.filter((e) => e.type === 'tileHit')).toHaveLength(7); // clay: 16 HP, shovel 2
     expect(out.effects.filter((e) => e.type === 'tileBroken')).toHaveLength(1);
   });
 
   it('shows cracked, then breaking, on the way down', () => {
-    const s = openShaft(blankGame(), 4, 10); // rock: 16 HP, shovel 2
+    const s = openShaft(blankGame(), 4, 10); // rock: 64 HP, shovel 2; breaking at 40% (25.6 HP)
     const out = digOut(s, 4, 10);
     const views = out.effects.flatMap((e) => (e.type === 'tileHit' ? [e.view] : []));
-    expect(views).toHaveLength(7);
-    expect(views.slice(0, 4).every((v) => v === 'cracked')).toBe(true);
-    expect(views.slice(4).every((v) => v === 'breaking')).toBe(true);
+    expect(views).toHaveLength(31);
+    expect(views.slice(0, 19).every((v) => v === 'cracked')).toBe(true);
+    expect(views.slice(19).every((v) => v === 'breaking')).toBe(true);
   });
 
   it('better tools hit harder', () => {
     const s = openShaft(blankGame(), 4, 10);
     const taps = (tool: ToolId) => digOut(withTool(s, tool), 4, 10).effects.length - 1;
-    expect(taps('shovel')).toBe(8);
-    expect(taps('pickaxe')).toBe(4);
-    expect(taps('jackhammer')).toBe(3);
+    // Rock is 64 HP.
+    expect(taps('shovel')).toBe(32);
+    expect(taps('pickaxe')).toBe(16);
+    expect(taps('jackhammer')).toBe(11);
   });
 
   it('refuses tiles that are not next to the shaft, and does not change state', () => {
@@ -211,7 +212,7 @@ describe('digging', () => {
       expect(r.effects).toEqual([{ type: 'blocked', x: 4, y: 50, reason: 'needsRig' }]);
     }
     s = withTool(s, 'rig');
-    expect(digOut(s, 4, 50).effects.filter((e) => e.type === 'tileHit')).toHaveLength(3); // 40 HP, 10 a tap
+    expect(digOut(s, 4, 50).effects.filter((e) => e.type === 'tileHit')).toHaveLength(39); // 400 HP, 10 a tap
   });
 
   it('the excavator also hits up to 2 neighbouring tiles', () => {

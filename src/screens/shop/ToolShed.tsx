@@ -54,7 +54,7 @@ function Card({
         <div className="flex items-center gap-2">
           <h3 className="m-0 truncate text-[19px] leading-tight">{name}</h3>
           {badge && (
-            <span className="shrink-0 rounded-full bg-teal px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.08em] text-creamLight" style={{ boxShadow: '0 2px 0 #0C3633' }}>
+            <span className="shrink-0 rounded-full bg-tealDeep px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.08em] text-creamLight" style={{ boxShadow: '0 2px 0 #0C3633' }}>
               {badge}
             </span>
           )}
@@ -92,22 +92,24 @@ function ToolAction({ id, status, cash, gold }: { id: ToolId; status: ToolStatus
       );
     case 'owned':
       return (
-        <button type="button" className={`${btn} btn-secondary`} onClick={() => dispatch({ type: 'equip', tool: id })} aria-label={`Equip the ${name}`}>
-          Equip
+        <button type="button" className={`${btn} btn-secondary`} onClick={() => dispatch({ type: 'equip', tool: id })}>
+          Equip<span className="sr-only"> the {name}</span>
         </button>
       );
     case 'buyable': {
       const ok = cash >= t.price && gold >= t.goldPrice;
       return (
-        <button type="button" className={`${btn} btn-primary`} disabled={!ok} onClick={() => dispatch({ type: 'buyTool', tool: id })} aria-label={`Buy the ${name} for ${money(t.price)}${t.goldPrice ? ` and ${t.goldPrice} gold` : ''}`}>
+        <button type="button" className={`${btn} btn-primary`} disabled={!ok} onClick={() => dispatch({ type: 'buyTool', tool: id })}>
           Buy {priceText}
+          <span className="sr-only">: the {name}</span>
         </button>
       );
     }
     case 'locked':
       return (
-        <button type="button" className={btn} disabled aria-label={`${name}: locked, ${money(t.price)}`}>
+        <button type="button" className={btn} disabled>
           <span aria-hidden>🔒</span> {priceText}
+          <span className="sr-only">: the {name}, locked until you own the tool before it</span>
         </button>
       );
   }
@@ -172,8 +174,9 @@ export function ToolShed({ desktop, onClose }: { desktop: boolean; onClose(): vo
                 Owned
               </button>
             ) : (
-              <button type="button" className={`${btn} btn-primary`} disabled={s.cash < PUMP.price} onClick={() => dispatch({ type: 'buyPump' })} aria-label={`Buy the water pump for ${money(PUMP.price)}`}>
+              <button type="button" className={`${btn} btn-primary`} disabled={s.cash < PUMP.price} onClick={() => dispatch({ type: 'buyPump' })}>
                 Buy <span className="tnum">{money(PUMP.price)}</span>
+                <span className="sr-only">: the water pump</span>
               </button>
             )
           }

@@ -13,7 +13,7 @@ if (!supportsWebGL2()) {
       <NoWebGL />
     </StrictMode>,
   );
-} else if (params.has('gallery')) {
+} else if (import.meta.env.DEV && params.has('gallery')) {
   // Dev test scene with every ported model (milestone 1).
   void import('./dev/gallery');
 } else {

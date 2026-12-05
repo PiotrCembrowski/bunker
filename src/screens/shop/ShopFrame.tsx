@@ -37,7 +37,7 @@ export function ShopFrame({ id, title, subtitle, header, footer, desktop, onClos
           : 'flex h-full flex-col overflow-hidden bg-gradient-to-b from-creamLight to-creamDark'
       }
     >
-      <header
+      <div
         className="relative shrink-0 px-4 pb-3 pt-3 text-creamLight"
         style={{
           background: 'linear-gradient(180deg,#2E9C93 0%,#1A6B65 100%)',
@@ -57,7 +57,7 @@ export function ShopFrame({ id, title, subtitle, header, footer, desktop, onClos
           </button>
         </div>
         {header}
-      </header>
+      </div>
       <div data-slot-clip className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-4 pt-3">
         {children}
       </div>

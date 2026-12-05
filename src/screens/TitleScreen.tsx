@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { minutesLeft } from '../game/state';
 import { startNewRun, useGame } from '../store/gameStore';
 import { START_STATUS, useUi } from '../store/uiStore';
@@ -37,7 +38,13 @@ export function TitleScreen() {
   );
   const inProgress = s.phase === 'playing' && (s.day > 1 || s.stats.tilesDug > 0);
 
+  const [confirm, setConfirm] = useState(false);
   const start = () => {
+    // A run in progress asks once before it is thrown away.
+    if (inProgress && !confirm) {
+      setConfirm(true);
+      return;
+    }
     startNewRun();
     useUi.setState({ status: START_STATUS, toasts: [] });
     setScreen('game');
@@ -60,7 +67,7 @@ export function TitleScreen() {
               <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round">
                 <path d="M4 20l9-9M14 4l6 6M11 7l6 6M13 11l-2-2" />
               </svg>
-              {inProgress ? 'New run' : 'Start digging'}
+              {!inProgress ? 'Start digging' : confirm ? `Yes, abandon day ${s.day}` : 'New run'}
             </button>
             {inProgress && (
               <button

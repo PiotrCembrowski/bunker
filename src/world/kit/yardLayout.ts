@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { mergeStatic } from '../../engine/mergeStatic';
 import { C } from './palette';
 import { mat } from './materials';
 import { coneGeo } from './geometry';
@@ -23,7 +24,6 @@ export interface YardLayoutOpts {
 
 export interface YardHandles {
   homeowner: THREE.Group;
-  hole: THREE.Group;
   ground: THREE.Mesh;
   dirt: THREE.Object3D;
 }
@@ -92,9 +92,12 @@ export function yardLayout(W: number, holeX: number, o: YardLayoutOpts = {}): TH
     b.position.set(x, 0, z);
     g.add(b);
   }
-  if (o.derrickX !== undefined) g.add(at(ghostDerrick(), o.derrickX, 0, -2.4));
+  const ghost = o.derrickX !== undefined ? at(ghostDerrick(), o.derrickX, 0, -2.4) : null;
+  if (ghost) g.add(ghost);
 
-  const handles: YardHandles = { homeowner: ho, hole: holeG, ground, dirt: dp };
+  // Everything that never moves becomes one mesh per material (~100 → ~15 draws).
+  mergeStatic(g, [ho, dp, ground, tufts, ...(ghost ? [ghost] : [])]);
+  const handles: YardHandles = { homeowner: ho, ground, dirt: dp };
   g.userData.handles = handles;
   return g;
 }

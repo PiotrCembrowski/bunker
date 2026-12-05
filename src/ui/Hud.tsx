@@ -22,15 +22,11 @@ function useHudValues() {
 }
 
 /** The clock doubles as the pause button. */
-function PauseButton({ v, className = '', children }: { v: { clock: string; day: number }; className?: string; children: ReactNode }) {
+function PauseButton({ className = '', children }: { className?: string; children: ReactNode }) {
   const setMenu = useUi((u) => u.setMenu);
   return (
-    <button
-      type="button"
-      aria-label={`Pause. Doomsday Clock: ${v.clock} to midnight, day ${v.day}.`}
-      className={`-m-1 flex items-center rounded-[14px] p-1 text-left ${className}`}
-      onClick={() => setMenu('pause')}
-    >
+    <button type="button" className={`-m-1 flex items-center rounded-[14px] p-1 text-left ${className}`} onClick={() => setMenu('pause')}>
+      <span className="sr-only">Pause. Doomsday Clock:</span>
       {children}
     </button>
   );
@@ -44,8 +40,9 @@ export function HudMobile() {
   const v = useHudValues();
   return (
     <header className="hud-bar relative z-20 flex h-[112px] shrink-0 flex-col justify-center gap-2 px-3 pt-[env(safe-area-inset-top)]">
+      <h1 className="sr-only">Last Shelter</h1>
       <div className="flex items-center gap-2">
-        <PauseButton v={v} className="gap-2">
+        <PauseButton className="gap-2">
           <Icon3D icon={clockIcon(v.minutes)} px={42} style={{ filter: 'drop-shadow(0 3px 4px rgba(0,0,0,0.5))' }} />
           <span className="flex min-w-0 flex-col leading-none">
             <span className="display tnum text-[22px] text-coral" style={{ textShadow: '0 2px 0 #5E2116' }}>
@@ -75,9 +72,9 @@ export function HudDesktop() {
   const setTab = useUi((u) => u.setTab);
   return (
     <header className="hud-bar relative z-20 flex h-[82px] shrink-0 items-center gap-[22px] px-6">
-      <p className="title-extrude m-0 whitespace-nowrap text-[34px] leading-none">Last Shelter</p>
+      <h1 className="title-extrude m-0 whitespace-nowrap text-[34px] leading-none">Last Shelter</h1>
       <div className="border-x border-white/15 px-[18px]">
-        <PauseButton v={v} className="gap-2">
+        <PauseButton className="gap-2">
           <Icon3D icon={clockIcon(v.minutes)} px={60} style={{ filter: 'drop-shadow(0 3px 4px rgba(0,0,0,0.5))' }} />
           <span className="flex flex-col leading-none">
             <span className="display tnum text-[27px] text-coral" style={{ textShadow: '0 2px 0 #5E2116' }}>

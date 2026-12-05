@@ -1,4 +1,4 @@
-import { BEDS, BUNKER, ECONOMY, OIL, ROOMS, VERDICTS, type RoomId, type RoomRule, type RoomTier, type TierRule } from './config';
+import { BEDS, BUNKER, PANTRY, ECONOMY, OIL, ROOMS, VERDICTS, type RoomId, type RoomRule, type RoomTier, type TierRule } from './config';
 import type { DenyReason, GameState, StepResult } from './types';
 
 type BunkerView = Pick<GameState, 'rooms' | 'maxDepth' | 'cash' | 'gold' | 'fuel' | 'survivalBonus'>;
@@ -129,3 +129,6 @@ export function suggestNext(s: BunkerView): Suggestion | null {
 /** Beds in the bunk room; you take one yourself, guests take the rest. */
 export const beds = (s: Pick<GameState, 'rooms'>) => BEDS[roomTier(s, 'bunks')];
 export const freeBeds = (s: Pick<GameState, 'rooms' | 'guests'>) => Math.max(0, beds(s) - 1 - s.guests);
+
+/** Pantry shelves (food room) left for another peach stock-up. */
+export const freeShelves = (s: Pick<GameState, 'rooms' | 'pantry'>) => Math.max(0, PANTRY[roomTier(s, 'food')] - s.pantry);

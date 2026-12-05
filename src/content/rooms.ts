@@ -45,7 +45,7 @@ export const ROOM_CONTENT: Record<RoomId, RoomContent> = {
     name: 'Food & hydroponic garden',
     short: 'Food & garden',
     kind: 'Pantry and greens',
-    stat: { label: 'Meals a day', values: ['2', '4', '9'] },
+    stat: { label: 'Peach shelves', values: ['1', '2', '3'] },
     comfort: ['Tinned', 'Fresh-ish', 'Gourmet'],
     blurbs: [
       'Shelves of tinned peaches and one hopeful pot of basil.',

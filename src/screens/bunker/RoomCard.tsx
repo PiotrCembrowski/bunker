@@ -27,7 +27,6 @@ function BuiltCard({ id, tier, dark, compact, onOpen }: { id: RoomId; tier: Room
     <button
       type="button"
       onClick={onOpen}
-      aria-label={`${c.name}, ${TIER_NAME[tier]} tier${dark ? ', no fuel' : ''}. Open to upgrade.`}
       className="group relative flex h-full min-h-0 flex-col overflow-hidden rounded-[16px] border-2 border-ink bg-creamLight text-left transition-transform hover:-translate-y-0.5 active:translate-y-0.5"
       style={{ boxShadow: '0 4px 0 #2B2420, 0 8px 14px rgba(0,0,0,0.35)' }}
     >
@@ -50,6 +49,8 @@ function BuiltCard({ id, tier, dark, compact, onOpen }: { id: RoomId; tier: Room
             {TIER_NUMERAL[tier]} · {TIER_NAME[tier]}
           </span>
         )}
+        {/* The visible text is the start of the name; this finishes the sentence. */}
+        <span className="sr-only">{compact ? `, ${TIER_NAME[tier]} tier` : ''}. Open to upgrade.</span>
       </span>
     </button>
   );
@@ -68,7 +69,6 @@ function EmptyCard({ s, id, compact, onOpen }: { s: GameState; id: RoomId; compa
     <button
       type="button"
       onClick={onOpen}
-      aria-label={`${c.name}: empty slot, ${lock === 'airlock' ? 'build the airlock first' : lock === 'depth' ? `reach ${rule.needsDepth} metres first` : `build for ${price}${afford ? '' : ', not enough yet'}`}`}
       className="flex h-full min-h-0 flex-col items-center justify-center gap-1 rounded-[16px] px-1.5 text-center text-creamLight transition-colors hover:bg-black/40"
       style={{ border: `2px dashed ${border}`, background: 'rgba(0,0,0,0.3)' }}
     >
@@ -90,6 +90,9 @@ function EmptyCard({ s, id, compact, onOpen }: { s: GameState; id: RoomId; compa
       <span className={`font-extrabold leading-tight ${compact ? 'text-[12px]' : 'text-[15px]'}`}>{c.short}</span>
       <span className={`tnum font-bold leading-tight ${compact ? 'text-[11px]' : 'text-[14px]'}`} style={{ color: lock ? 'rgba(255,248,230,0.6)' : afford ? '#F3D27A' : '#FFB5A3' }}>
         {sub}
+      </span>
+      <span className="sr-only">
+        , empty slot. {lock === 'airlock' ? 'Build the airlock first.' : lock === 'depth' ? `Reach ${rule.needsDepth} metres first.` : afford ? 'Open to build.' : 'Not enough yet.'}
       </span>
     </button>
   );

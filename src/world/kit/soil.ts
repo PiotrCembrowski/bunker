@@ -86,7 +86,8 @@ export function soilBlockParts(layer: SoilLayer, variant: 0 | 1): Part[] {
   return cachedParts(`block|${layer.id}|${variant}`, () => {
     const idx = layerIndex(layer.id);
     srand(1000 + idx * 37 + variant * 101);
-    const block = new RoundedBoxGeometry(1, 1, 1, 4, 0.1);
+    // 2 segments keep the bevel and the jagged look at a third of the triangles.
+    const block = new RoundedBoxGeometry(1, 1, 1, 2, 0.1);
     jitter(block, layer.jag * 0.5, rr);
     const parts: Part[] = [merge(`${layer.id}-block`, [block], soilMat(layer.base, { r: layer.rough, flat: layer.jag > 0.04 }))];
 
@@ -99,7 +100,7 @@ export function soilBlockParts(layer: SoilLayer, variant: 0 | 1): Part[] {
       g.dispose();
     }
     parts.push(
-      merge(`${layer.id}-pebbles`, pebbles, soilMat(layer.speck, { flat: true, m: metal ? 0.7 : 0, r: metal ? 0.3 : 0.9 })),
+      merge(`${layer.id}-pebbles`, pebbles, soilMat(layer.speck, { flat: true, m: metal ? 0.7 : 0, r: metal ? 0.3 : 0.9 }), false),
     );
 
     if (layer.id === 'topsoil') {
@@ -107,11 +108,11 @@ export function soilBlockParts(layer: SoilLayer, variant: 0 | 1): Part[] {
       for (let i = 0; i < 2; i++) {
         const r = rr(0.15, 0.25);
         const arc = rr(1, 2);
-        const g = new THREE.TorusGeometry(r, 0.015, 12, 32, arc);
+        const g = new THREE.TorusGeometry(r, 0.015, 4, 14, arc);
         curls.push(baked(g, place(rr(-0.2, 0.2), rr(-0.2, 0.2), 0.5, 0, 0, rr(0, 6))));
         g.dispose();
       }
-      parts.push(merge('topsoil-curls', curls, soilMat('#C9A26B')));
+      parts.push(merge('topsoil-curls', curls, soilMat('#C9A26B'), false));
     }
     if (layer.id === 'bedrock') {
       const crystals: THREE.BufferGeometry[] = [];
@@ -120,7 +121,7 @@ export function soilBlockParts(layer: SoilLayer, variant: 0 | 1): Part[] {
         crystals.push(baked(g, place(rr(-0.3, 0.3), rr(-0.3, 0.3), 0.5)));
         g.dispose();
       }
-      parts.push(merge('bedrock-crystals', crystals, soilMat('#7FD1C4', { r: 0.2, m: 0.2, e: '#2E9C93', ei: 0.4 })));
+      parts.push(merge('bedrock-crystals', crystals, soilMat('#7FD1C4', { r: 0.2, m: 0.2, e: '#2E9C93', ei: 0.4 }), false));
     }
     return parts;
   });
@@ -139,7 +140,7 @@ export function brokenBlockParts(layer: SoilLayer): Part[] {
       [0.25, -0.24, 0.48, 0.5],
     ];
     for (const [x, y, w, h] of layout) {
-      const g = new RoundedBoxGeometry(w, h, 0.96, 3, 0.07);
+      const g = new RoundedBoxGeometry(w, h, 0.96, 2, 0.07);
       jitter(g, 0.025, rr);
       const z = rr(-0.06, 0.02);
       const rx = rr(-0.08, 0.08);
@@ -153,7 +154,7 @@ export function brokenBlockParts(layer: SoilLayer): Part[] {
     }
     return [
       merge(`${layer.id}-chunks`, chunks, soilMat(layer.base, { r: layer.rough, flat: true })),
-      merge(`${layer.id}-chunk-specks`, specks, soilMat(layer.speck, { flat: true })),
+      merge(`${layer.id}-chunk-specks`, specks, soilMat(layer.speck, { flat: true }), false),
     ];
   });
 }

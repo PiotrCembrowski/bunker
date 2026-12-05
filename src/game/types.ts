@@ -64,7 +64,7 @@ export interface LastFind {
 }
 
 export interface GameState {
-  version: 1;
+  version: 2;
   seed: number;
   day: number;
   /** 0..1 through the current day. */
@@ -95,6 +95,8 @@ export interface GameState {
   derricks: Cell[];
   /** Neighbours you let in (each takes a bed). */
   guests: number;
+  /** Peach stock-ups on the pantry shelves (each one counted in survivalBonus). */
+  pantry: number;
   /** Today's event fires at this day progress (null: none left today). */
   eventAt: number | null;
   event: ActiveEvent | null;
@@ -126,7 +128,7 @@ export type Effect =
   | { type: 'midnight' }
   | { type: 'denied'; reason: DenyReason };
 
-export type DenyReason = 'cash' | 'gold' | 'order' | 'owned' | 'notOwned' | 'nothing' | 'airlock' | 'depth' | 'maxTier' | 'notOil' | 'noBed' | 'noEvent';
+export type DenyReason = 'cash' | 'gold' | 'order' | 'owned' | 'notOwned' | 'nothing' | 'airlock' | 'depth' | 'maxTier' | 'notOil' | 'noBed' | 'noShelf' | 'noEvent';
 
 export type Action =
   | { type: 'dig'; x: number; y: number }

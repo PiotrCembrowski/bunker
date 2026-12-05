@@ -1,5 +1,5 @@
 import { EVENTS, GRID, type EventId } from './config';
-import { freeBeds } from './bunker';
+import { freeBeds, freeShelves } from './bunker';
 import { sellGold } from './economy';
 import { layerAt, tileIndex } from './grid';
 import { rngFor, weighted } from './rng';
@@ -83,7 +83,7 @@ export function eventChoices(s: GameState): [ChoiceState, ChoiceState] {
   const need = (ok: boolean, reason: DenyReason): ChoiceState => (ok ? yes : { enabled: false, reason });
   switch (e.id) {
     case 'radio':
-      return [need(s.cash >= EVENTS.radio.peachesCost, 'cash'), yes];
+      return [freeShelves(s) > 0 ? need(s.cash >= EVENTS.radio.peachesCost, 'cash') : { enabled: false, reason: 'noShelf' }, yes];
     case 'neighbour':
       return [need(freeBeds(s) > 0, 'noBed'), yes];
     case 'caveIn':
@@ -107,7 +107,7 @@ export function resolveEvent(state: GameState, choice: 0 | 1): StepResult {
   const effects: Effect[] = [];
   switch (e.id) {
     case 'radio':
-      if (choice === 0) s = addBonus({ ...s, cash: s.cash - EVENTS.radio.peachesCost }, EVENTS.radio.peachesBonus);
+      if (choice === 0) s = addBonus({ ...s, pantry: s.pantry + 1, cash: s.cash - EVENTS.radio.peachesCost }, EVENTS.radio.peachesBonus);
       break;
     case 'neighbour':
       if (choice === 0) s = addBonus({ ...s, guests: s.guests + 1, cash: s.cash + EVENTS.neighbour.gift }, EVENTS.neighbour.bonus);

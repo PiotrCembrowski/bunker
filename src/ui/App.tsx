@@ -4,7 +4,7 @@ import { installUiEffects } from '../store/uiStore';
 import { iconCache } from '../engine/iconCache';
 import { FIND_CONTENT } from '../content/finds';
 import { TOOL_CONTENT } from '../content/tools';
-import { useDesktop } from './hooks';
+import { useDesktop, useReducedMotion } from './hooks';
 import { HudDesktop, HudMobile } from './Hud';
 import { TabBar } from './TabBar';
 import { Toasts } from './Toasts';
@@ -22,6 +22,7 @@ import { MenuDialog } from '../screens/Menus';
 import { TitleScreen } from '../screens/TitleScreen';
 import { EndScreen } from '../screens/EndScreen';
 import { startClock } from '../store/clock';
+import { getGame, installSaving } from '../store/gameStore';
 
 /** Icon sizes match Icon3D's rounding (2× px, up to a multiple of 32). */
 function preloadIcons() {
@@ -36,8 +37,13 @@ function preloadIcons() {
 
 export function App() {
   const screen = useUi((u) => u.screen);
+  const reduced = useReducedMotion();
+  useEffect(() => {
+    document.documentElement.toggleAttribute('data-reduce-motion', reduced);
+  }, [reduced]);
   useEffect(() => installUiEffects(), []);
   useEffect(startClock, []);
+  useEffect(installSaving, []);
   useEffect(preloadIcons, []);
   if (screen === 'title') return <TitleScreen />;
   if (screen === 'end') return <EndScreen />;
@@ -57,6 +63,11 @@ function Modals() {
 
 function Game() {
   const desktop = useDesktop();
+  // A run saved mid-event picks the event card back up.
+  useEffect(() => {
+    const u = useUi.getState();
+    if (getGame().event && !u.modals.some((m) => m.kind === 'event')) u.openModal({ kind: 'event' });
+  }, []);
   const tab = useUi((u) => u.tab);
   const roomOpen = useUi((u) => u.room !== null);
   const setTab = useUi((u) => u.setTab);

@@ -1,4 +1,4 @@
-import { FINDS, GRID, HP_PER_HARDNESS, LAYER_RULES, BREAKING_AT, type FindId, type LayerRule } from './config';
+import { FINDS, GRID, LAYER_RULES, BREAKING_AT, tileHp, type FindId, type LayerRule } from './config';
 import { rngFor, weighted } from './rng';
 import type { Cell, GameState, Tile, TileView } from './types';
 
@@ -25,7 +25,7 @@ export const lootTable = (layer: string) => LOOT_BY_LAYER.get(layer) ?? [];
 export function generateTile(seed: number, x: number, y: number): Tile {
   const layer = layerAt(y);
   const rnd = rngFor(seed, x, y, 0x711e);
-  const maxHp = layer.hardness * HP_PER_HARDNESS;
+  const maxHp = tileHp(layer.hardness);
   let find: FindId | null = null;
   let amount = 0;
   const table = lootTable(layer.id);

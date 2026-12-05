@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Engine } from '../../engine/Engine';
 import { RENDER, createScene } from '../../engine/render';
+import { mergeStatic } from '../../engine/mergeStatic';
 import { LightRig } from '../../engine/lighting';
 import { CameraRig } from '../../engine/CameraRig';
 import { CAMERA } from '../../engine/cameras';
@@ -68,6 +69,9 @@ interface Swing {
  * tap-to-dig, drag/wheel pan, pinch zoom, a keyboard cursor and effects.
  * Reads the game store; never changes game state except by dispatching `dig`.
  */
+/** Shadow map refreshes per second while the camera is still. */
+const SHADOW_HZ = 20;
+
 export class DigWorld {
   readonly engine: Engine;
   readonly scene: THREE.Scene;
@@ -96,6 +100,8 @@ export class DigWorld {
   private readonly focus3 = new THREE.Vector3();
   /** Current day→night blend (eases toward the clock's). */
   private night = 0;
+  /** Seconds since the shadow map was last drawn. */
+  private shadowAge = 0;
   private readonly derricks = new THREE.Group();
   private derrickKey = '';
   /** Called when an oil pocket is tapped (offer a derrick). */
@@ -111,6 +117,8 @@ export class DigWorld {
     this.engine = new Engine({ canvas, sizeTarget: host });
     this.scene = createScene(this.engine.renderer);
     this.scene.name = 'dig';
+    // The shadow map is redrawn on our schedule (see SHADOW_HZ), not every frame.
+    this.engine.renderer.shadowMap.autoUpdate = false;
 
     this.reducedMotion = prefersReducedMotion();
     this.cleanups.push(onMotionChange(() => (this.reducedMotion = prefersReducedMotion())));
@@ -211,6 +219,8 @@ export class DigWorld {
     h.dirt.scale.setScalar(0.85 + Math.min(0.7, Math.sqrt(this.game.stats.tilesDug) * 0.06));
     const d = this.game.digger;
     this.marker.visible = !!d;
+    // One homeowner at a time: up in the yard, or down the shaft digging.
+    h.homeowner.visible = !d;
     if (d) this.marker.position.set(colX(d.x) + 0.04, rowY(d.y) - 0.31, -0.28);
   }
 
@@ -256,6 +266,9 @@ export class DigWorld {
       j.traverse((o) => {
         if (o instanceof THREE.Mesh) o.castShadow = true;
       });
+      // Only the beam and crank move: the frame and base become a few meshes.
+      const parts = j.userData.parts as PumpJackParts;
+      mergeStatic(j, [parts.beam, parts.crank]);
       this.derricks.add(j);
     }
   }
@@ -396,6 +409,14 @@ export class DigWorld {
       p.crank.rotation.z = -a;
     }
     this.lights.update(t, this.reducedMotion);
+    // Shadows follow the camera every frame while it moves; otherwise a
+    // slower refresh is plenty for bobbing characters and pump jacks, and
+    // halves the draw calls of a still frame.
+    this.shadowAge += dt;
+    if (moved || this.shadowAge >= 1 / SHADOW_HZ) {
+      this.engine.renderer.shadowMap.needsUpdate = true;
+      this.shadowAge = 0;
+    }
     this.engine.renderer.render(this.scene, this.cam.camera);
   }
 
