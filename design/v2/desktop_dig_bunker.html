@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Last Shelter — desktop dig site and bunker (three.js style)</title>
+
+<meta name="hz:slide-selector" content="[data-canvas-width]"><meta name="hz:canvas-width" content="1440"><meta name="hz:canvas-height" content="900"></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,700..900,0..100&family=Rubik:wght@400;500;600;700;800&display=swap">
+
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; position: relative; overflow: hidden; background: radial-gradient(circle at 50% 0%, #2A3734, #0E1413 70%); font-family: 'Rubik', system-ui, sans-serif; color: #2B2420; display: flex; flex-direction: column" data-canvas-width="1440" data-canvas-height="900" data-document-role="page" data-label="Desktop · dig site + bunker">
+  <header style="height: 82px; box-sizing: border-box; padding: 0 24px; background: linear-gradient(180deg, #36463F 0%, #1C2624 100%); border-bottom: 3px solid #0B100F; box-shadow: 0 6px 16px rgba(0,0,0,0.35); display: flex; align-items: center; gap: 22px; color: #FFF8E6">
+    <p style="margin: 0; font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100; font-weight: 900; font-size: 34px; line-height: 1; color: #FFF8E6; text-shadow: 0 1px 0 #D9573F, 0 2px 0 #B4432F, 0 3px 0 #96351F, 0 4px 0 #7A2C1F, 0 8px 10px rgba(0,0,0,0.4); white-space: nowrap">Last Shelter</p>
+    <div style="display: flex; align-items: center; gap: 8px; padding: 0 18px; border-left: 1px solid rgba(255,255,255,0.15); border-right: 1px solid rgba(255,255,255,0.15)">
+      <img src="renders/clock_3.png" alt="Doomsday Clock, 3 minutes to midnight" style="width: 60px; height: 60px; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.5))">
+      <div style="display: flex; flex-direction: column; line-height: 1"><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100; font-weight: 900; font-size: 27px; color: #FF8C6E; text-shadow: 0 2px 0 #5E2116">3:00</span><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px; color: #C9F1EA">to midnight · Day 12</span></div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; width: 290px">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #C9F1EA">Survival</span>
+      <div style="flex: 1; height: 20px; border-radius: 999px; background: #0B100F; box-shadow: inset 0 2px 4px rgba(0,0,0,0.8); padding: 2px; box-sizing: border-box"><div style="width: 34%; height: 100%; border-radius: 999px; background: linear-gradient(180deg, #EE7A5E, #B4432F); box-shadow: inset 0 2px 0 rgba(255,255,255,0.45)"></div></div>
+      <span style="font-size: 18px; font-weight: 800">34%</span>
+    </div>
+    <div style="margin-left: auto; display: flex; gap: 14px">
+      <div style="position: relative; height: 44px; padding: 0 14px 0 40px; border-radius: 14px; background: linear-gradient(180deg, #101614, #1E2826); box-shadow: inset 0 2px 5px rgba(0,0,0,0.6), 0 1px 0 rgba(255,255,255,0.1); display: flex; align-items: center"><img src="renders/icon_cash.png" alt="Cash" style="position: absolute; left: -6px; top: -6px; width: 50px; height: 50px; filter: drop-shadow(0 3px 3px rgba(0,0,0,0.45))"><span style="font-size: 17px; font-weight: 800; color: #FFF8E6; font-variant-numeric: tabular-nums">{{ cashText }}</span></div><div style="position: relative; height: 44px; padding: 0 14px 0 40px; border-radius: 14px; background: linear-gradient(180deg, #101614, #1E2826); box-shadow: inset 0 2px 5px rgba(0,0,0,0.6), 0 1px 0 rgba(255,255,255,0.1); display: flex; align-items: center"><img src="renders/icon_ingot.png" alt="Gold" style="position: absolute; left: -6px; top: -6px; width: 50px; height: 50px; filter: drop-shadow(0 3px 3px rgba(0,0,0,0.45))"><span style="font-size: 17px; font-weight: 800; color: #FFF8E6; font-variant-numeric: tabular-nums">{{ gold }}</span></div><div style="position: relative; height: 44px; padding: 0 14px 0 40px; border-radius: 14px; background: linear-gradient(180deg, #101614, #1E2826); box-shadow: inset 0 2px 5px rgba(0,0,0,0.6), 0 1px 0 rgba(255,255,255,0.1); display: flex; align-items: center"><img src="renders/icon_barrel.png" alt="Oil barrels" style="position: absolute; left: -6px; top: -6px; width: 50px; height: 50px; filter: drop-shadow(0 3px 3px rgba(0,0,0,0.45))"><span style="font-size: 17px; font-weight: 800; color: #FFF8E6; font-variant-numeric: tabular-nums">0</span></div>
+    </div>
+    <nav aria-label="Shops" style="display: flex; gap: 10px">
+      <a href="PawnShop.dc.html" style="height: 48px; padding: 0 16px; border-radius: 18px; border: 2px solid #0C3633; background: linear-gradient(180deg, #2E9C93 0%, #1A6B65 60%, #145753 100%); box-shadow: inset 0 2px 0 rgba(255,255,255,0.3), 0 5px 0 #0C3633, 0 10px 18px rgba(20,14,10,0.35); color: #FFF8E6; text-shadow: 0 2px 0 rgba(0,0,0,0.3); font-family: 'Rubik', sans-serif; font-weight: 800; text-decoration: none; cursor: pointer; display: flex; align-items: center; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase">Pawn shop</a>
+      <a href="Tools.dc.html" style="height: 48px; padding: 0 16px; border-radius: 18px; border: 2px solid #7A5410; background: linear-gradient(180deg, #FFD866 0%, #E8B530 55%, #CC9618 100%); box-shadow: inset 0 2px 0 rgba(255,255,255,0.65), inset 0 -3px 0 rgba(0,0,0,0.12), 0 5px 0 #8E6514, 0 10px 18px rgba(20,14,10,0.35); color: #2B2420; text-shadow: 0 1px 0 rgba(255,255,255,0.5); font-family: 'Rubik', sans-serif; font-weight: 800; text-decoration: none; cursor: pointer; display: flex; align-items: center; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase">Tool shed</a>
+    </nav>
+  </header>
+  <div style="flex: 1; min-height: 0; padding: 20px 24px 24px; display: flex; gap: 24px">
+    <section aria-label="Dig site" style="width: 700px; flex: none; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 2px rgba(255,255,255,0.12), 0 14px 30px rgba(0,0,0,0.5)">
+      <div style="height: 190px; position: relative; background: linear-gradient(180deg, #FFF1C9 0%, #F7DC8E 100%)">
+        <img src="renders/yard_d.png" alt="Your backyard in 3D: house, picket fence, tree, shed, wheelbarrow, a dirt pile, the dig hole and the ghost outline of a future oil derrick, with you beside the hole." style="position: absolute; left: 0; bottom: 0; width: 694px; height: 190px">
+      </div>
+      <div style="display: flex; height: 468px; background: #120D0B; box-shadow: inset 0 10px 14px rgba(0,0,0,0.45)">
+        <div aria-hidden="true" style="width: 64px; position: relative; background: linear-gradient(90deg, #1A1311, #241A16)"><span style="position: absolute; top: 3px; right: 9px; padding: 3px 7px; border-radius: 9px; background: linear-gradient(180deg, #3A4844, #1E2826); box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 2px 0 #0B100F; font-size: 12px; font-weight: 800; color: #FFF8E6">0 m</span><span style="position: absolute; top: 44px; right: 9px; padding: 3px 7px; border-radius: 9px; background: linear-gradient(180deg, #3A4844, #1E2826); box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 2px 0 #0B100F; font-size: 12px; font-weight: 800; color: #FFF8E6">3 m</span><span style="position: absolute; top: 148px; right: 9px; padding: 3px 7px; border-radius: 9px; background: linear-gradient(180deg, #3A4844, #1E2826); box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 2px 0 #0B100F; font-size: 12px; font-weight: 800; color: #FFF8E6">10 m</span><span style="position: absolute; top: 252px; right: 9px; padding: 3px 7px; border-radius: 9px; background: linear-gradient(180deg, #3A4844, #1E2826); box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 2px 0 #0B100F; font-size: 12px; font-weight: 800; color: #FFF8E6">25 m</span><span style="position: absolute; top: 356px; right: 9px; padding: 3px 7px; border-radius: 9px; background: linear-gradient(180deg, #3A4844, #1E2826); box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 2px 0 #0B100F; font-size: 12px; font-weight: 800; color: #FFF8E6">50 m</span></div>
+        <div style="width: 572px; display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); grid-auto-rows: 52px">
+          <sc-for list="{{ cells }}" as="cell" hint-placeholder-count="99">
+            <button type="button" aria-label="{{ cell.label }}" sc-camel-on-click="{{ cell.dig }}" style="width: 52px; height: 52px; box-sizing: border-box; margin: 0; padding: 0; border: 0; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #120D0B; cursor: {{ cell.cursor }}">
+              <img src="renders/tiles_sheet.png" alt="" style="position: absolute; left: {{ cell.sx }}px; top: {{ cell.sy }}px; width: 156px; height: 312px; max-width: none; pointer-events: none">
+              <sc-if value="{{ cell.crack }}" hint-placeholder-val="{{ false }}"><svg width="52" height="52" viewBox="0 0 38 38" aria-hidden="true" style="position: absolute; inset: 0"><path d="M19 3l-3 9 5 5-5 7 3 11M18 17l-9 3M21 17l10-5" fill="none" stroke="rgba(14,9,6,0.8)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+              <sc-if value="{{ cell.near }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 4px; border-radius: 9px; border: 2px dashed rgba(255,248,230,0.9); box-shadow: 0 0 10px rgba(255,216,102,0.55), inset 0 0 10px rgba(255,216,102,0.35)"></span></sc-if>
+              <sc-if value="{{ cell.glint }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" style="position: relative; filter: drop-shadow(0 0 5px {{ cell.glintColor }}) drop-shadow(0 2px 2px rgba(0,0,0,0.6))"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="{{ cell.glintColor }}" stroke="#FFF8E6" stroke-width="1.2" stroke-linejoin="round"></path></svg></sc-if>
+              <sc-if value="{{ cell.digger }}" hint-placeholder-val="{{ false }}"><img src="renders/owner.png" alt="" style="position: relative; width: 48px; height: 48px; margin-top: 2px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.6))"></sc-if>
+            </button>
+          </sc-for>
+        </div>
+        <div aria-hidden="true" style="flex: 1; padding: 4px 6px; display: flex; flex-direction: column; gap: 4px; background: linear-gradient(90deg, #241A16, #1A1311)">
+          <div style="height: 44px; border-radius: 7px; background: linear-gradient(90deg, #9A6C43, #5C3D26)"></div>
+          <div style="height: 100px; border-radius: 7px; background: linear-gradient(90deg, #D0825A, #8A4C2C)"></div>
+          <div style="height: 100px; border-radius: 7px; background: linear-gradient(90deg, #ABA698, #6B675E)"></div>
+          <div style="height: 100px; border-radius: 7px; background: linear-gradient(90deg, #64636F, #33323B)"></div>
+          <div style="flex: 1; border-radius: 7px; background: linear-gradient(90deg, #3B3644, #1A1720)"></div>
+        </div>
+      </div>
+      <div style="flex: 1; display: flex; gap: 12px; padding: 12px; background: linear-gradient(180deg, #241A16, #120D0B)">
+        <div role="status" style="flex: 1; min-width: 0; border-radius: 16px; border: 2px solid #8A6A43; background: linear-gradient(180deg, #FFF8E6 0%, #F2E3C0 100%); box-shadow: inset 0 2px 0 #FFFFFF, inset 0 -3px 0 rgba(138,106,67,0.18), 0 4px 0 #B8966A, 0 8px 14px rgba(20,14,10,0.35); padding: 6px 14px; display: flex; flex-direction: column; justify-content: center; gap: 3px">
+          <span style="display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6B5A48"><img src="renders/icon_shovel.png" alt="" style="width: 24px; height: 24px; margin: -4px 0">Steel shovel · Tier 1 of 5</span>
+          <span style="display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800"><span style="width: 13px; height: 13px; border-radius: 999px; background: {{ msg.color }}; box-shadow: inset 0 -2px 0 rgba(0,0,0,0.25), inset 0 2px 0 rgba(255,255,255,0.5), 0 0 0 2px #2B2420"></span>{{ msg.title }}</span>
+          <span style="font-size: 13px; color: #6B5A48">{{ msg.sub }}</span>
+        </div>
+        <div style="width: 120px; border-radius: 18px; border: 2px solid #7A5410; background: linear-gradient(180deg, #FFD866 0%, #E8B530 55%, #CC9618 100%); box-shadow: inset 0 2px 0 rgba(255,255,255,0.65), inset 0 -3px 0 rgba(0,0,0,0.12), 0 5px 0 #8E6514, 0 10px 18px rgba(20,14,10,0.35); color: #2B2420; text-shadow: 0 1px 0 rgba(255,255,255,0.5); font-family: 'Rubik', sans-serif; font-weight: 800; text-decoration: none; ; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center">
+          <span style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase">Depth</span>
+          <span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100; font-weight: 900; font-size: 32px; line-height: 1">{{ depth }} m</span>
+        </div>
+      </div>
+    </section>
+    <section aria-label="Bunker" style="flex: 1; min-width: 0; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #A9603A 0%, #8A4C2C 48%, #7A766D 50%, #5E5A52 100%); box-shadow: 0 0 0 2px rgba(255,255,255,0.12), 0 14px 30px rgba(0,0,0,0.5), inset 0 12px 18px rgba(0,0,0,0.35)">
+      <div style="height: 64px; box-sizing: border-box; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; background: linear-gradient(180deg, #FFF8E6, #F2E3C0); border-bottom: 2px solid #8A6A43">
+        <h1 style="margin: 0; font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100; font-weight: 900; font-size: 28px; text-shadow: 0 2px 0 #FFFFFF">Your bunker</h1>
+        <div style="display: flex; gap: 10px; align-items: center">
+          <span style="font-size: 13px; font-weight: 700; color: #6B5A48">5 of 12 rooms</span>
+          <a href="Bunker.dc.html" style="height: 44px; padding: 0 14px; border-radius: 18px; border: 2px solid #7A5410; background: linear-gradient(180deg, #FFD866 0%, #E8B530 55%, #CC9618 100%); box-shadow: inset 0 2px 0 rgba(255,255,255,0.65), inset 0 -3px 0 rgba(0,0,0,0.12), 0 5px 0 #8E6514, 0 10px 18px rgba(20,14,10,0.35); color: #2B2420; text-shadow: 0 1px 0 rgba(255,255,255,0.5); font-family: 'Rubik', sans-serif; font-weight: 800; text-decoration: none; cursor: pointer; display: flex; align-items: center; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase">Build mode</a>
+        </div>
+      </div>
+      <div style="flex: 1; min-height: 0; padding: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 12px">
+        <a href="Bunker.dc.html" aria-label="Airlock, tier 2" style="display: flex; flex-direction: column; box-sizing: border-box; height: 100%; border-radius: 16px; overflow: hidden; text-decoration: none; color: #2B2420; background: linear-gradient(180deg, #FFF8E6, #F2E3C0); border: 2px solid #5C3D26; box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 0 #3A2A1E, 0 10px 14px rgba(0,0,0,0.35); position: relative"><img src="renders/room_airlock_1.png" alt="" style="width: 100%; flex: 1; min-height: 0; object-fit: cover; display: block; background: #241A16"><div style="height: 38px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 10px"><span style="font-size: 14px; font-weight: 800">Airlock</span><span style="font-size: 12px; font-weight: 700; color: #6B5A48">II · Solid</span></div></a>
+        <a href="Bunker.dc.html" aria-label="Bunk room, tier 2" style="display: flex; flex-direction: column; box-sizing: border-box; height: 100%; border-radius: 16px; overflow: hidden; text-decoration: none; color: #2B2420; background: linear-gradient(180deg, #FFF8E6, #F2E3C0); border: 2px solid #5C3D26; box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 0 #3A2A1E, 0 10px 14px rgba(0,0,0,0.35); position: relative"><img src="renders/room_bunks_1.png" alt="" style="width: 100%; flex: 1; min-height: 0; object-fit: cover; display: block; background: #241A16"><div style="height: 38px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 10px"><span style="font-size: 14px; font-weight: 800">Bunks</span><span style="font-size: 12px; font-weight: 700; color: #6B5A48">II · Solid</span></div></a>
+        <a href="Bunker.dc.html" aria-label="Food storage and garden, tier 3" style="display: flex; flex-direction: column; box-sizing: border-box; height: 100%; border-radius: 16px; overflow: hidden; text-decoration: none; color: #2B2420; background: linear-gradient(180deg, #FFF8E6, #F2E3C0); border: 2px solid #5C3D26; box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 0 #3A2A1E, 0 10px 14px rgba(0,0,0,0.35); position: relative"><img src="renders/room_food_2.png" alt="" style="width: 100%; flex: 1; min-height: 0; object-fit: cover; display: block; background: #241A16"><div style="height: 38px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 10px"><span style="font-size: 14px; font-weight: 800">Food &amp; garden</span><span style="font-size: 12px; font-weight: 700; color: #6B5A48">III · High-tech</span></div></a>
+        <a href="Bunker.dc.html" aria-label="Water filtration, tier 1" style="display: flex; flex-direction: column; box-sizing: border-box; height: 100%; border-radius: 16px; overflow: hidden; text-decoration: none; color: #2B2420; background: linear-gradient(180deg, #FFF8E6, #F2E3C0); border: 2px solid #5C3D26; box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 0 #3A2A1E, 0 10px 14px rgba(0,0,0,0.35); position: relative"><img src="renders/room_water_0.png" alt="" style="width: 100%; flex: 1; min-height: 0; object-fit: cover; display: block; background: #241A16"><div style="height: 38px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 10px"><span style="font-size: 14px; font-weight: 800">Water</span><span style="font-size: 12px; font-weight: 700; color: #6B5A48">I · Makeshift</span></div></a>
+        <a href="Bunker.dc.html" aria-label="Generator, tier 1, no fuel" style="display: flex; flex-direction: column; box-sizing: border-box; height: 100%; border-radius: 16px; overflow: hidden; text-decoration: none; color: #2B2420; background: linear-gradient(180deg, #FFF8E6, #F2E3C0); border: 2px solid #5C3D26; box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 0 #3A2A1E, 0 10px 14px rgba(0,0,0,0.35); position: relative"><img src="renders/room_generator_0.png" alt="" style="width: 100%; flex: 1; min-height: 0; object-fit: cover; display: block; background: #241A16"><div style="height: 38px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 10px"><span style="font-size: 14px; font-weight: 800">Generator</span><span style="font-size: 12px; font-weight: 700; color: #6B5A48">I · Makeshift</span></div><span style="position: absolute; top: 8px; right: 8px; padding: 3px 8px; border-radius: 999px; background: linear-gradient(180deg, #E06B52, #96351F); color: #FFF8E6; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; box-shadow: 0 2px 0 #5E2116">No fuel</span></a>
+        <a href="Bunker.dc.html" aria-label="Air filtration, $1,800" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; height: 100%; border-radius: 16px; text-decoration: none; color: #FFF8E6; background: linear-gradient(180deg, rgba(20,14,10,0.35), rgba(20,14,10,0.6)); box-shadow: inset 0 4px 10px rgba(0,0,0,0.4); border: 2px dashed rgba(255,248,230,0.75)"><span style="width: 34px; height: 34px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: linear-gradient(180deg, #FFD866, #CC9618); box-shadow: inset 0 2px 0 rgba(255,255,255,0.6), 0 3px 0 #8E6514"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B2420" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span><span style="font-size: 14px; font-weight: 800">Air filtration</span><span style="font-size: 13px; font-weight: 800; color: #FFE3DC">$1,800</span></a>
+        <a href="Bunker.dc.html" aria-label="Medical bay, $2,400" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; height: 100%; border-radius: 16px; text-decoration: none; color: #FFF8E6; background: linear-gradient(180deg, rgba(20,14,10,0.35), rgba(20,14,10,0.6)); box-shadow: inset 0 4px 10px rgba(0,0,0,0.4); border: 2px dashed rgba(255,248,230,0.75)"><span style="width: 34px; height: 34px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: linear-gradient(180deg, #FFD866, #CC9618); box-shadow: inset 0 2px 0 rgba(255,255,255,0.6), 0 3px 0 #8E6514"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B2420" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span><span style="font-size: 14px; font-weight: 800">Medical bay</span><span style="font-size: 13px; font-weight: 800; color: #FFE3DC">$2,400</span></a>
+        <a href="Bunker.dc.html" aria-label="Workshop, $1,500" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; height: 100%; border-radius: 16px; text-decoration: none; color: #FFF8E6; background: linear-gradient(180deg, rgba(20,14,10,0.35), rgba(20,14,10,0.6)); box-shadow: inset 0 4px 10px rgba(0,0,0,0.4); border: 2px dashed rgba(255,248,230,0.75)"><span style="width: 34px; height: 34px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: linear-gradient(180deg, #FFD866, #CC9618); box-shadow: inset 0 2px 0 rgba(255,255,255,0.6), 0 3px 0 #8E6514"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B2420" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span><span style="font-size: 14px; font-weight: 800">Workshop</span><span style="font-size: 13px; font-weight: 800; color: #FFE3DC">$1,500</span></a>
+        <a href="Bunker.dc.html" aria-label="Comms room, Reach 25 m" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; height: 100%; border-radius: 16px; text-decoration: none; color: #FFF8E6; background: linear-gradient(180deg, rgba(20,14,10,0.35), rgba(20,14,10,0.6)); box-shadow: inset 0 4px 10px rgba(0,0,0,0.4); border: 2px dashed rgba(255,248,230,0.75)"><span style="width: 34px; height: 34px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: linear-gradient(180deg, #FFD866, #CC9618); box-shadow: inset 0 2px 0 rgba(255,255,255,0.6), 0 3px 0 #8E6514"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B2420" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span><span style="font-size: 14px; font-weight: 800">Comms room</span><span style="font-size: 13px; font-weight: 800; color: #FFE3DC">Reach 25 m</span></a>
+        <a href="Bunker.dc.html" aria-label="Arcade, 10 gold" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; height: 100%; border-radius: 16px; text-decoration: none; color: #FFF8E6; background: linear-gradient(180deg, rgba(20,14,10,0.35), rgba(20,14,10,0.6)); box-shadow: inset 0 4px 10px rgba(0,0,0,0.4); border: 2px dashed #E8B530"><img src="renders/icon_ingot.png" alt="" style="width: 46px; height: 46px; margin: -6px 0; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.5))"><span style="font-size: 14px; font-weight: 800">Arcade</span><span style="font-size: 13px; font-weight: 800; color: #FFD866">10 gold</span></a>
+        <a href="Bunker.dc.html" aria-label="Mini cinema, 25 gold" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; height: 100%; border-radius: 16px; text-decoration: none; color: #FFF8E6; background: linear-gradient(180deg, rgba(20,14,10,0.35), rgba(20,14,10,0.6)); box-shadow: inset 0 4px 10px rgba(0,0,0,0.4); border: 2px dashed #E8B530"><img src="renders/icon_ingot.png" alt="" style="width: 46px; height: 46px; margin: -6px 0; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.5))"><span style="font-size: 14px; font-weight: 800">Mini cinema</span><span style="font-size: 13px; font-weight: 800; color: #FFD866">25 gold</span></a>
+        <a href="Bunker.dc.html" aria-label="Gold toilet, 50 gold" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; height: 100%; border-radius: 16px; text-decoration: none; color: #FFF8E6; background: linear-gradient(180deg, rgba(20,14,10,0.35), rgba(20,14,10,0.6)); box-shadow: inset 0 4px 10px rgba(0,0,0,0.4); border: 2px dashed #E8B530"><img src="renders/icon_ingot.png" alt="" style="width: 46px; height: 46px; margin: -6px 0; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.5))"><span style="font-size: 14px; font-weight: 800">Gold toilet</span><span style="font-size: 13px; font-weight: 800; color: #FFD866">50 gold</span></a>
+      </div>
+      <div style="margin: 0 16px 16px; display: flex; align-items: center; gap: 12px; padding: 8px 14px 8px 8px; border-radius: 16px; border: 2px solid #8A6A43; background: linear-gradient(180deg, #FFF8E6 0%, #F2E3C0 100%); box-shadow: inset 0 2px 0 #FFFFFF, inset 0 -3px 0 rgba(138,106,67,0.18), 0 3px 0 #B8966A, 0 8px 14px rgba(20,14,10,0.35)">
+        <img src="renders/icon_barrel.png" alt="" style="width: 44px; height: 44px; margin: -6px 0">
+        <span style="font-size: 15px; font-weight: 700">Generator has no fuel. Reach bedrock and build a derrick to power it with your own oil.</span>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  layers() {
+    return [
+      { name: 'Topsoil', hard: 1, bg: '#7A5233', hi: '#9A6C43', lo: '#5C3D26', dot: 'rgba(201,162,107,0.45)' },
+      { name: 'Clay', hard: 2, bg: '#B5653A', hi: '#D0825A', lo: '#8A4C2C', dot: 'rgba(242,201,160,0.35)' },
+      { name: 'Rock', hard: 4, bg: '#8C877C', hi: '#ABA698', lo: '#6B675E', dot: 'rgba(43,36,32,0.25)' },
+      { name: 'Deep rock', hard: 6, bg: '#4B4A55', hi: '#64636F', lo: '#33323B', dot: 'rgba(232,181,48,0.55)' },
+      { name: 'Bedrock', hard: 99, bg: '#2A2630', hi: '#3B3644', lo: '#1A1720', dot: 'rgba(127,209,196,0.18)' }
+    ];
+  }
+  finds() {
+    return {
+      '0,2': ['Bottle caps', 4, 'Common'], '0,8': ['Old tin toy', 18, 'Common'], '1,3': ['Rusty key', 6, 'Common'],
+      '1,7': ['Lost wedding ring', 120, 'Rare'], '2,4': ['Sealed time capsule', 300, 'Epic'], '2,9': ['Antique pottery', 90, 'Rare'],
+      '3,6': ['War-era helmet', 140, 'Rare'], '3,4': ['Pocket watch', 210, 'Epic'], '4,2': ['Treasure chest', 2500, 'Legendary'],
+      '4,6': ['Buried safe', 900, 'Epic'], '5,5': ['Gold vein', 0, 'Epic'], '6,8': ['Gold nuggets', 0, 'Rare']
+    };
+  }
+  renderVals() {
+    const s = this.state || {};
+    const dug = s.dug || { '0,5': 1, '1,5': 1, '2,5': 1, '3,5': 1, '1,6': 1, '2,6': 1, '1,4': 1 };
+    const hp = s.hp || { '4,5': 2 };
+    const cash = s.cash ?? 1240;
+    const gold = s.gold ?? 3;
+    const digger = s.digger || '3,5';
+    const L = this.layers();
+    const F = this.finds();
+    const layerOf = (r) => [0, 1, 1, 2, 2, 3, 3, 4, 4][r];
+    const colors = { Common: '#A79C88', Rare: '#2E9C93', Epic: '#E8B530', Legendary: '#8CFF3F' };
+    const bottoms = [3, 6.5, 10, 17.5, 25, 37.5, 50, 62, 75];
+    const isNear = (r, c) => r === 0 || [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => dug[(r + a) + ',' + (c + b)]);
+    const dig = (r, c) => {
+      const key = r + ',' + c;
+      if (dug[key]) return;
+      const layer = L[layerOf(r)];
+      if (!isNear(r, c)) { this.setState({ msg: { title: "Can't reach that yet", sub: 'Dig next to an open tile first.', color: '#B4432F' } }); return; }
+      if (layer.hard > 50) { this.setState({ msg: { title: 'Bedrock is too hard', sub: 'Buy a drilling rig in the Tool shed.', color: '#B4432F' } }); return; }
+      const left = (hp[key] ?? layer.hard) - 2;
+      if (left > 0) { this.setState({ hp: Object.assign({}, hp, { [key]: left }), msg: { title: 'Cracking ' + layer.name.toLowerCase() + '…', sub: 'One more tap.', color: '#A79C88' } }); return; }
+      const next = { dug: Object.assign({}, dug, { [key]: 1 }), digger: key };
+      const f = F[key];
+      if (f) {
+        if (f[1]) next.cash = cash + f[1]; else next.gold = gold + 2;
+        next.msg = { title: 'Found: ' + f[0], sub: (f[1] ? '+$' + f[1].toLocaleString('en-US') : '+2 gold') + ' · ' + f[2], color: colors[f[2]] };
+      } else next.msg = { title: 'Dug through ' + layer.name.toLowerCase(), sub: 'Nothing here. Keep going.', color: '#A79C88' };
+      this.setState(next);
+    };
+    let deepest = 0;
+    Object.keys(dug).forEach((k) => { deepest = Math.max(deepest, Number(k.split(',')[0])); });
+    const cells = [];
+    for (let r = 0; r < 9; r++) for (let c = 0; c < 11; c++) {
+      const key = r + ',' + c;
+      const layer = L[layerOf(r)];
+      const d = !!dug[key];
+      const near = isNear(r, c);
+      const f = F[key];
+      const cell = {
+        dig: () => dig(r, c),
+        label: layer.name + ', row ' + (r + 1) + ', column ' + (c + 1) + (d ? ', dug' : near ? ', can dig' : ''),
+        cursor: !d && near ? 'pointer' : 'default',
+        crack: !d && hp[key] != null,
+        glint: !d && near && !!f,
+        glintColor: f ? colors[f[2]] : '#F6EBCF',
+        digger: d && digger === key
+      };
+      let row = layerOf(r), col = (r * 3 + c * 5) % 2;
+      if (d) { row = 5; col = 0; }
+      else if (hp[key] != null && hp[key] <= layer.hard / 2) col = 2;
+      cell.sx = -col * 52; cell.sy = -row * 52;
+      cell.near = !d && near && layer.hard < 50;
+      cell.crack = !d && hp[key] != null && hp[key] > layer.hard / 2;
+      cells.push(cell);
+    }
+    return {
+      cells: cells,
+      cashText: '$' + cash.toLocaleString('en-US'),
+      gold: gold,
+      depth: Math.round(bottoms[deepest]),
+      msg: s.msg || { title: 'Tap a glinting tile next to the shaft', sub: 'Shallow layers hide junk worth selling. Deeper ones hide gold.', color: '#E8B530' }
+    };
+  }
+}
+</script>
+
+
+</body></html>

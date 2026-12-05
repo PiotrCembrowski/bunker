@@ -23,4 +23,20 @@ export default tseslint.config(
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
     },
   },
+  {
+    // Game rules stay pure: no rendering or UI code in src/game.
+    files: ['src/game/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            { group: ['three', 'three/*', 'postprocessing'], message: 'src/game is pure logic: no three.js.' },
+            { group: ['react', 'react-dom', 'react/*'], message: 'src/game is pure logic: no React.' },
+            { group: ['**/world/**', '**/engine/**', '**/ui/**'], message: 'src/game must not depend on world, engine or ui.' },
+          ],
+        },
+      ],
+    },
+  },
 );
