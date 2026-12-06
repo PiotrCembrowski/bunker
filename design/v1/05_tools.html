@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Last Shelter — tool upgrades</title>
+
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,700..900,0..100&family=Rubik:wght@400;500;600;700;800&display=swap">
+
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background-color: #1A6B65; background-image: radial-gradient(rgba(246,235,207,0.08) 1px, transparent 1.3px); background-size: 6px 6px; font-family: 'Rubik', system-ui, sans-serif; color: #2B2420; display: flex; flex-direction: column">
+  <dc-import name="Hud" cash="{{ cashText }}" gold="3" oil="0" minutes="3" rating="34" hint-size="390px,112px"></dc-import>
+
+  <div style="flex: 1; min-height: 0; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2px">
+      <div>
+        <h1 style="margin: 0; font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100; font-weight: 900; font-size: 30px; line-height: 1; color: #F6EBCF; text-shadow: 3px 3px 0 #2B2420">Tool shed</h1>
+        <p style="margin: 6px 0 0; font-size: 13px; font-weight: 600; color: #F6EBCF">Better tools dig deeper, faster.</p>
+      </div>
+      <span style="padding: 6px 10px; border-radius: 999px; background: #2B2420; color: #F6EBCF; font-size: 12px; font-weight: 700">{{ ownedText }}</span>
+    </div>
+
+    <sc-for list="{{ tools }}" as="tool" hint-placeholder-count="5">
+      <div style="height: 98px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 10px; border-radius: 18px; background: {{ tool.cardBg }}; border: 3px solid #2B2420; box-shadow: 0 4px 0 #2B2420; opacity: {{ tool.opacity }}">
+        <div style="width: 64px; height: 64px; flex: none; border-radius: 14px; background: #FFF8E6; border: 2px solid #2B2420; display: flex; align-items: center; justify-content: center">
+          <sc-if value="{{ tool.isShovel }}" hint-placeholder-val="{{ false }}"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#2B2420" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M33 8l7 7" stroke-width="5"></path><path d="M36 12L19 29" stroke="#8A4C2C" stroke-width="4"></path><path d="M36 12L19 29" fill="none" stroke-width="1"></path><path d="M21 25l-9 9a6.4 6.4 0 0 0 9 9l9-9z" fill="#B8BEC4"></path></g></svg></sc-if>
+          <sc-if value="{{ tool.isPick }}" hint-placeholder-val="{{ false }}"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round"><path d="M24 14v30" stroke="#2B2420" stroke-width="7"></path><path d="M24 14v30" stroke="#8A4C2C" stroke-width="3.5"></path><path d="M6 20c10-12 26-12 36 0" fill="none" stroke="#2B2420" stroke-width="8"></path><path d="M6 20c10-12 26-12 36 0" fill="none" stroke="#9AA0A6" stroke-width="4"></path></g></svg></sc-if>
+          <sc-if value="{{ tool.isJack }}" hint-placeholder-val="{{ false }}"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#2B2420" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M10 8h28" stroke-width="5"></path><path d="M24 8v4"></path><rect x="16" y="12" width="16" height="20" rx="4" fill="#E8B530"></rect><path d="M20 18h8M20 23h8" stroke-width="2"></path><rect x="20" y="32" width="8" height="5" fill="#8C877C"></rect><path d="M24 37v8" stroke-width="3.5"></path><path d="M14 44l-3 2M34 44l3 2" stroke-width="2"></path></g></svg></sc-if>
+          <sc-if value="{{ tool.isDigger }}" hint-placeholder-val="{{ false }}"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#2B2420" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="35" width="28" height="9" rx="4.5" fill="#2B2420"></rect><circle cx="9" cy="39.5" r="2" fill="#8C877C" stroke="none"></circle><circle cx="17" cy="39.5" r="2" fill="#8C877C" stroke="none"></circle><circle cx="25" cy="39.5" r="2" fill="#8C877C" stroke="none"></circle><rect x="6" y="20" width="20" height="15" rx="3" fill="#E8B530"></rect><rect x="14" y="23" width="8" height="6" rx="1.5" fill="#7FD1C4"></rect><path d="M26 26l9-13 7 10" fill="none" stroke-width="4"></path><path d="M40 22l6 4-3 7-7-2z" fill="#9AA0A6"></path></g></svg></sc-if>
+          <sc-if value="{{ tool.isRig }}" hint-placeholder-val="{{ false }}"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#2B2420" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M13 40L24 4l11 36" fill="none"></path><path d="M16.5 30h15M19.5 20h9M16.5 30l12-10M31.5 30l-12-10" stroke-width="2"></path><rect x="6" y="38" width="36" height="7" rx="2" fill="#B4432F"></rect><path d="M24 26v12" stroke="#2E9C93" stroke-width="3.5"></path><path d="M24 3v-1" stroke-width="3"></path></g><path d="M40 10c2.4 3 2.4 5.4 0 5.4s-2.4-2.4 0-5.4z" fill="#8CFF3F" stroke="#2B2420" stroke-width="1.5"></path></svg></sc-if>
+        </div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <div style="display: flex; align-items: center; gap: 6px">
+            <span style="font-size: 17px; font-weight: 800">{{ tool.name }}</span>
+            <sc-if value="{{ tool.equipped }}" hint-placeholder-val="{{ false }}"><span style="padding: 2px 7px; border-radius: 999px; background: #2B2420; color: #8CFF3F; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase">Equipped</span></sc-if>
+          </div>
+          <span style="font-size: 12px; font-weight: 500; color: #4E4136; line-height: 1.3">{{ tool.desc }}</span>
+          <div style="display: flex; align-items: center; gap: 4px" aria-label="{{ tool.powerLabel }}">
+            <span style="font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-right: 2px">Power</span>
+            <sc-for list="{{ tool.pips }}" as="pip" hint-placeholder-count="5">
+              <span style="width: 16px; height: 8px; border-radius: 3px; border: 1.5px solid #2B2420; background: {{ pip.bg }}"></span>
+            </sc-for>
+          </div>
+        </div>
+        <button type="button" sc-camel-on-click="{{ tool.buy }}" disabled="{{ tool.disabled }}" aria-label="{{ tool.aria }}" style="width: 86px; height: 52px; flex: none; border-radius: 12px; border: 2px solid #2B2420; background: {{ tool.btnBg }}; color: {{ tool.btnColor }}; font-family: 'Rubik', sans-serif; font-size: 14px; font-weight: 800; line-height: 1.1; cursor: pointer; white-space: pre-line">{{ tool.btn }}</button>
+      </div>
+    </sc-for>
+  </div>
+
+  <dc-import name="TabBar" active="tools" hint-size="390px,84px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844}}">
+class Component extends DCLogic {
+  catalog() {
+    return [
+      { id: 'shovel', name: 'Steel shovel', power: 1, price: 0, desc: 'Topsoil and clay. Honest work.' },
+      { id: 'pick', name: 'Pickaxe', power: 2, price: 900, desc: 'Cracks rock in two swings.' },
+      { id: 'jack', name: 'Jackhammer', power: 3, price: 4500, desc: 'Deep rock and gold veins.' },
+      { id: 'digger', name: 'Mini excavator', power: 4, price: 18000, desc: 'Clears three tiles per scoop.' },
+      { id: 'rig', name: 'Drilling rig', power: 5, price: 52000, gold: 40, desc: 'Breaks bedrock. Unlocks oil.' }
+    ];
+  }
+  renderVals() {
+    const s = this.state || {};
+    const owned = s.owned || { shovel: 1 };
+    const cash = s.cash ?? 1240;
+    const money = (n) => '$' + n.toLocaleString('en-US');
+    const cat = this.catalog();
+    let equippedIdx = 0;
+    cat.forEach((t, i) => { if (owned[t.id]) equippedIdx = i; });
+    const tools = cat.map((t, i) => {
+      const isOwned = !!owned[t.id];
+      const nextUp = i === equippedIdx + 1;
+      const afford = cash >= t.price;
+      let btn, btnBg = '#E8B530', btnColor = '#2B2420', disabled = false, aria;
+      if (isOwned) { btn = i === equippedIdx ? 'In hand' : 'Owned'; btnBg = 'transparent'; disabled = true; aria = t.name + ', owned'; }
+      else if (!nextUp) { btn = 'Locked'; btnBg = '#D9C597'; disabled = true; aria = t.name + ', locked until you own the tool before it'; }
+      else if (!afford) { btn = money(t.price) + (t.gold ? '\n+' + t.gold + ' gold' : ''); btnBg = '#D9C597'; disabled = true; aria = t.name + ', costs ' + money(t.price) + ', not enough cash'; }
+      else { btn = 'Buy\n' + money(t.price); aria = 'Buy ' + t.name + ' for ' + money(t.price); }
+      if (!isOwned && !nextUp) btn = 'Locked\n' + money(t.price);
+      return {
+        name: t.name,
+        desc: t.desc,
+        isShovel: t.id === 'shovel', isPick: t.id === 'pick', isJack: t.id === 'jack', isDigger: t.id === 'digger', isRig: t.id === 'rig',
+        equipped: i === equippedIdx,
+        cardBg: i === equippedIdx ? '#F3D27A' : '#F6EBCF',
+        opacity: !isOwned && !nextUp ? 0.82 : 1,
+        pips: [1, 2, 3, 4, 5].map((n) => ({ bg: n <= t.power ? '#B4432F' : '#FFF8E6' })),
+        powerLabel: 'Power ' + t.power + ' of 5',
+        btn: btn, btnBg: btnBg, btnColor: btnColor, disabled: disabled, aria: aria,
+        buy: () => {
+          if (isOwned || !nextUp || !afford) return;
+          this.setState({ owned: Object.assign({}, owned, { [t.id]: 1 }), cash: cash - t.price });
+        }
+      };
+    });
+    return {
+      tools: tools,
+      cashText: money(cash),
+      ownedText: (equippedIdx + 1) + ' of 5 owned'
+    };
+  }
+}
+</script>
+
+
+</body></html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Last Shelter — UI kit</title>
+
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,700..900,0..100&family=Rubik:wght@400;500;600;700;800&display=swap">
+
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1120px; box-sizing: border-box; padding: 44px 48px; background-color: #E7D8B4; background-image: radial-gradient(rgba(43,36,32,0.08) 1px, transparent 1.3px); background-size: 6px 6px; font-family: 'Rubik', system-ui, sans-serif; color: #2B2420; display: flex; flex-direction: column; gap: 24px">
+  <div style="display: flex; justify-content: space-between; align-items: flex-end">
+    <div>
+      <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #6B5A48">Last Shelter · components</p>
+      <h1 style="margin: 6px 0 0; font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100; font-weight: 900; font-size: 52px; line-height: 1; text-shadow: 3px 3px 0 #E8B530">UI kit</h1>
+    </div>
+    <p style="margin: 0; max-width: 460px; font-size: 14px; line-height: 1.45; color: #4E4136">Everything is outlined in ink with a solid drop shadow. Pressed states drop onto their shadow; disabled states lose it.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+    <section style="grid-column: span 2; border-radius: 20px; border: 3px solid #2B2420; background: #F6EBCF; padding: 20px 22px; display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase">Buttons</h2>
+      <div style="display: grid; grid-template-columns: 110px repeat(3, minmax(0, 1fr)); gap: 14px 16px; align-items: center">
+        <span></span>
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6B5A48">Default</span>
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6B5A48">Pressed</span>
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6B5A48">Disabled</span>
+
+        <span style="font-size: 13px; font-weight: 700">Primary</span>
+        <button type="button" style="height: 56px; border-radius: 16px; background: #E8B530; border: 3px solid #2B2420; box-shadow: 0 4px 0 #2B2420; color: #2B2420; font-family: 'Rubik', sans-serif; font-size: 16px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase">Sell for $120</button>
+        <button type="button" style="height: 56px; border-radius: 16px; background: #C8931A; border: 3px solid #2B2420; box-shadow: 0 0 0 #2B2420; transform: translateY(4px); color: #2B2420; font-family: 'Rubik', sans-serif; font-size: 16px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase">Sell for $120</button>
+        <button type="button" disabled="" style="height: 56px; border-radius: 16px; background: #D9C597; border: 3px solid rgba(43,36,32,0.45); color: rgba(43,36,32,0.6); font-family: 'Rubik', sans-serif; font-size: 16px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase">Sell for $120</button>
+
+        <span style="font-size: 13px; font-weight: 700">Call to action</span>
+        <button type="button" style="height: 56px; border-radius: 16px; background: #B4432F; border: 3px solid #2B2420; box-shadow: 0 4px 0 #2B2420; color: #F6EBCF; font-family: 'Rubik', sans-serif; font-size: 16px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase">Start digging</button>
+        <button type="button" style="height: 56px; border-radius: 16px; background: #8E3424; border: 3px solid #2B2420; transform: translateY(4px); color: #F6EBCF; font-family: 'Rubik', sans-serif; font-size: 16px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase">Start digging</button>
+        <button type="button" disabled="" style="height: 56px; border-radius: 16px; background: #D9C597; border: 3px solid rgba(43,36,32,0.45); color: rgba(43,36,32,0.6); font-family: 'Rubik', sans-serif; font-size: 16px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase">Start digging</button>
+
+        <span style="font-size: 13px; font-weight: 700">Secondary</span>
+        <button type="button" style="height: 50px; border-radius: 16px; background: #1A6B65; border: 3px solid #2B2420; box-shadow: 0 4px 0 #2B2420; color: #F6EBCF; font-family: 'Rubik', sans-serif; font-size: 15px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase">Pawn shop</button>
+        <button type="button" style="height: 50px; border-radius: 16px; background: transparent; border: 3px solid #2B2420; color: #2B2420; font-family: 'Rubik', sans-serif; font-size: 15px; font-weight: 700">Keep digging</button>
+        <div style="display: flex; gap: 10px; align-items: center">
+          <button type="button" aria-label="Close" style="width: 48px; height: 48px; border-radius: 999px; background: #FFF8E6; border: 3px solid #2B2420; box-shadow: 0 3px 0 #2B2420; display: flex; align-items: center; justify-content: center; color: #2B2420"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+          <button type="button" aria-label="Settings" style="width: 48px; height: 48px; border-radius: 999px; background: #E8B530; border: 3px solid #2B2420; box-shadow: 0 3px 0 #2B2420; display: flex; align-items: center; justify-content: center; color: #2B2420"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></button>
+          <span style="font-size: 12px; font-weight: 600; color: #6B5A48">Icon · 48</span>
+        </div>
+      </div>
+    </section>
+
+    <section style="border-radius: 20px; border: 3px solid #2B2420; background: #F6EBCF; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase">Currency</h2>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; text-align: center">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+          <svg width="76" height="76" viewBox="0 0 64 64" role="img" aria-label="Cash bundle"><g stroke="#2B2420" stroke-width="3" stroke-linejoin="round"><rect x="6" y="24" width="48" height="28" rx="4" fill="#5E8F4D"></rect><rect x="10" y="18" width="48" height="28" rx="4" fill="#7FB069"></rect><circle cx="34" cy="32" r="7" fill="#F6EBCF"></circle><path d="M34 28v8M31 30.5c0-1.5 6-1.5 6 .5s-6 1-6 3 6 2 6 .5" fill="none" stroke-width="1.8"></path><rect x="28" y="16" width="12" height="32" fill="#E8B530" stroke-width="2.5"></rect></g></svg>
+          <span style="font-size: 13px; font-weight: 800">Cash</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+          <svg width="76" height="76" viewBox="0 0 64 64" role="img" aria-label="Gold ingot"><g stroke="#2B2420" stroke-width="3" stroke-linejoin="round"><polygon points="6,48 16,24 48,24 58,48" fill="#E8B530"></polygon><polygon points="16,24 22,14 54,14 48,24" fill="#F3D27A"></polygon><polygon points="48,24 54,14 62,38 58,48" fill="#C8931A"></polygon><path d="M22 34h18" stroke="#FFF8E6" stroke-width="3" stroke-linecap="round"></path></g><path d="M8 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#F6EBCF" stroke="#2B2420" stroke-width="1.5"></path></svg>
+          <span style="font-size: 13px; font-weight: 800">Gold</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+          <svg width="76" height="76" viewBox="0 0 64 64" role="img" aria-label="Oil barrel"><g stroke="#2B2420" stroke-width="3" stroke-linejoin="round"><ellipse cx="32" cy="12" rx="18" ry="6" fill="#3B3644"></ellipse><path d="M14 12v40c0 3.3 8 6 18 6s18-2.7 18-6V12" fill="#2B2420"></path><path d="M14 26c0 3.3 8 6 18 6s18-2.7 18-6M14 40c0 3.3 8 6 18 6s18-2.7 18-6" fill="none" stroke="#2E9C93" stroke-width="3"></path></g><path d="M32 30c4 5 4 9 0 9s-4-4 0-9z" fill="#8CFF3F" stroke="#F6EBCF" stroke-width="1.5"></path></svg>
+          <span style="font-size: 13px; font-weight: 800">Oil</span>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <span style="display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px; border-radius: 10px; background: #FFF8E6; border: 2px solid #2B2420; font-weight: 700"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2" fill="#7FB069" stroke="#2B2420" stroke-width="2"></rect><circle cx="12" cy="12" r="3" fill="#F6EBCF" stroke="#2B2420" stroke-width="1.5"></circle></svg>$1,240</span>
+        <span style="display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px; border-radius: 10px; background: #FFF8E6; border: 2px solid #2B2420; font-weight: 700"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><polygon points="3,18 7,9 17,9 21,18" fill="#E8B530" stroke="#2B2420" stroke-width="2" stroke-linejoin="round"></polygon></svg>3</span>
+        <span style="display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px; border-radius: 10px; background: #2B2420; color: #8CFF3F; border: 2px solid #2B2420; font-weight: 700">+2 gold</span>
+        <span style="display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px; border-radius: 10px; background: #B4432F; color: #F6EBCF; border: 2px solid #2B2420; font-weight: 700">−$200</span>
+      </div>
+    </section>
+
+    <section style="border-radius: 20px; border: 3px solid #2B2420; background: #F6EBCF; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase">Panels</h2>
+      <div style="border-radius: 18px; background: #FFF8E6; border: 3px solid #2B2420; box-shadow: 0 5px 0 #2B2420; padding: 14px 16px; position: relative; margin-top: 10px">
+        <span style="position: absolute; top: -14px; left: 14px; padding: 4px 12px; border-radius: 999px; background: #E8B530; border: 3px solid #2B2420; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase">Paper panel</span>
+        <p style="margin: 6px 0 0; font-size: 14px; line-height: 1.4">Cards, dialogs and shop rows. Cream fill, ink outline, solid shadow.</p>
+      </div>
+      <div style="border-radius: 18px; background: #1B2422; border: 3px solid #F6EBCF; box-shadow: 0 5px 0 #0E1312; padding: 14px 16px; color: #F6EBCF">
+        <p style="margin: 0; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #8CFF3F">Broadcast panel</p>
+        <p style="margin: 6px 0 0; font-size: 14px; line-height: 1.4">Events, radio and the end screen. Night fill, cream outline.</p>
+      </div>
+      <div role="status" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #F6EBCF; border: 3px solid #2B2420">
+        <span style="width: 14px; height: 14px; border-radius: 999px; background: #2E9C93; border: 2px solid #2B2420"></span>
+        <div style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 800">Found: Lost wedding ring</span><span style="font-size: 12px; color: #6B5A48">+$120 · Rare</span></div>
+      </div>
+    </section>
+
+    <section style="border-radius: 20px; border: 3px solid #2B2420; background: #F6EBCF; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase">Progress</h2>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase">Survival rating · low / mid / high</span>
+        <div style="height: 16px; border-radius: 999px; background: #E3D3AE; border: 2px solid #2B2420; overflow: hidden"><div style="width: 24%; height: 100%; background: #B4432F; border-right: 2px solid #2B2420"></div></div>
+        <div style="height: 16px; border-radius: 999px; background: #E3D3AE; border: 2px solid #2B2420; overflow: hidden"><div style="width: 58%; height: 100%; background: #E8B530; border-right: 2px solid #2B2420"></div></div>
+        <div style="height: 16px; border-radius: 999px; background: #E3D3AE; border: 2px solid #2B2420; overflow: hidden"><div style="width: 86%; height: 100%; background: #2E9C93; border-right: 2px solid #2B2420"></div></div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase">Tile toughness · 2 of 5 taps</span>
+        <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px">
+          <span style="height: 14px; border-radius: 4px; background: #2B2420"></span><span style="height: 14px; border-radius: 4px; background: #2B2420"></span><span style="height: 14px; border-radius: 4px; border: 2px solid #2B2420"></span><span style="height: 14px; border-radius: 4px; border: 2px solid #2B2420"></span><span style="height: 14px; border-radius: 4px; border: 2px solid #2B2420"></span>
+        </div>
+      </div>
+      <div style="display: flex; gap: 14px; align-items: flex-end">
+        <div style="display: flex; flex-direction: column; gap: 6px; flex: 1">
+          <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase">Tool power</span>
+          <div style="display: flex; gap: 4px"><span style="width: 22px; height: 10px; border-radius: 3px; border: 2px solid #2B2420; background: #B4432F"></span><span style="width: 22px; height: 10px; border-radius: 3px; border: 2px solid #2B2420; background: #B4432F"></span><span style="width: 22px; height: 10px; border-radius: 3px; border: 2px solid #2B2420; background: #B4432F"></span><span style="width: 22px; height: 10px; border-radius: 3px; border: 2px solid #2B2420"></span><span style="width: 22px; height: 10px; border-radius: 3px; border: 2px solid #2B2420"></span></div>
+        </div>
+        <div style="width: 40px; height: 70px; border-radius: 10px; border: 3px solid #2B2420; background: #FFF8E6; position: relative; overflow: hidden" role="img" aria-label="Oil tank 40 percent full"><div style="position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: #2B2420; border-top: 3px solid #8CFF3F"></div></div>
+        <div style="width: 70px; height: 70px; border-radius: 14px; background: #E8B530; border: 3px solid #2B2420; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em">Depth</span><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100; font-weight: 900; font-size: 22px">18 m</span></div>
+      </div>
+    </section>
+
+    <section style="border-radius: 20px; border: 3px solid #2B2420; background: #F6EBCF; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase">Doomsday Clock</h2>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; text-align: center">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+          <svg width="96" height="96" viewBox="0 0 48 48" role="img" aria-label="Ten minutes to midnight"><circle cx="24" cy="24" r="21" fill="#FFF8E6" stroke="#2B2420" stroke-width="3"></circle><path d="M24 24 L24 6 A18 18 0 0 0 11.3 11.3 Z" fill="#B4432F"></path><path d="M24 5v4M43 24h-4M24 43v-4M5 24h4" stroke="#2B2420" stroke-width="2.5" stroke-linecap="round"></path><path d="M24 24L14.6 11" stroke="#2B2420" stroke-width="2.5" stroke-linecap="round"></path><path d="M24 24l-1-10" stroke="#2B2420" stroke-width="4" stroke-linecap="round"></path><circle cx="24" cy="24" r="3" fill="#2B2420"></circle></svg>
+          <span style="font-size: 13px; font-weight: 800">10:00 · calm</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+          <svg width="96" height="96" viewBox="0 0 48 48" role="img" aria-label="Three minutes to midnight"><circle cx="24" cy="24" r="21" fill="#FFF8E6" stroke="#2B2420" stroke-width="3"></circle><path d="M24 24 L24 6 A18 18 0 0 0 11.3 11.3 Z" fill="#B4432F"></path><path d="M24 5v4M43 24h-4M24 43v-4M5 24h4" stroke="#2B2420" stroke-width="2.5" stroke-linecap="round"></path><path d="M24 24L19.4 8.8" stroke="#2B2420" stroke-width="2.5" stroke-linecap="round"></path><path d="M24 24v-10" stroke="#2B2420" stroke-width="4" stroke-linecap="round"></path><circle cx="24" cy="24" r="3" fill="#2B2420"></circle></svg>
+          <span style="font-size: 13px; font-weight: 800">3:00 · tense</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+          <svg width="96" height="96" viewBox="0 0 48 48" role="img" aria-label="Midnight"><circle cx="24" cy="24" r="21" fill="#B4432F" stroke="#2B2420" stroke-width="3"></circle><path d="M24 5v4M43 24h-4M24 43v-4M5 24h4" stroke="#F6EBCF" stroke-width="2.5" stroke-linecap="round"></path><path d="M24 24V7" stroke="#F6EBCF" stroke-width="2.5" stroke-linecap="round"></path><path d="M24 24V13" stroke="#F6EBCF" stroke-width="4" stroke-linecap="round"></path><circle cx="24" cy="24" r="3" fill="#F6EBCF"></circle></svg>
+          <span style="font-size: 13px; font-weight: 800">0:00 · sirens</span>
+        </div>
+      </div>
+      <p style="margin: 0; font-size: 13px; line-height: 1.4; color: #4E4136">The red wedge is the last 15 minutes. At midnight the whole face turns red and the end screen plays.</p>
+    </section>
+
+    <section style="grid-column: span 2; border-radius: 20px; border: 3px solid #2B2420; background: #F6EBCF; padding: 20px 22px; display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase">Tooltips &amp; badges</h2>
+      <div style="display: flex; gap: 28px; align-items: flex-start">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 0">
+          <div role="tooltip" style="max-width: 240px; padding: 10px 14px; border-radius: 14px; background: #2B2420; color: #F6EBCF; font-size: 14px; line-height: 1.35"><strong style="display: block; color: #F3D27A">Pickaxe</strong>Cracks rock in two swings. Can't touch bedrock.</div>
+          <svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M0 0h22L11 12z" fill="#2B2420"></path></svg>
+          <div style="width: 52px; height: 52px; border-radius: 12px; background: #FFF8E6; border: 3px solid #2B2420; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><g stroke-linecap="round"><path d="M24 14v30" stroke="#2B2420" stroke-width="7"></path><path d="M24 14v30" stroke="#8A4C2C" stroke-width="3.5"></path><path d="M6 20c10-12 26-12 36 0" fill="none" stroke="#2B2420" stroke-width="8"></path><path d="M6 20c10-12 26-12 36 0" fill="none" stroke="#9AA0A6" stroke-width="4"></path></g></svg></div>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 0">
+          <div role="tooltip" style="max-width: 260px; padding: 10px 14px; border-radius: 14px; background: #FFF8E6; border: 3px solid #2B2420; box-shadow: 0 4px 0 #2B2420; font-size: 14px; line-height: 1.35"><strong style="display: block">Groundwater ahead</strong><span style="color: #4E4136">Digging here floods the tile. Buy a pump first.</span></div>
+        </div>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <span style="padding: 5px 10px; border-radius: 999px; border: 2px solid #2B2420; background: #A79C88; font-size: 12px; font-weight: 800">Common</span>
+            <span style="padding: 5px 10px; border-radius: 999px; border: 2px solid #2B2420; background: #3FB0A6; font-size: 12px; font-weight: 800">Rare</span>
+            <span style="padding: 5px 10px; border-radius: 999px; border: 2px solid #2B2420; background: #E8B530; font-size: 12px; font-weight: 800">Epic</span>
+            <span style="padding: 5px 10px; border-radius: 999px; border: 2px solid #2B2420; background: #2B2420; color: #8CFF3F; font-size: 12px; font-weight: 800">Legendary</span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+            <span style="padding: 3px 8px; border-radius: 999px; background: #2B2420; color: #8CFF3F; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase">Equipped</span>
+            <span style="padding: 3px 8px; border-radius: 999px; background: #B4432F; color: #F6EBCF; border: 2px solid #2B2420; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase">No fuel</span>
+            <span style="display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #B4432F; color: #F6EBCF; border: 2px solid #2B2420; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase"><span style="width: 8px; height: 8px; border-radius: 999px; background: #F6EBCF"></span>On air</span>
+            <span style="display: flex; gap: 3px; align-items: center; padding: 4px 8px; border-radius: 999px; border: 2px solid #2B2420; background: #FFF8E6"><span style="font-size: 11px; font-weight: 800; margin-right: 3px">Tier</span><span style="width: 8px; height: 8px; background: #2E9C93; border: 1.5px solid #2B2420"></span><span style="width: 8px; height: 8px; background: #2E9C93; border: 1.5px solid #2B2420"></span><span style="width: 8px; height: 8px; border: 1.5px solid #2B2420"></span></span>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center">
+            <span style="width: 68px; height: 68px; border-radius: 999px; background: #E8B530; border: 3px solid #2B2420; transform: rotate(-12deg); display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100; font-weight: 900; font-size: 13px; line-height: 1">Cosy<br>survivor</span>
+            <span style="font-size: 12px; font-weight: 600; color: #6B5A48">Verdict stamp, rotated −12°</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="border-radius: 20px; border: 3px solid #2B2420; background: #F6EBCF; padding: 20px 18px; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase">Tab bar · mobile</h2>
+      <div style="border-radius: 12px; overflow: hidden; width: 390px">
+        <dc-import name="TabBar" active="bunker" hint-size="390px,84px"></dc-import>
+      </div>
+      <p style="margin: 0; font-size: 13px; line-height: 1.4; color: #4E4136">Four 44 px+ targets within thumb reach. The active tab gets the mustard pill.</p>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1120}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+
+
+</body></html>

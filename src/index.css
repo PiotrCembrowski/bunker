@@ -1,0 +1,229 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: radial-gradient(circle at 50% 0%, #2a3734, #0e1413 70%) fixed;
+    color: theme('colors.ink');
+    font-family: theme('fontFamily.ui');
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 3px solid #ffd866;
+    outline-offset: 3px;
+    border-radius: 12px;
+  }
+
+  h1,
+  h2,
+  h3,
+  .display {
+    font-family: theme('fontFamily.display');
+    font-variation-settings: 'SOFT' 100;
+    font-weight: 900;
+  }
+}
+
+/* v2 bevelled game UI: exact recipes from the design's UI kit. */
+@layer components {
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 font-extrabold uppercase;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 18px;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    transition:
+      transform 80ms ease-out,
+      box-shadow 80ms ease-out;
+  }
+
+  .btn-primary {
+    border: 2px solid #7a5410;
+    background: linear-gradient(180deg, #ffd866 0%, #e8b530 55%, #cc9618 100%);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.65),
+      inset 0 -3px 0 rgba(0, 0, 0, 0.12),
+      0 5px 0 #8e6514,
+      0 10px 18px rgba(20, 14, 10, 0.35);
+    color: #2b2420;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+
+  .btn-cta {
+    border: 2px solid #5e2116;
+    background: linear-gradient(180deg, #e06b52 0%, #b4432f 55%, #96351f 100%);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.35),
+      inset 0 -3px 0 rgba(0, 0, 0, 0.15),
+      0 5px 0 #5e2116,
+      0 10px 18px rgba(20, 14, 10, 0.35);
+    color: #fff8e6;
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+  }
+
+  .btn-secondary {
+    border: 2px solid #0c3633;
+    background: linear-gradient(180deg, #2e9c93 0%, #1a6b65 60%, #145753 100%);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.3),
+      0 5px 0 #0c3633,
+      0 10px 18px rgba(20, 14, 10, 0.35);
+    color: #fff8e6;
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+  }
+
+  .btn-glass {
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.25),
+      0 4px 0 rgba(0, 0, 0, 0.45);
+    color: #fff8e6;
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.4),
+      0 1px 0 rgba(0, 0, 0, 0.4);
+  }
+
+  .btn:disabled {
+    border-color: #a99572;
+    background: #d9c9a6;
+    box-shadow: 0 3px 0 #a99572;
+    color: #8a7a62;
+    text-shadow: none;
+  }
+
+  .panel-cream {
+    border: 2px solid #8a6a43;
+    background: linear-gradient(180deg, #fff8e6 0%, #f2e3c0 100%);
+    box-shadow:
+      inset 0 2px 0 #ffffff,
+      inset 0 -3px 0 rgba(138, 106, 67, 0.18),
+      0 4px 0 #b8966a,
+      0 8px 14px rgba(20, 14, 10, 0.35);
+    color: #2b2420;
+  }
+
+  .panel-dark {
+    border: 2px solid #0b100f;
+    background: linear-gradient(180deg, #2a3734, #141b19);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 10px 24px rgba(0, 0, 0, 0.45);
+    color: #fff8e6;
+  }
+
+  .well {
+    background: linear-gradient(180deg, #ead9b3, #f6ebcf);
+    box-shadow:
+      inset 0 2px 5px rgba(90, 64, 40, 0.35),
+      0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .well-dark {
+    background: linear-gradient(180deg, #101614, #1e2826);
+    box-shadow:
+      inset 0 2px 5px rgba(0, 0, 0, 0.6),
+      0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .hud-bar {
+    background: linear-gradient(180deg, #36463f 0%, #1c2624 100%);
+    border-bottom: 3px solid #0b100f;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    color: #fff8e6;
+  }
+
+  .ruler-badge {
+    padding: 3px 7px;
+    border-radius: 9px;
+    background: linear-gradient(180deg, #3a4844, #1e2826);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.15),
+      0 2px 0 #0b100f;
+    font-size: 12px;
+    font-weight: 800;
+    color: #fff8e6;
+    white-space: nowrap;
+  }
+
+  /* Fraunces with a stacked extrusion: cream on red (the logo). */
+  .title-extrude {
+    font-family: theme('fontFamily.display');
+    font-variation-settings: 'SOFT' 100;
+    font-weight: 900;
+    color: #fff8e6;
+    text-shadow:
+      0 1px 0 #d9573f,
+      0 2px 0 #b4432f,
+      0 3px 0 #96351f,
+      0 4px 0 #7a2c1f,
+      0 8px 10px rgba(0, 0, 0, 0.4);
+  }
+
+  .sr-only-focusable:not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Reduced motion: the system setting or the in-game toggle (data attribute on <html>). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html[data-reduce-motion] *,
+html[data-reduce-motion] *::before,
+html[data-reduce-motion] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

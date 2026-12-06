@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Last Shelter — desktop dig site and bunker</title>
+
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,700..900,0..100&family=Rubik:wght@400;500;600;700;800&display=swap">
+
+<style>
+body{margin:0}
+a{color:#2B2420}a:hover{color:#1A6B65}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; position: relative; overflow: hidden; background: #2B2420; font-family: 'Rubik', system-ui, sans-serif; color: #2B2420; display: flex; flex-direction: column">
+  <header style="height: 80px; box-sizing: border-box; padding: 0 24px; background: #F6EBCF; border-bottom: 3px solid #1A1512; display: flex; align-items: center; gap: 24px">
+    <p style="margin: 0; font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100; font-weight: 900; font-size: 34px; line-height: 1; text-shadow: 3px 3px 0 #B4432F; white-space: nowrap">Last Shelter</p>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 18px; border-left: 2px dashed rgba(43,36,32,0.35); border-right: 2px dashed rgba(43,36,32,0.35)">
+      <svg width="54" height="54" viewBox="0 0 48 48" role="img" aria-label="Doomsday Clock, 3 minutes to midnight"><circle cx="24" cy="24" r="21" fill="#FFF8E6" stroke="#2B2420" stroke-width="3"></circle><path d="M24 24 L24 6 A18 18 0 0 0 11.3 11.3 Z" fill="#B4432F"></path><path d="M24 5v4M43 24h-4M24 43v-4M5 24h4" stroke="#2B2420" stroke-width="2.5" stroke-linecap="round"></path><path d="M24 24L19.4 8.8" stroke="#2B2420" stroke-width="2.5" stroke-linecap="round"></path><path d="M24 24v-10" stroke="#2B2420" stroke-width="4" stroke-linecap="round"></path><circle cx="24" cy="24" r="3" fill="#2B2420"></circle></svg>
+      <div style="display: flex; flex-direction: column; line-height: 1"><span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100; font-weight: 900; font-size: 26px; color: #B4432F">3:00</span><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px">to midnight · Day 12</span></div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; width: 300px">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap">Survival</span>
+      <div style="flex: 1; height: 18px; border-radius: 999px; background: #E3D3AE; border: 2px solid #2B2420; overflow: hidden"><div style="width: 34%; height: 100%; background: #B4432F; border-right: 2px solid #2B2420"></div></div>
+      <span style="font-size: 17px; font-weight: 800">34%</span>
+    </div>
+    <div style="margin-left: auto; display: flex; gap: 8px">
+      <div style="display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 12px; border-radius: 12px; background: #FFF8E6; border: 2px solid #2B2420"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="Cash"><rect x="2" y="6" width="20" height="12" rx="2" fill="#7FB069" stroke="#2B2420" stroke-width="2"></rect><circle cx="12" cy="12" r="3" fill="#F6EBCF" stroke="#2B2420" stroke-width="1.5"></circle></svg><span style="font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums">{{ cashText }}</span></div>
+      <div style="display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 12px; border-radius: 12px; background: #FFF8E6; border: 2px solid #2B2420"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="Gold"><polygon points="3,18 7,9 17,9 21,18" fill="#E8B530" stroke="#2B2420" stroke-width="2" stroke-linejoin="round"></polygon><path d="M9 12h6" stroke="#FFF8E6" stroke-width="2" stroke-linecap="round"></path></svg><span style="font-size: 17px; font-weight: 800">{{ gold }}</span></div>
+      <div style="display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 12px; border-radius: 12px; background: #FFF8E6; border: 2px solid #2B2420"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="Oil barrels"><rect x="5" y="3" width="14" height="18" rx="3" fill="#2B2420"></rect><path d="M5 9h14M5 15h14" stroke="#2E9C93" stroke-width="2"></path><path d="M12 10.5c1.6 2 1.6 3.6 0 3.6s-1.6-1.6 0-3.6z" fill="#8CFF3F"></path></svg><span style="font-size: 17px; font-weight: 800">0</span></div>
+    </div>
+    <nav aria-label="Shops" style="display: flex; gap: 8px">
+      <a href="PawnShop.dc.html" style="height: 48px; padding: 0 16px; border-radius: 14px; background: #1A6B65; color: #F6EBCF; border: 3px solid #2B2420; box-shadow: 0 3px 0 #2B2420; display: flex; align-items: center; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none">Pawn shop</a>
+      <a href="Tools.dc.html" style="height: 48px; padding: 0 16px; border-radius: 14px; background: #E8B530; color: #2B2420; border: 3px solid #2B2420; box-shadow: 0 3px 0 #2B2420; display: flex; align-items: center; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none">Tool shed</a>
+    </nav>
+  </header>
+
+  <div style="flex: 1; min-height: 0; padding: 20px 24px 24px; display: flex; gap: 24px">
+    <section aria-label="Dig site" style="width: 700px; flex: none; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; border: 3px solid #F6EBCF">
+      <svg width="694" height="190" viewBox="0 0 700 190" role="img" aria-label="Your backyard: house, fence with a nosy neighbour peeking over, the garden shed, a dig hole and an outline of a future oil derrick." style="display: block; background: #F3D27A">
+        <g fill="#EFC55A">
+          <polygon points="560,60 552,-40 568,-40"></polygon>
+          <polygon points="560,60 552,-40 568,-40" transform="rotate(35 560 60)"></polygon>
+          <polygon points="560,60 552,-40 568,-40" transform="rotate(70 560 60)"></polygon>
+          <polygon points="560,60 552,-40 568,-40" transform="rotate(-35 560 60)"></polygon>
+          <polygon points="560,60 552,-40 568,-40" transform="rotate(-70 560 60)"></polygon>
+        </g>
+        <g stroke="#2B2420" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+          <polygon points="0,190 700,190 700,124 66,124" fill="#7FB069"></polygon>
+          <path d="M60 180l6-6M200 170l6-6M500 178l6-6M640 150l6-6M120 140l5-5M420 140l5-5" stroke="#5E8F4D"></path>
+          <rect x="88" y="66" width="128" height="74" fill="#F6EBCF"></rect>
+          <polygon points="216,66 244,38 244,112 216,140" fill="#D9C597"></polygon>
+          <polygon points="152,22 180,-6 250,40 222,68" fill="#8E3424"></polygon>
+          <polygon points="82,68 152,20 222,68" fill="#B4432F"></polygon>
+          <rect x="104" y="84" width="34" height="26" rx="3" fill="#7FD1C4"></rect><path d="M121 84v26M104 97h34" stroke-width="2"></path>
+          <rect x="164" y="92" width="28" height="48" rx="3" fill="#1A6B65"></rect><circle cx="186" cy="118" r="2.4" fill="#E8B530"></circle>
+          <g fill="#F6EBCF">
+            <rect x="262" y="90" width="8" height="26" rx="2"></rect><rect x="278" y="90" width="8" height="26" rx="2"></rect><rect x="294" y="90" width="8" height="26" rx="2"></rect><rect x="310" y="90" width="8" height="26" rx="2"></rect><rect x="326" y="90" width="8" height="26" rx="2"></rect><rect x="342" y="90" width="8" height="26" rx="2"></rect><rect x="358" y="90" width="8" height="26" rx="2"></rect><rect x="374" y="90" width="8" height="26" rx="2"></rect><rect x="390" y="90" width="8" height="26" rx="2"></rect><rect x="406" y="90" width="8" height="26" rx="2"></rect><rect x="422" y="90" width="8" height="26" rx="2"></rect><rect x="438" y="90" width="8" height="26" rx="2"></rect>
+          </g>
+          <path d="M258 100h192"></path>
+          <circle cx="400" cy="80" r="11" fill="#E0B48A"></circle>
+          <path d="M389 76c2-10 20-10 22 0z" fill="#B4432F"></path>
+          <circle cx="396" cy="80" r="1.5" fill="#2B2420" stroke="none"></circle><circle cx="404" cy="80" r="1.5" fill="#2B2420" stroke="none"></circle>
+          <path d="M392 90h4M404 90h4" stroke-width="3"></path>
+          <rect x="532" y="80" width="64" height="52" fill="#2E9C93"></rect>
+          <polygon points="596,80 620,56 620,108 596,132" fill="#1F6E6A"></polygon>
+          <polygon points="526,82 550,54 626,54 602,82" fill="#2B2420"></polygon>
+          <rect x="552" y="98" width="20" height="34" fill="#E8B530"></rect>
+          <path d="M650 132L666 60l16 72M656 108h20M660 88h12" fill="none" stroke-dasharray="5 5" stroke="#6B5A48"></path>
+          <polygon points="324,190 376,190 390,176 338,176" fill="#1E1815"></polygon>
+          <path d="M334 190v-26M366 190v-26M334 172h32" stroke="#C9A26B" stroke-width="2.5"></path>
+          <path d="M392 182c6-18 40-20 48-2z" fill="#7A5233"></path>
+          <ellipse cx="296" cy="184" rx="16" ry="4" fill="rgba(43,36,32,0.25)" stroke="none"></ellipse>
+          <path d="M316 130l12 52" stroke-width="3.5"></path>
+          <polygon points="322,178 334,176 335,189 325,190" fill="#B8BEC4"></polygon>
+          <rect x="288" y="164" width="7" height="20" rx="2" fill="#2B2420"></rect><rect x="298" y="164" width="7" height="20" rx="2" fill="#2B2420"></rect>
+          <rect x="281" y="134" width="31" height="33" rx="11" fill="#1A6B65"></rect>
+          <path d="M296.5 136v29" stroke="#F6EBCF" stroke-width="2"></path>
+          <circle cx="296.5" cy="121" r="11.5" fill="#F2C9A0"></circle>
+          <path d="M284 118a12.5 12.5 0 0 1 25 0z" fill="#E8B530"></path><path d="M281 118h31" stroke-width="3"></path>
+          <circle cx="292.5" cy="122" r="1.4" fill="#2B2420" stroke="none"></circle><circle cx="300.5" cy="122" r="1.4" fill="#2B2420" stroke="none"></circle>
+          <path d="M290 127c2 1.8 4 1.8 6.5 0 2.5 1.8 4.5 1.8 6.5 0" fill="none" stroke-width="2"></path>
+        </g>
+      </svg>
+      <div style="display: flex; background: #2B2420; height: 468px">
+        <div aria-hidden="true" style="width: 64px; position: relative; color: #F6EBCF">
+          <span style="position: absolute; top: 3px; right: 10px; font-size: 13px; font-weight: 700">0 m</span>
+          <span style="position: absolute; top: 44px; right: 10px; font-size: 13px; font-weight: 700">3 m</span>
+          <span style="position: absolute; top: 148px; right: 10px; font-size: 13px; font-weight: 700">10 m</span>
+          <span style="position: absolute; top: 252px; right: 10px; font-size: 13px; font-weight: 700">25 m</span>
+          <span style="position: absolute; top: 356px; right: 10px; font-size: 13px; font-weight: 700">50 m</span>
+          <div style="position: absolute; top: 0; bottom: 0; right: 0; width: 4px; background-image: linear-gradient(#F6EBCF 50%, transparent 50%); background-size: 4px 26px"></div>
+        </div>
+        <div style="width: 572px; display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); grid-auto-rows: 52px">
+          <sc-for list="{{ cells }}" as="cell" hint-placeholder-count="99">
+            <button type="button" aria-label="{{ cell.label }}" sc-camel-on-click="{{ cell.dig }}" style="width: 52px; height: 52px; box-sizing: border-box; margin: 0; padding: 0; border-width: 3px; border-style: solid; border-radius: 4px; position: relative; display: flex; align-items: center; justify-content: center; cursor: {{ cell.cursor }}; background-color: {{ cell.bg }}; background-image: {{ cell.texture }}; background-size: 10px 10px; border-color: {{ cell.border }}; box-shadow: {{ cell.shadow }}">
+              <sc-if value="{{ cell.crack }}" hint-placeholder-val="{{ false }}">
+                <svg width="46" height="46" viewBox="0 0 38 38" aria-hidden="true" style="position: absolute; inset: 0"><path d="M19 3l-3 9 5 5-5 7 3 11M18 17l-9 3M21 17l10-5" fill="none" stroke="rgba(18,12,8,0.75)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </sc-if>
+              <sc-if value="{{ cell.glint }}" hint-placeholder-val="{{ false }}">
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="{{ cell.glintColor }}" stroke="#2B2420" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+              </sc-if>
+              <sc-if value="{{ cell.digger }}" hint-placeholder-val="{{ false }}">
+                <svg width="34" height="34" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="18" r="8" fill="#F2C9A0" stroke="#2B2420" stroke-width="2"></circle><path d="M6 15a9 9 0 0 1 18 0z" fill="#E8B530" stroke="#2B2420" stroke-width="2" stroke-linejoin="round"></path><path d="M4 15h22" stroke="#2B2420" stroke-width="2.5" stroke-linecap="round"></path><circle cx="15" cy="10" r="2" fill="#F6EBCF" stroke="#2B2420" stroke-width="1.5"></circle></svg>
+              </sc-if>
+            </button>
+          </sc-for>
+        </div>
+        <div aria-hidden="true" style="flex: 1; display: flex; flex-direction: column; border-left: 3px solid #2B2420">
+          <div style="height: 52px; background: #5C3D26"></div>
+          <div style="height: 104px; background: #8A4C2C"></div>
+          <div style="height: 104px; background: #6B675E"></div>
+          <div style="height: 104px; background: #33323B"></div>
+          <div style="height: 104px; background: #1A1720"></div>
+        </div>
+      </div>
+      <div style="flex: 1; display: flex; gap: 12px; padding: 12px; background: #2B2420">
+        <div role="status" style="flex: 1; min-width: 0; border-radius: 14px; background: #F6EBCF; border: 3px solid #1A1512; padding: 8px 14px; display: flex; flex-direction: column; justify-content: center; gap: 3px">
+          <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6B5A48">Steel shovel · Tier 1 of 5</span>
+          <span style="display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800"><span style="width: 12px; height: 12px; border-radius: 999px; border: 2px solid #2B2420; background: {{ msg.color }}"></span>{{ msg.title }}</span>
+          <span style="font-size: 13px; color: #6B5A48">{{ msg.sub }}</span>
+        </div>
+        <div style="width: 120px; border-radius: 14px; background: #E8B530; border: 3px solid #1A1512; display: flex; flex-direction: column; align-items: center; justify-content: center">
+          <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase">Depth</span>
+          <span style="font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100; font-weight: 900; font-size: 32px; line-height: 1">{{ depth }} m</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Bunker" style="flex: 1; min-width: 0; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; border: 3px solid #F6EBCF; background-color: #B5653A; background-image: radial-gradient(rgba(242,201,160,0.30) 1.2px, transparent 1.6px), linear-gradient(#B5653A 0 50%, #8C877C 50% 100%); background-size: 10px 10px, 100% 100%">
+      <div style="height: 64px; box-sizing: border-box; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; background: #F6EBCF; border-bottom: 3px solid #2B2420">
+        <h1 style="margin: 0; font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100; font-weight: 900; font-size: 28px">Your bunker</h1>
+        <div style="display: flex; gap: 8px; align-items: center">
+          <span style="font-size: 13px; font-weight: 700; color: #6B5A48">5 of 12 rooms</span>
+          <a href="Bunker.dc.html" style="height: 44px; padding: 0 14px; border-radius: 12px; border: 3px solid #2B2420; background: #E8B530; display: flex; align-items: center; font-size: 13px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none">Build mode</a>
+        </div>
+      </div>
+      <div style="flex: 1; padding: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 12px">
+        <sc-for list="{{ rooms }}" as="room" hint-placeholder-count="12">
+          <a href="{{ room.href }}" aria-label="{{ room.aria }}" style="display: flex; flex-direction: column; box-sizing: border-box; height: 100%; border-radius: 14px; border: {{ room.border }}; overflow: hidden; text-decoration: none; color: {{ room.ink }}; background: {{ room.bg }}; box-shadow: {{ room.shadow }}">
+            <sc-if value="{{ room.built }}" hint-placeholder-val="{{ true }}">
+              <svg viewBox="0 0 200 88" width="100%" height="88" sc-camel-preserve-aspect-ratio="none" aria-hidden="true" style="display: block; flex: 1">
+                <rect width="200" height="88" fill="{{ room.wall }}"></rect>
+                <polygon points="0,0 22,12 22,74 0,88" fill="{{ room.side }}"></polygon><polygon points="200,0 178,12 178,74 200,88" fill="{{ room.side }}"></polygon>
+                <polygon points="0,0 200,0 178,12 22,12" fill="{{ room.ceil }}"></polygon><polygon points="0,88 200,88 178,74 22,74" fill="{{ room.floor }}"></polygon>
+                <g stroke="#2B2420" stroke-width="2.5" stroke-linejoin="round">
+                  <rect x="62" y="28" width="76" height="40" rx="8" fill="{{ room.prop }}"></rect>
+                  <rect x="76" y="38" width="20" height="14" rx="3" fill="#F6EBCF"></rect>
+                  <rect x="104" y="38" width="20" height="22" rx="3" fill="{{ room.accent }}"></rect>
+                </g>
+              </svg>
+            </sc-if>
+            <sc-if value="{{ room.empty }}" hint-placeholder-val="{{ false }}">
+              <div style="flex: 1; display: flex; align-items: center; justify-content: center">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+              </div>
+            </sc-if>
+            <div style="height: 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; border-top: {{ room.labelBorder }}; background: {{ room.labelBg }}">
+              <span style="font-size: 14px; font-weight: 800">{{ room.name }}</span>
+              <span style="font-size: 12px; font-weight: 700">{{ room.meta }}</span>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+      <div style="margin: 0 16px 16px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: #F6EBCF; border: 3px solid #2B2420">
+        <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E8B530" stroke="#2B2420" stroke-width="2"></circle><path d="M12 7v6M12 16.5v.5" stroke="#2B2420" stroke-width="2.6" stroke-linecap="round"></path></svg>
+        <span style="font-size: 15px; font-weight: 700">Generator has no fuel. Reach bedrock and build a derrick to power it with your own oil.</span>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  layers() {
+    return [
+      { name: 'Topsoil', hard: 1, bg: '#7A5233', hi: '#9A6C43', lo: '#5C3D26', dot: 'rgba(201,162,107,0.45)' },
+      { name: 'Clay', hard: 2, bg: '#B5653A', hi: '#D0825A', lo: '#8A4C2C', dot: 'rgba(242,201,160,0.35)' },
+      { name: 'Rock', hard: 4, bg: '#8C877C', hi: '#ABA698', lo: '#6B675E', dot: 'rgba(43,36,32,0.25)' },
+      { name: 'Deep rock', hard: 6, bg: '#4B4A55', hi: '#64636F', lo: '#33323B', dot: 'rgba(232,181,48,0.55)' },
+      { name: 'Bedrock', hard: 99, bg: '#2A2630', hi: '#3B3644', lo: '#1A1720', dot: 'rgba(127,209,196,0.18)' }
+    ];
+  }
+  finds() {
+    return {
+      '0,2': ['Bottle caps', 4, 'Common'], '0,8': ['Old tin toy', 18, 'Common'], '1,3': ['Rusty key', 6, 'Common'],
+      '1,7': ['Lost wedding ring', 120, 'Rare'], '2,4': ['Sealed time capsule', 300, 'Epic'], '2,9': ['Antique pottery', 90, 'Rare'],
+      '3,6': ['War-era helmet', 140, 'Rare'], '3,4': ['Pocket watch', 210, 'Epic'], '4,2': ['Treasure chest', 2500, 'Legendary'],
+      '4,6': ['Buried safe', 900, 'Epic'], '5,5': ['Gold vein', 0, 'Epic'], '6,8': ['Gold nuggets', 0, 'Rare']
+    };
+  }
+  renderVals() {
+    const s = this.state || {};
+    const dug = s.dug || { '0,5': 1, '1,5': 1, '2,5': 1, '3,5': 1, '1,6': 1, '2,6': 1, '1,4': 1 };
+    const hp = s.hp || { '4,5': 2 };
+    const cash = s.cash ?? 1240;
+    const gold = s.gold ?? 3;
+    const digger = s.digger || '3,5';
+    const L = this.layers();
+    const F = this.finds();
+    const layerOf = (r) => [0, 1, 1, 2, 2, 3, 3, 4, 4][r];
+    const colors = { Common: '#A79C88', Rare: '#2E9C93', Epic: '#E8B530', Legendary: '#8CFF3F' };
+    const bottoms = [3, 6.5, 10, 17.5, 25, 37.5, 50, 62, 75];
+    const isNear = (r, c) => r === 0 || [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => dug[(r + a) + ',' + (c + b)]);
+    const dig = (r, c) => {
+      const key = r + ',' + c;
+      if (dug[key]) return;
+      const layer = L[layerOf(r)];
+      if (!isNear(r, c)) { this.setState({ msg: { title: "Can't reach that yet", sub: 'Dig next to an open tile first.', color: '#B4432F' } }); return; }
+      if (layer.hard > 50) { this.setState({ msg: { title: 'Bedrock is too hard', sub: 'Buy a drilling rig in the Tool shed.', color: '#B4432F' } }); return; }
+      const left = (hp[key] ?? layer.hard) - 2;
+      if (left > 0) { this.setState({ hp: Object.assign({}, hp, { [key]: left }), msg: { title: 'Cracking ' + layer.name.toLowerCase() + '…', sub: 'One more tap.', color: '#A79C88' } }); return; }
+      const next = { dug: Object.assign({}, dug, { [key]: 1 }), digger: key };
+      const f = F[key];
+      if (f) {
+        if (f[1]) next.cash = cash + f[1]; else next.gold = gold + 2;
+        next.msg = { title: 'Found: ' + f[0], sub: (f[1] ? '+$' + f[1].toLocaleString('en-US') : '+2 gold') + ' · ' + f[2], color: colors[f[2]] };
+      } else next.msg = { title: 'Dug through ' + layer.name.toLowerCase(), sub: 'Nothing here. Keep going.', color: '#A79C88' };
+      this.setState(next);
+    };
+    let deepest = 0;
+    Object.keys(dug).forEach((k) => { deepest = Math.max(deepest, Number(k.split(',')[0])); });
+    const cells = [];
+    for (let r = 0; r < 9; r++) for (let c = 0; c < 11; c++) {
+      const key = r + ',' + c;
+      const layer = L[layerOf(r)];
+      const d = !!dug[key];
+      const near = isNear(r, c);
+      const f = F[key];
+      const cell = {
+        dig: () => dig(r, c),
+        label: layer.name + ', row ' + (r + 1) + ', column ' + (c + 1) + (d ? ', dug' : near ? ', can dig' : ''),
+        cursor: !d && near ? 'pointer' : 'default',
+        crack: !d && hp[key] != null,
+        glint: !d && near && !!f,
+        glintColor: f ? colors[f[2]] : '#F6EBCF',
+        digger: d && digger === key
+      };
+      if (d) { cell.bg = '#1E1815'; cell.texture = 'none'; cell.border = '#120E0C #2B2420 #2B2420 #120E0C'; cell.shadow = 'inset 0 8px 10px rgba(0,0,0,0.55)'; }
+      else {
+        cell.bg = layer.bg; cell.texture = 'radial-gradient(' + layer.dot + ' 1.2px, transparent 1.6px)'; cell.border = layer.hi + ' ' + layer.lo + ' ' + layer.lo + ' ' + layer.hi;
+        cell.shadow = near && layer.hard < 50 ? 'inset 0 0 0 2px rgba(246,235,207,0.6)' : 'none';
+      }
+      cells.push(cell);
+    }
+    const t1 = { wall: '#D9B886', side: '#B08A57', ceil: '#9A7748', floor: '#8A6A43' };
+    const t2 = { wall: '#DCD3C0', side: '#BDB3A0', ceil: '#A79C88', floor: '#8C877C' };
+    const t3 = { wall: '#C9F1EA', side: '#8FD3C8', ceil: '#5FB3B8', floor: '#2E9C93' };
+    const built = (name, tier, t, prop, accent) => Object.assign({ built: true, empty: false, name: name, meta: ['I', 'II', 'III'][tier - 1] + ' · ' + ['Makeshift', 'Solid', 'High-tech'][tier - 1], href: 'Room.dc.html', aria: name + ', tier ' + tier, border: '3px solid #2B2420', ink: '#2B2420', bg: '#F6EBCF', shadow: '0 4px 0 #1A1512', labelBg: '#F6EBCF', labelBorder: '2px solid #2B2420', prop: prop, accent: accent }, t);
+    const empty = (name, meta, gold) => ({ built: false, empty: true, name: name, meta: meta, href: 'Bunker.dc.html', aria: name + ', ' + meta, border: '3px dashed ' + (gold ? '#E8B530' : '#F6EBCF'), ink: '#F6EBCF', bg: 'rgba(43,36,32,0.42)', shadow: 'none', labelBg: 'transparent', labelBorder: 'none' });
+    const rooms = [
+      built('Airlock', 2, t2, '#2E9C93', '#E8B530'),
+      built('Bunks', 1, t1, '#B4432F', '#2E9C93'),
+      built('Food & garden', 3, t3, '#5FB35A', '#E8B530'),
+      built('Water', 1, t1, '#7FD1C4', '#2E9C93'),
+      built('Generator', 1, t1, '#E8B530', '#2B2420'),
+      empty('Air filtration', '$1,800'),
+      empty('Medical bay', '$2,400'),
+      empty('Workshop', '$1,500'),
+      empty('Comms room', 'Reach 25 m'),
+      empty('Arcade', '10 gold', true),
+      empty('Mini cinema', '25 gold', true),
+      empty('Gold toilet', '50 gold', true)
+    ];
+    return {
+      cells: cells,
+      rooms: rooms,
+      cashText: '$' + cash.toLocaleString('en-US'),
+      gold: gold,
+      depth: Math.round(bottoms[deepest]),
+      msg: s.msg || { title: 'Tap a glinting tile next to the shaft', sub: 'Shallow layers hide junk worth selling. Deeper ones hide gold.', color: '#E8B530' }
+    };
+  }
+}
+</script>
+
+
+</body></html>

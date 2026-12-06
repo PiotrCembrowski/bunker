@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Last Shelter — room upgrade panel</title>
+
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,700..900,0..100&family=Rubik:wght@400;500;600;700;800&display=swap">
+
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #2B2420; font-family: 'Rubik', system-ui, sans-serif; color: #2B2420">
+  <dc-import name="Bunker" hint-size="390px,844px"></dc-import>
+  <div style="position: absolute; inset: 0; background: rgba(20,16,14,0.6)"></div>
+  <div role="dialog" aria-label="Bunk room upgrades" style="position: absolute; left: 0; right: 0; bottom: 0; height: 676px; box-sizing: border-box; padding: 10px 18px 20px; border-radius: 28px 28px 0 0; background: #F6EBCF; border-top: 3px solid #2B2420; display: flex; flex-direction: column; gap: 12px">
+    <div style="align-self: center; width: 48px; height: 5px; border-radius: 999px; background: #2B2420; opacity: 0.35"></div>
+    <div style="display: flex; justify-content: space-between; align-items: flex-start">
+      <div>
+        <h1 style="margin: 0; font-family: 'Fraunces', serif; font-variation-settings: 'SOFT' 100; font-weight: 900; font-size: 30px; line-height: 1">Bunk room</h1>
+        <p style="margin: 6px 0 0; font-size: 13px; font-weight: 600; color: #6B5A48">{{ subline }}</p>
+      </div>
+      <a href="Bunker.dc.html" aria-label="Close" style="width: 44px; height: 44px; margin: -6px -8px 0 0; border-radius: 999px; display: flex; align-items: center; justify-content: center; color: #2B2420">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </a>
+    </div>
+
+    <div style="height: 170px; border-radius: 16px; border: 3px solid #2B2420; overflow: hidden; position: relative">
+      <sc-if value="{{ show1 }}" hint-placeholder-val="{{ false }}">
+        <svg width="100%" height="164" viewBox="0 0 348 164" sc-camel-preserve-aspect-ratio="none" role="img" aria-label="Makeshift bunk room: crate beds, a bare bulb and cardboard on the walls" style="display: block">
+          <rect width="348" height="164" fill="#D9B886"></rect><polygon points="0,0 44,24 44,134 0,164" fill="#B08A57"></polygon><polygon points="348,0 304,24 304,134 348,164" fill="#B08A57"></polygon><polygon points="0,0 348,0 304,24 44,24" fill="#9A7748"></polygon><polygon points="0,164 348,164 304,134 44,134" fill="#8A6A43"></polygon>
+          <path d="M44 60h260M44 98h260" stroke="#C49F6A" stroke-width="2"></path>
+          <g stroke="#2B2420" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M174 24v22"></path><circle cx="174" cy="52" r="7" fill="#F3D27A"></circle>
+            <rect x="70" y="108" width="90" height="26" fill="#C49F6A"></rect><path d="M70 121h90M100 108v26M130 108v26" stroke-width="1.8"></path>
+            <rect x="74" y="96" width="82" height="12" rx="4" fill="#A79C88"></rect><rect x="78" y="90" width="22" height="8" rx="3" fill="#F6EBCF"></rect>
+            <rect x="190" y="108" width="90" height="26" fill="#C49F6A"></rect><path d="M190 121h90M220 108v26M250 108v26" stroke-width="1.8"></path>
+            <rect x="194" y="96" width="82" height="12" rx="4" fill="#B4432F"></rect><rect x="250" y="90" width="22" height="8" rx="3" fill="#F6EBCF"></rect>
+            <rect x="214" y="36" width="54" height="40" fill="#C49F6A" transform="rotate(-4 241 56)"></rect>
+            <path d="M226 50h30M226 60h20" stroke-width="2" transform="rotate(-4 241 56)"></path>
+          </g>
+        </svg>
+      </sc-if>
+      <sc-if value="{{ show2 }}" hint-placeholder-val="{{ true }}">
+        <svg width="100%" height="164" viewBox="0 0 348 164" sc-camel-preserve-aspect-ratio="none" role="img" aria-label="Solid bunk room: steel bunk beds, concrete walls, a wall lamp and lockers" style="display: block">
+          <rect width="348" height="164" fill="#DCD3C0"></rect><polygon points="0,0 44,24 44,134 0,164" fill="#BDB3A0"></polygon><polygon points="348,0 304,24 304,134 348,164" fill="#BDB3A0"></polygon><polygon points="0,0 348,0 304,24 44,24" fill="#A79C88"></polygon><polygon points="0,164 348,164 304,134 44,134" fill="#8C877C"></polygon>
+          <g stroke="#2B2420" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M64 40v94M164 40v94"></path>
+            <rect x="64" y="60" width="100" height="12" fill="#2E9C93"></rect><rect x="68" y="53" width="26" height="8" rx="3" fill="#F6EBCF"></rect>
+            <rect x="64" y="108" width="100" height="12" fill="#B4432F"></rect><rect x="68" y="101" width="26" height="8" rx="3" fill="#F6EBCF"></rect>
+            <path d="M154 72v36M146 80h16M146 92h16M146 104h16" stroke-width="2"></path>
+            <path d="M184 40v94M284 40v94"></path>
+            <rect x="184" y="60" width="100" height="12" fill="#E8B530"></rect><rect x="254" y="53" width="26" height="8" rx="3" fill="#F6EBCF"></rect>
+            <rect x="184" y="108" width="100" height="12" fill="#2E9C93"></rect><rect x="254" y="101" width="26" height="8" rx="3" fill="#F6EBCF"></rect>
+            <path d="M174 30v8"></path><path d="M164 38h20l-4 8h-12z" fill="#E8B530"></path>
+          </g>
+        </svg>
+      </sc-if>
+      <sc-if value="{{ show3 }}" hint-placeholder-val="{{ false }}">
+        <svg width="100%" height="164" viewBox="0 0 348 164" sc-camel-preserve-aspect-ratio="none" role="img" aria-label="High-tech bunk room: glowing sleep pods with green strip lights" style="display: block">
+          <rect width="348" height="164" fill="#1B2422"></rect><polygon points="0,0 44,24 44,134 0,164" fill="#24312E"></polygon><polygon points="348,0 304,24 304,134 348,164" fill="#24312E"></polygon><polygon points="0,0 348,0 304,24 44,24" fill="#2E3B38"></polygon><polygon points="0,164 348,164 304,134 44,134" fill="#1F6E6A"></polygon>
+          <rect x="54" y="30" width="240" height="4" rx="2" fill="#8CFF3F"></rect>
+          <g stroke="#F6EBCF" stroke-width="2.5" stroke-linejoin="round">
+            <rect x="62" y="48" width="104" height="36" rx="18" fill="#2E9C93"></rect><rect x="74" y="56" width="70" height="20" rx="10" fill="#C9F1EA"></rect>
+            <rect x="62" y="94" width="104" height="36" rx="18" fill="#2E9C93"></rect><rect x="74" y="102" width="70" height="20" rx="10" fill="#C9F1EA"></rect>
+            <rect x="182" y="48" width="104" height="36" rx="18" fill="#2E9C93"></rect><rect x="194" y="56" width="70" height="20" rx="10" fill="#C9F1EA"></rect>
+            <rect x="182" y="94" width="104" height="36" rx="18" fill="#2E9C93"></rect><rect x="194" y="102" width="70" height="20" rx="10" fill="#C9F1EA"></rect>
+          </g>
+          <circle cx="152" cy="66" r="4" fill="#8CFF3F"></circle><circle cx="152" cy="112" r="4" fill="#8CFF3F"></circle><circle cx="272" cy="66" r="4" fill="#8CFF3F"></circle><circle cx="272" cy="112" r="4" fill="#E8B530"></circle>
+        </svg>
+      </sc-if>
+      <span style="position: absolute; left: 10px; top: 10px; padding: 4px 10px; border-radius: 999px; background: #2B2420; color: #F6EBCF; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase">{{ previewLabel }}</span>
+    </div>
+
+    <div role="radiogroup" aria-label="Upgrade tier" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{ tiers }}" as="tier" hint-placeholder-count="3">
+        <button type="button" role="radio" aria-checked="{{ tier.checked }}" sc-camel-on-click="{{ tier.pick }}" style="height: 84px; box-sizing: border-box; padding: 8px; border-radius: 14px; border: 3px solid #2B2420; background: {{ tier.bg }}; box-shadow: {{ tier.shadow }}; color: #2B2420; font-family: 'Rubik', sans-serif; text-align: left; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer">
+          <span style="font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: {{ tier.kickerColor }}">{{ tier.kicker }}</span>
+          <span style="font-size: 15px; font-weight: 800">{{ tier.name }}</span>
+          <span style="font-size: 12px; font-weight: 700">{{ tier.status }}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <div style="padding: 10px; border-radius: 12px; background: #FFF8E6; border: 2px solid #2B2420">
+        <p style="margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6B5A48">Beds</p>
+        <p style="margin: 4px 0 0; font-size: 20px; font-weight: 800">{{ stat.beds }}</p>
+      </div>
+      <div style="padding: 10px; border-radius: 12px; background: #FFF8E6; border: 2px solid #2B2420">
+        <p style="margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6B5A48">Survival</p>
+        <p style="margin: 4px 0 0; font-size: 20px; font-weight: 800">{{ stat.survival }}</p>
+      </div>
+      <div style="padding: 10px; border-radius: 12px; background: #FFF8E6; border: 2px solid #2B2420">
+        <p style="margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6B5A48">Comfort</p>
+        <p style="margin: 4px 0 0; font-size: 20px; font-weight: 800">{{ stat.comfort }}</p>
+      </div>
+    </div>
+    <p style="margin: 0; font-size: 14px; line-height: 1.4; color: #4E4136">{{ stat.blurb }}</p>
+
+    <button type="button" sc-camel-on-click="{{ upgrade }}" disabled="{{ cta.disabled }}" style="margin-top: auto; height: 58px; border-radius: 16px; border: 3px solid #2B2420; background: {{ cta.bg }}; box-shadow: 0 4px 0 #2B2420; color: {{ cta.color }}; font-family: 'Rubik', sans-serif; font-size: 17px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer">{{ cta.text }}</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844}}">
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const owned = s.owned ?? 1;
+    const view = s.view ?? Math.min(3, owned + 1);
+    const data = [
+      { name: 'Makeshift', beds: 2, survival: '+4%', comfort: 'Meh', cost: 0, blurb: 'Two crates, two blankets, one very bare bulb. It counts.' },
+      { name: 'Solid', beds: 4, survival: '+8%', comfort: 'Decent', cost: 1200, blurb: 'Steel bunks and proper lockers. Room for a guest, or the neighbour.' },
+      { name: 'High-tech', beds: 4, survival: '+14%', comfort: 'Luxe', cost: 6800, gold: 4, blurb: 'Sealed sleep pods with their own air supply and night lights.' }
+    ];
+    const tiers = data.map((d, i) => {
+      const n = i + 1;
+      const isOwned = n <= owned;
+      const isView = n === view;
+      return {
+        kicker: 'Tier ' + n,
+        kickerColor: isView ? '#2B2420' : '#6B5A48',
+        name: d.name,
+        status: isOwned ? 'Owned' : (d.gold ? '$' + d.cost.toLocaleString('en-US') + ' + ' + d.gold + ' gold' : '$' + d.cost.toLocaleString('en-US')),
+        checked: isView ? 'true' : 'false',
+        bg: isView ? '#E8B530' : '#FFF8E6',
+        shadow: isView ? '0 4px 0 #2B2420' : 'none',
+        pick: () => this.setState({ view: n })
+      };
+    });
+    const d = data[view - 1];
+    let cta;
+    if (view <= owned) cta = { text: view === owned ? 'Current tier' : 'Already owned', disabled: true, bg: '#D9C597', color: '#2B2420' };
+    else if (view > owned + 1) cta = { text: 'Upgrade to ' + data[owned].name + ' first', disabled: true, bg: '#D9C597', color: '#2B2420' };
+    else cta = { text: 'Upgrade · $' + d.cost.toLocaleString('en-US') + (d.gold ? ' + ' + d.gold + ' gold' : ''), disabled: false, bg: '#B4432F', color: '#F6EBCF' };
+    return {
+      subline: 'Living quarters · Tier ' + owned + ' ' + data[owned - 1].name,
+      show1: view === 1, show2: view === 2, show3: view === 3,
+      previewLabel: (view <= owned ? 'Now: ' : 'Preview: ') + d.name,
+      tiers: tiers,
+      stat: d,
+      cta: cta,
+      upgrade: () => {
+        if (view !== owned + 1) return;
+        this.setState({ owned: view, view: Math.min(3, view + 1) });
+      }
+    };
+  }
+}
+</script>
+
+
+</body></html>
