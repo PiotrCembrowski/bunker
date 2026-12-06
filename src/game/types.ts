@@ -64,7 +64,7 @@ export interface LastFind {
 }
 
 export interface GameState {
-  version: 2;
+  version: 3;
   seed: number;
   day: number;
   /** 0..1 through the current day. */
@@ -115,7 +115,7 @@ export type Effect =
   | { type: 'drained'; x: number; y: number }
   | { type: 'newDepth'; depth: number; layer: LayerId }
   | { type: 'sold'; cash: number; finds: number; gold: number; oil: number }
-  | { type: 'bought'; item: 'tool' | 'pump' | 'oil'; tool?: ToolId; cost: number; goldCost: number }
+  | { type: 'bought'; item: 'tool' | 'pump' | 'oil' | 'gold'; tool?: ToolId; cost: number; goldCost: number }
   | { type: 'equipped'; tool: ToolId }
   | { type: 'built'; room: RoomId; tier: RoomTier; cost: number; goldCost: number }
   | { type: 'newDay'; day: number; pumped: number; burned: number; fuel: boolean }
@@ -138,6 +138,7 @@ export type Action =
   | { type: 'sellOil'; amount?: number }
   | { type: 'sellAll' }
   | { type: 'buyOil'; amount?: number }
+  | { type: 'buyGold'; amount?: number }
   | { type: 'buyTool'; tool: ToolId }
   | { type: 'buyPump' }
   | { type: 'equip'; tool: ToolId }

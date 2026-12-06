@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { FINDS, type FindId } from '../../game/config';
-import { bagValue, findPrice } from '../../game/economy';
+import { bagValue, findPrice, goldBuyPrice } from '../../game/economy';
 import { dispatch, useGame } from '../../store/gameStore';
 import { effectBus } from '../../store/effects';
 import { FIND_CONTENT, LAYER_NAME, RARITY_LABEL } from '../../content/finds';
-import { MO_BOUGHT_OIL, moAfterSale, moGreeting } from '../../content/mo';
+import { MO_BOUGHT_OIL, MO_SOLD_GOLD, moAfterSale, moGreeting } from '../../content/mo';
 import { moScene } from '../../world/slots/moScene';
 import { Slot3D } from '../../ui/Slot3D';
 import { Icon3D } from '../../ui/Icon3D';
@@ -64,6 +64,8 @@ export function PawnShop({ desktop, onClose }: { desktop: boolean; onClose(): vo
           setLine(moAfterSale(e.cash, sales.current++));
         } else if (e.type === 'bought' && e.item === 'oil') {
           setLine(MO_BOUGHT_OIL);
+        } else if (e.type === 'bought' && e.item === 'gold') {
+          setLine(MO_SOLD_GOLD);
         }
       }),
     [],
@@ -183,37 +185,49 @@ export function PawnShop({ desktop, onClose }: { desktop: boolean; onClose(): vo
             />
           );
         })}
-        {s.gold > 0 && (
-          <Row
-            icon="item:ingot"
-            title={`Gold ×${s.gold}`}
-            sub={<>Rooms and the rig need gold. {money(s.market.gold)} each</>}
-            action={
-              <div className="flex shrink-0 gap-1.5">
+        <Row
+          icon="item:ingot"
+          title={s.gold ? `Gold ×${s.gold}` : 'Gold'}
+          sub={
+            <>
+              Mo pays {money(s.market.gold)}, asks {money(goldBuyPrice(s))}
+            </>
+          }
+          action={
+            <div className="flex shrink-0 gap-1.5">
+              <button
+                type="button"
+                className="btn btn-secondary min-h-[42px] rounded-[14px] px-2.5 text-[13px]"
+                disabled={s.cash < goldBuyPrice(s)}
+                onClick={() => dispatch({ type: 'buyGold', amount: 1 })}
+              >
+                Buy<span className="sr-only"> 1 gold for {money(goldBuyPrice(s))}</span>
+              </button>
+              {s.gold > 0 && (
                 <button
                   type="button"
-                  className="btn btn-primary min-h-[42px] rounded-[14px] px-3 text-[13px]"
+                  className="btn btn-primary min-h-[42px] rounded-[14px] px-2.5 text-[13px]"
                   onClick={() => dispatch({ type: 'sellGold', amount: 1 })}
                 >
-                  Sell 1<span className="sr-only"> gold for {money(s.market.gold)}</span>
+                  Sell<span className="sr-only"> 1 gold for {money(s.market.gold)}</span>
                 </button>
-                {s.gold > 1 && (
-                  <button
-                    type="button"
-                    className="btn btn-primary min-h-[42px] rounded-[14px] px-3 text-[13px]"
-                    onClick={() => dispatch({ type: 'sellGold' })}
-                  >
-                    <span className="sr-only">Sell </span>All
-                    <span className="sr-only">
-                      {' '}
-                      {s.gold} gold for {money(s.gold * s.market.gold)}
-                    </span>
-                  </button>
-                )}
-              </div>
-            }
-          />
-        )}
+              )}
+              {s.gold > 1 && (
+                <button
+                  type="button"
+                  className="btn btn-primary min-h-[42px] rounded-[14px] px-2.5 text-[13px]"
+                  onClick={() => dispatch({ type: 'sellGold' })}
+                >
+                  <span className="sr-only">Sell </span>All
+                  <span className="sr-only">
+                    {' '}
+                    {s.gold} gold for {money(s.gold * s.market.gold)}
+                  </span>
+                </button>
+              )}
+            </div>
+          }
+        />
         {s.oil > 0 && (
           <Row
             icon="item:barrel"

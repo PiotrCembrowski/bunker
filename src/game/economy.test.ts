@@ -6,6 +6,7 @@ import {
   TOOLS,
   bagValue,
   findPrice,
+  goldBuyPrice,
   newGame,
   nextTool,
   rollMarket,
@@ -88,6 +89,20 @@ describe('buying', () => {
     expect(state.cash).toBe(s.cash - 2 * ECONOMY.oilPrice);
     const broke = { ...s, cash: 10 };
     expect(run(broke, { type: 'buyOil' }).effects[0]).toMatchObject({ type: 'denied', reason: 'cash' });
+  });
+
+  it('Mo sells gold at a markup on today’s price', () => {
+    const s = newGame(SEED);
+    const price = Math.round(ECONOMY.goldPrice * ECONOMY.goldBuyMarkup);
+    expect(goldBuyPrice(s)).toBe(price);
+    const rich = { ...s, cash: 10_000 };
+    const { state, effects } = run(rich, { type: 'buyGold', amount: 3 });
+    expect(state.gold).toBe(3);
+    expect(state.cash).toBe(10_000 - 3 * price);
+    expect(effects[0]).toMatchObject({ type: 'bought', item: 'gold', cost: 3 * price });
+    // Buying and selling straight back loses money.
+    expect(run(state, { type: 'sellGold' }).state.cash).toBeLessThan(10_000);
+    expect(run({ ...s, cash: price - 1 }, { type: 'buyGold' }).effects[0]).toMatchObject({ type: 'denied', reason: 'cash' });
   });
 
   it('tools are bought in order and auto-equip', () => {

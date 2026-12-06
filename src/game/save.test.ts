@@ -35,6 +35,24 @@ describe('save', () => {
     expect(loaded.tiles[40 * GRID.cols]).toMatchObject({ maxHp: tileHp(layerAt(40).hardness), hp: Math.round(tileHp(layerAt(40).hardness) / 4) });
   });
 
+  it('v2 saves get 100 HP bedrock and the richer finds on tiles nobody has touched', () => {
+    const fresh = newGame(9);
+    const bed = 55 * GRID.cols;
+    const rock = 12 * GRID.cols;
+    // As main had it: bedrock at 4 × 10², no finds in the rock row, one rock tile already chipped.
+    const v2tiles = fresh.tiles.map((t, i) => {
+      if (Math.floor(i / GRID.cols) === 55) return { ...t, maxHp: 400, hp: i === bed ? 200 : 400 };
+      if (Math.floor(i / GRID.cols) === 12) return { ...t, find: null, amount: 0, hp: i === rock ? 10 : t.maxHp };
+      return t;
+    });
+    const loaded = parseSave(JSON.stringify({ v: 2, state: { ...fresh, tiles: v2tiles } }))!;
+    expect(loaded.tiles[bed]).toMatchObject({ maxHp: 100, hp: 50 });
+    expect(loaded.tiles[bed + 1]).toMatchObject({ maxHp: 100, hp: 100 });
+    // The chipped tile keeps what it had; the untouched ones match a new game.
+    expect(loaded.tiles[rock]!.find).toBeNull();
+    for (let x = 1; x < GRID.cols; x++) expect(loaded.tiles[rock + x]!.find).toBe(fresh.tiles[rock + x]!.find);
+  });
+
   it('runs migrations from older versions', () => {
     MIGRATIONS[0] = (s) => ({ ...s, cash: 1234 });
     const loaded = parseSave(JSON.stringify({ v: 0, state: newGame(5) }))!;

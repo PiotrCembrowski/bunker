@@ -65,16 +65,20 @@ describe('survival rating', () => {
     expect(survival({ ...s, fuel: false })).toBe(base + Math.round(pts('generator') / 2));
     expect(survival({ ...s, fuel: true })).toBe(base + pts('generator'));
     expect(survivalBreakdown({ ...s, fuel: true, maxDepth: 25 }).deep).toBe(5);
+    expect(survivalBreakdown({ ...s, fuel: true, maxDepth: 54 }).deep).toBe(5);
+    expect(survivalBreakdown({ ...s, fuel: true, maxDepth: 55 }).deep).toBe(20);
   });
 
   it('caps at 100% with everything high-tech plus guests and peaches', () => {
     const s = rich();
     const rooms = Object.fromEntries(ROOMS.map((r) => [r.id, 3])) as GameState['rooms'];
-    const all = survival({ ...s, rooms, fuel: true, maxDepth: 60 });
+    const all = survival({ ...s, rooms, fuel: true, maxDepth: 30 });
     // High-tech rooms alone are royalty, but not quite 100%.
     expect(all).toBeGreaterThanOrEqual(85);
     expect(all).toBeLessThan(100);
-    expect(survival({ ...s, rooms, fuel: true, maxDepth: 60, survivalBonus: 24 })).toBe(100);
+    expect(survival({ ...s, rooms, fuel: true, maxDepth: 30, survivalBonus: 24 })).toBe(100);
+    // Drilling through bedrock gets there too.
+    expect(survival({ ...s, rooms, fuel: true, maxDepth: 60 })).toBe(100);
     expect(builtCount({ rooms })).toBe(12);
   });
 

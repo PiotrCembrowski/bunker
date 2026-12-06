@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { FINDS, LAYER_RULES, POPUP_RARITIES, PUMP, type FindId, type LayerId, type Rarity, type RoomId } from '../game/config';
+import { BUNKER, FINDS, LAYER_RULES, POPUP_RARITIES, PUMP, type FindId, type LayerId, type Rarity, type RoomId } from '../game/config';
 import { tierRule } from '../game/bunker';
 import { layerAt } from '../game/grid';
 import type { Effect } from '../game/types';
@@ -187,6 +187,10 @@ export function statusForEffect(e: Effect): Status | null {
     case 'midnight':
       return { title: 'The sirens are sounding', sub: 'Everybody into the bunker.', dot: 'warn' };
     case 'newDepth': {
+      if (e.depth === BUNKER.deepBonusDepth) return { title: `${e.depth} m down`, sub: `Deeper than most basements. Survival rating +${BUNKER.deepBonus}%.`, dot: 'hint' };
+      if (e.depth === BUNKER.bedrockBonusDepth) {
+        return { title: `${e.depth} m down`, sub: `Through the bedrock. Nobody on the street is this deep. Survival rating +${BUNKER.bedrockBonus}%.`, dot: 'hint' };
+      }
       const entered = LAYER_RULES.find((l) => l.from === e.depth - 1);
       if (!entered || entered.id === 'topsoil') return null;
       return { title: `You reached the ${LAYER_NAME[entered.id as LayerId].toLowerCase()}`, sub: LAYER_HINT[entered.id], dot: 'hint' };

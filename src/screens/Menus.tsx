@@ -1,5 +1,5 @@
 import { useRef, type ReactNode } from 'react';
-import { CLOCK, OIL } from '../game/config';
+import { BUNKER, CLOCK, OIL } from '../game/config';
 import { useUi, type Menu } from '../store/uiStore';
 import { usePrefs } from '../store/prefs';
 import { money } from '../ui/format';
@@ -45,8 +45,11 @@ export function SettingsBody() {
 }
 
 const STEPS: { title: string; body: string }[] = [
-  { title: 'Dig', body: 'Tap a tile next to the shaft. Better tools dig faster and reach deeper layers. Bedrock needs the drilling rig.' },
-  { title: 'Sell', body: 'Take your finds to Mo’s pawn shop. Prices move every morning. Keep some gold: the fancy rooms want it.' },
+  {
+    title: 'Dig',
+    body: `Tap a tile next to the shaft. Better tools dig faster and reach deeper layers. Below ${BUNKER.deepBonusDepth} m your rating gets +${BUNKER.deepBonus}%; bedrock needs the drilling rig, and past ${BUNKER.bedrockBonusDepth} m it's +${BUNKER.bedrockBonus}% more.`,
+  },
+  { title: 'Sell', body: 'Take your finds to Mo’s pawn shop. Prices move every morning. Keep some gold: the fancy rooms and the rig want it. Mo sells gold too, at a markup.' },
   { title: 'Build', body: 'Start with the airlock, then fill the bunker. Each room and upgrade raises your survival rating.' },
   {
     title: 'Fuel',

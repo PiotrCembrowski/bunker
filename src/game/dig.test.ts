@@ -76,11 +76,11 @@ describe('grid', () => {
     expect(layerAt(69).id).toBe('bedrock');
   });
 
-  it('sets tile HP from hardness (4 × hardness²)', () => {
+  it('sets tile HP from hardness (4 × hardness²), except bedrock (10 rig taps)', () => {
     const s = newGame(SEED);
     for (const l of LAYER_RULES) {
       const t = getTile(s, 0, l.from)!;
-      expect(t.maxHp).toBe(tileHp(l.hardness));
+      expect(t.maxHp).toBe(l.id === 'bedrock' ? 100 : tileHp(l.hardness));
       expect(t.hp).toBe(t.maxHp);
     }
   });
@@ -90,22 +90,19 @@ describe('grid', () => {
     expect(generateTiles(7)).not.toEqual(generateTiles(8));
   });
 
-  it('puts finds in about 30% of tiles, each from its own layer table', () => {
-    let tiles = 0;
-    let finds = 0;
+  it("puts finds in each layer's share of tiles, each from its own layer table", () => {
+    const tiles: Record<string, number> = {};
+    const finds: Record<string, number> = {};
     for (let seed = 1; seed <= 40; seed++) {
       const s = newGame(seed);
       s.tiles.forEach((t, i) => {
-        const y = Math.floor(i / GRID.cols);
-        const layer = layerAt(y);
+        const layer = layerAt(Math.floor(i / GRID.cols));
         if (t.find) expect(FINDS[t.find].layer).toBe(layer.id);
-        if (layer.id === 'bedrock') return;
-        tiles++;
-        if (t.find) finds++;
+        tiles[layer.id] = (tiles[layer.id] ?? 0) + 1;
+        if (t.find) finds[layer.id] = (finds[layer.id] ?? 0) + 1;
       });
     }
-    expect(finds / tiles).toBeGreaterThan(0.26);
-    expect(finds / tiles).toBeLessThan(0.34);
+    for (const l of LAYER_RULES) expect((finds[l.id] ?? 0) / tiles[l.id]!).toBeCloseTo(l.findChance, 1);
   });
 
   it('weights loot toward common finds', () => {
@@ -212,7 +209,7 @@ describe('digging', () => {
       expect(r.effects).toEqual([{ type: 'blocked', x: 4, y: 50, reason: 'needsRig' }]);
     }
     s = withTool(s, 'rig');
-    expect(digOut(s, 4, 50).effects.filter((e) => e.type === 'tileHit')).toHaveLength(39); // 400 HP, 10 a tap
+    expect(digOut(s, 4, 50).effects.filter((e) => e.type === 'tileHit')).toHaveLength(9); // 100 HP, 10 a tap
   });
 
   it('the excavator also hits up to 2 neighbouring tiles', () => {
