@@ -83,7 +83,7 @@ export interface SurvivalBreakdown {
 
 export function survivalBreakdown(s: Pick<GameState, 'rooms' | 'fuel' | 'maxDepth' | 'survivalBonus'>): SurvivalBreakdown {
   const rooms = ROOMS.reduce((sum, r) => sum + roomSurvival(s, r.id), 0);
-  const deep = s.maxDepth >= BUNKER.deepBonusDepth ? BUNKER.deepBonus : 0;
+  const deep = (s.maxDepth >= BUNKER.deepBonusDepth ? BUNKER.deepBonus : 0) + (s.maxDepth >= BUNKER.bedrockBonusDepth ? BUNKER.bedrockBonus : 0);
   const events = s.survivalBonus;
   const total = Math.max(0, Math.min(BUNKER.maxRating, Math.round(rooms + deep + events)));
   return { rooms, deep, events, total };

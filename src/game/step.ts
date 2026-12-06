@@ -2,7 +2,7 @@ import { build, refuel } from './bunker';
 import { resolveEvent } from './events';
 import { buildDerrick, tick } from './time';
 import { dig } from './dig';
-import { buyOil, buyPump, buyTool, equipTool, sellAll, sellFind, sellGold, sellOil } from './economy';
+import { buyGold, buyOil, buyPump, buyTool, equipTool, sellAll, sellFind, sellGold, sellOil } from './economy';
 import { newGame } from './state';
 import type { Action, GameState, StepResult } from './types';
 
@@ -22,6 +22,8 @@ export function step(state: GameState, action: Action): StepResult {
       return sellAll(state);
     case 'buyOil':
       return refuel(buyOil(state, action.amount));
+    case 'buyGold':
+      return buyGold(state, action.amount);
     case 'buyTool':
       return buyTool(state, action.tool);
     case 'buyPump':

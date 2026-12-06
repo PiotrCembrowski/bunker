@@ -2,7 +2,7 @@ import { CLOCK, ECONOMY, TOOLS } from './config';
 import { generateTiles } from './grid';
 import type { GameState } from './types';
 
-export const SAVE_VERSION = 2 as const;
+export const SAVE_VERSION = 3 as const;
 
 export function newGame(seed: number): GameState {
   return {

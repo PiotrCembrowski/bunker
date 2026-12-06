@@ -46,7 +46,7 @@ export const LAYER_NAME: Record<LayerId, string> = {
 export const LAYER_HINT: Record<LayerId, string> = {
   topsoil: 'Shallow layers hide junk worth selling. Deeper ones hide gold.',
   clay: 'Clay holds groundwater. Flooded tiles need a pump.',
-  rock: 'Rock is slow going with a shovel. A pickaxe cracks it in four.',
+  rock: 'Rock is slow going with a shovel. Get a pickaxe, or better.',
   deepRock: 'Gold country. Nuggets go straight into your stash.',
   bedrock: 'Only a drilling rig gets through bedrock. Oil sleeps down here.',
 };

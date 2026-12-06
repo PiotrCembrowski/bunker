@@ -123,7 +123,7 @@ function shortfall(id: ToolId, status: ToolStatus, cash: number, gold: number): 
   }
   if (status !== 'buyable') return undefined;
   if (cash < t.price) return `${money(t.price - cash)} short`;
-  if (gold < t.goldPrice) return `${t.goldPrice - gold} gold short`;
+  if (gold < t.goldPrice) return `${t.goldPrice - gold} gold short · Mo sells gold`;
   return undefined;
 }
 

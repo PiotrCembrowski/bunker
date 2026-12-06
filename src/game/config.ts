@@ -44,14 +44,22 @@ export interface LayerRule {
   waterChance: number;
   /** Only tools with `breaksBedrock` can damage it. */
   rigOnly: boolean;
+  /** Tile HP when it doesn't follow the hardness curve. */
+  hp?: number;
 }
 
+/**
+ * Rock and deep rock hold a find in 45% of tiles: a whole map (median ~$115k
+ * with its gold) then pays for every tool, the rig included, with room left
+ * for a bunker. At 30% it held ~$77k, less than the tools alone ($91.8k).
+ */
 export const LAYER_RULES: readonly LayerRule[] = [
   { id: 'topsoil', from: 0, to: 3, hardness: 1, findChance: 0.3, waterChance: 0, rigOnly: false },
   { id: 'clay', from: 3, to: 10, hardness: 2, findChance: 0.3, waterChance: 0.12, rigOnly: false },
-  { id: 'rock', from: 10, to: 25, hardness: 4, findChance: 0.3, waterChance: 0, rigOnly: false },
-  { id: 'deepRock', from: 25, to: 50, hardness: 6, findChance: 0.3, waterChance: 0, rigOnly: false },
-  { id: 'bedrock', from: 50, to: Infinity, hardness: 10, findChance: 0.12, waterChance: 0, rigOnly: true },
+  { id: 'rock', from: 10, to: 25, hardness: 4, findChance: 0.45, waterChance: 0, rigOnly: false },
+  { id: 'deepRock', from: 25, to: 50, hardness: 6, findChance: 0.45, waterChance: 0, rigOnly: false },
+  // Only the rig (10 damage) gets through: 10 taps a tile rather than the curve's 40.
+  { id: 'bedrock', from: 50, to: Infinity, hardness: 10, findChance: 0.12, waterChance: 0, rigOnly: true, hp: 100 },
 ];
 
 /**
@@ -64,6 +72,9 @@ export const LAYER_RULES: readonly LayerRule[] = [
 export const HP = { perHardness: 4, exponent: 2 };
 
 export const tileHp = (hardness: number) => Math.round(HP.perHardness * hardness ** HP.exponent);
+
+/** A layer's tile HP: its own value, or the hardness curve. */
+export const layerHp = (layer: Pick<LayerRule, 'hardness' | 'hp'>) => layer.hp ?? tileHp(layer.hardness);
 
 /** A damaged tile shows the 4-chunk "breaking" block at or below this share of its HP. */
 export const BREAKING_AT = 0.4;
@@ -130,6 +141,11 @@ export const ECONOMY = {
   startCash: 250,
   goldPrice: 410,
   oilPrice: 95,
+  /**
+   * Mo sells gold too, at today's price plus this markup: gold in the ground
+   * runs out, and without it the rig (40 gold) could be out of reach for good.
+   */
+  goldBuyMarkup: 1.25,
   /** Daily random drift of gold and oil, ± this share. */
   drift: 0.1,
   /** Mo's daily mood: finds sell for base value × this, drifting ± findsDrift. */
@@ -220,6 +236,9 @@ export const BUNKER = {
   /** Survival bonus for digging below this depth (metres). */
   deepBonusDepth: 25,
   deepBonus: 5,
+  /** And again for drilling this far into bedrock: the rig's reward. */
+  bedrockBonusDepth: 55,
+  bedrockBonus: 15,
   /** A generator without fuel counts this share of its survival. */
   unfuelledShare: 0.5,
   maxRating: 100,

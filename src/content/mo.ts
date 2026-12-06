@@ -21,3 +21,4 @@ export function moAfterSale(cash: number, n: number): string {
 }
 
 export const MO_BOUGHT_OIL = 'One barrel of independence. Keep it away from candles.';
+export const MO_SOLD_GOLD = 'Gold, fresh from my sock drawer. The markup is for emotional damage.';

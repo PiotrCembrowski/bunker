@@ -54,6 +54,19 @@ export function sellAll(state: GameState): StepResult {
   return earn({ ...state, bag: {}, gold: 0 }, cash, { finds, gold: state.gold, oil: 0 });
 }
 
+/** What Mo charges for one gold bar today. */
+export const goldBuyPrice = (s: Pick<GameState, 'market'>) => Math.round(s.market.gold * ECONOMY.goldBuyMarkup);
+
+export function buyGold(state: GameState, amount = 1): StepResult {
+  const n = Math.max(1, Math.floor(amount));
+  const cost = goldBuyPrice(state) * n;
+  if (state.cash < cost) return deny(state, 'cash');
+  return {
+    state: { ...state, cash: state.cash - cost, gold: state.gold + n },
+    effects: [{ type: 'bought', item: 'gold', cost, goldCost: 0 }],
+  };
+}
+
 export function buyOil(state: GameState, amount = 1): StepResult {
   const n = Math.max(1, Math.floor(amount));
   const cost = Math.round(n * state.market.oil);
